@@ -33,18 +33,10 @@ type ProviderInput struct {
 	IndonesiaDukcapilMatch NullableIndonesiaDukcapilMatchInput `json:"indonesia-dukcapil-match,omitempty"`
 	// Input for the `mexico-curp-lookup` provider
 	MexicoCurpLookup NullableMexicoCurpInput `json:"mexico-curp-lookup,omitempty"`
-	// Input for the `south-africa-nid-lookup` provider
-	SouthAfricaNidLookup NullableSouthAfricaNidInput `json:"south-africa-nid-lookup,omitempty"`
-	// Input for the `kenya-nid-lookup` provider
-	KenyaNidLookup NullableKenyaNidInput `json:"kenya-nid-lookup,omitempty"`
-	// Input for the `kenya-nid-match-2` provider
-	KenyaNidMatch2 NullableKenyaNidMatch2Input `json:"kenya-nid-match-2,omitempty"`
 	// Input for the `kenya-nid-lookup-2` provider
 	KenyaNidLookup2 NullableKenyaNidLookup2Input `json:"kenya-nid-lookup-2,omitempty"`
 	// Input for the `south-africa-nid-lookup-2` provider
 	SouthAfricaNidLookup2 NullableSouthAfricaNidLookup2Input `json:"south-africa-nid-lookup-2,omitempty"`
-	// Input for the `south-africa-nid-match-2` provider
-	SouthAfricaNidMatch2 NullableSouthAfricaNidMatch2Input `json:"south-africa-nid-match-2,omitempty"`
 	// Input for the `nigeria-nin-lookup-2` provider
 	NigeriaNinLookup2 NullableNigeriaNinLookup2Input `json:"nigeria-nin-lookup-2,omitempty"`
 	// Input for the `nigeria-nin-lookup-3` provider
@@ -55,12 +47,8 @@ type ProviderInput struct {
 	CoteDivoireNidLookup2 NullableCoteDIvoireNidLookup2Input `json:"cote-divoire-nid-lookup-2,omitempty"`
 	// Input for the `zimbabwe-nid-lookup-2` provider
 	ZimbabweNidLookup2 NullableZimbabweNidLookup2Input `json:"zimbabwe-nid-lookup-2,omitempty"`
-	// Input for the `nigeria-nin-match-2` provider
-	NigeriaNinMatch2 NullableNigeriaNinMatch2Input `json:"nigeria-nin-match-2,omitempty"`
 	// Input for the `uganda-nid-match-2` provider
 	UgandaNidMatch2 NullableUgandaNidMatch2Input `json:"uganda-nid-match-2,omitempty"`
-	// Input for the `nigeria-nin-lookup` provider
-	NigeriaNinLookup NullableNigeriaNinInput `json:"nigeria-nin-lookup,omitempty"`
 	// Input for the `india-digilocker-aadhaar-match` provider
 	IndiaDigilockerAadhaarMatch NullableAadhaarInput `json:"india-digilocker-aadhaar-match,omitempty"`
 	// Input for the `india-pan-lookup` provider
@@ -397,132 +385,6 @@ func (o *ProviderInput) UnsetMexicoCurpLookup() {
 	o.MexicoCurpLookup.Unset()
 }
 
-// GetSouthAfricaNidLookup returns the SouthAfricaNidLookup field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ProviderInput) GetSouthAfricaNidLookup() SouthAfricaNidInput {
-	if o == nil || IsNil(o.SouthAfricaNidLookup.Get()) {
-		var ret SouthAfricaNidInput
-		return ret
-	}
-	return *o.SouthAfricaNidLookup.Get()
-}
-
-// GetSouthAfricaNidLookupOk returns a tuple with the SouthAfricaNidLookup field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ProviderInput) GetSouthAfricaNidLookupOk() (*SouthAfricaNidInput, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return o.SouthAfricaNidLookup.Get(), o.SouthAfricaNidLookup.IsSet()
-}
-
-// HasSouthAfricaNidLookup returns a boolean if a field has been set.
-func (o *ProviderInput) HasSouthAfricaNidLookup() bool {
-	if o != nil && o.SouthAfricaNidLookup.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetSouthAfricaNidLookup gets a reference to the given NullableSouthAfricaNidInput and assigns it to the SouthAfricaNidLookup field.
-func (o *ProviderInput) SetSouthAfricaNidLookup(v SouthAfricaNidInput) {
-	o.SouthAfricaNidLookup.Set(&v)
-}
-// SetSouthAfricaNidLookupNil sets the value for SouthAfricaNidLookup to be an explicit nil
-func (o *ProviderInput) SetSouthAfricaNidLookupNil() {
-	o.SouthAfricaNidLookup.Set(nil)
-}
-
-// UnsetSouthAfricaNidLookup ensures that no value is present for SouthAfricaNidLookup, not even an explicit nil
-func (o *ProviderInput) UnsetSouthAfricaNidLookup() {
-	o.SouthAfricaNidLookup.Unset()
-}
-
-// GetKenyaNidLookup returns the KenyaNidLookup field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ProviderInput) GetKenyaNidLookup() KenyaNidInput {
-	if o == nil || IsNil(o.KenyaNidLookup.Get()) {
-		var ret KenyaNidInput
-		return ret
-	}
-	return *o.KenyaNidLookup.Get()
-}
-
-// GetKenyaNidLookupOk returns a tuple with the KenyaNidLookup field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ProviderInput) GetKenyaNidLookupOk() (*KenyaNidInput, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return o.KenyaNidLookup.Get(), o.KenyaNidLookup.IsSet()
-}
-
-// HasKenyaNidLookup returns a boolean if a field has been set.
-func (o *ProviderInput) HasKenyaNidLookup() bool {
-	if o != nil && o.KenyaNidLookup.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetKenyaNidLookup gets a reference to the given NullableKenyaNidInput and assigns it to the KenyaNidLookup field.
-func (o *ProviderInput) SetKenyaNidLookup(v KenyaNidInput) {
-	o.KenyaNidLookup.Set(&v)
-}
-// SetKenyaNidLookupNil sets the value for KenyaNidLookup to be an explicit nil
-func (o *ProviderInput) SetKenyaNidLookupNil() {
-	o.KenyaNidLookup.Set(nil)
-}
-
-// UnsetKenyaNidLookup ensures that no value is present for KenyaNidLookup, not even an explicit nil
-func (o *ProviderInput) UnsetKenyaNidLookup() {
-	o.KenyaNidLookup.Unset()
-}
-
-// GetKenyaNidMatch2 returns the KenyaNidMatch2 field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ProviderInput) GetKenyaNidMatch2() KenyaNidMatch2Input {
-	if o == nil || IsNil(o.KenyaNidMatch2.Get()) {
-		var ret KenyaNidMatch2Input
-		return ret
-	}
-	return *o.KenyaNidMatch2.Get()
-}
-
-// GetKenyaNidMatch2Ok returns a tuple with the KenyaNidMatch2 field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ProviderInput) GetKenyaNidMatch2Ok() (*KenyaNidMatch2Input, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return o.KenyaNidMatch2.Get(), o.KenyaNidMatch2.IsSet()
-}
-
-// HasKenyaNidMatch2 returns a boolean if a field has been set.
-func (o *ProviderInput) HasKenyaNidMatch2() bool {
-	if o != nil && o.KenyaNidMatch2.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetKenyaNidMatch2 gets a reference to the given NullableKenyaNidMatch2Input and assigns it to the KenyaNidMatch2 field.
-func (o *ProviderInput) SetKenyaNidMatch2(v KenyaNidMatch2Input) {
-	o.KenyaNidMatch2.Set(&v)
-}
-// SetKenyaNidMatch2Nil sets the value for KenyaNidMatch2 to be an explicit nil
-func (o *ProviderInput) SetKenyaNidMatch2Nil() {
-	o.KenyaNidMatch2.Set(nil)
-}
-
-// UnsetKenyaNidMatch2 ensures that no value is present for KenyaNidMatch2, not even an explicit nil
-func (o *ProviderInput) UnsetKenyaNidMatch2() {
-	o.KenyaNidMatch2.Unset()
-}
-
 // GetKenyaNidLookup2 returns the KenyaNidLookup2 field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *ProviderInput) GetKenyaNidLookup2() KenyaNidLookup2Input {
 	if o == nil || IsNil(o.KenyaNidLookup2.Get()) {
@@ -605,48 +467,6 @@ func (o *ProviderInput) SetSouthAfricaNidLookup2Nil() {
 // UnsetSouthAfricaNidLookup2 ensures that no value is present for SouthAfricaNidLookup2, not even an explicit nil
 func (o *ProviderInput) UnsetSouthAfricaNidLookup2() {
 	o.SouthAfricaNidLookup2.Unset()
-}
-
-// GetSouthAfricaNidMatch2 returns the SouthAfricaNidMatch2 field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ProviderInput) GetSouthAfricaNidMatch2() SouthAfricaNidMatch2Input {
-	if o == nil || IsNil(o.SouthAfricaNidMatch2.Get()) {
-		var ret SouthAfricaNidMatch2Input
-		return ret
-	}
-	return *o.SouthAfricaNidMatch2.Get()
-}
-
-// GetSouthAfricaNidMatch2Ok returns a tuple with the SouthAfricaNidMatch2 field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ProviderInput) GetSouthAfricaNidMatch2Ok() (*SouthAfricaNidMatch2Input, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return o.SouthAfricaNidMatch2.Get(), o.SouthAfricaNidMatch2.IsSet()
-}
-
-// HasSouthAfricaNidMatch2 returns a boolean if a field has been set.
-func (o *ProviderInput) HasSouthAfricaNidMatch2() bool {
-	if o != nil && o.SouthAfricaNidMatch2.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetSouthAfricaNidMatch2 gets a reference to the given NullableSouthAfricaNidMatch2Input and assigns it to the SouthAfricaNidMatch2 field.
-func (o *ProviderInput) SetSouthAfricaNidMatch2(v SouthAfricaNidMatch2Input) {
-	o.SouthAfricaNidMatch2.Set(&v)
-}
-// SetSouthAfricaNidMatch2Nil sets the value for SouthAfricaNidMatch2 to be an explicit nil
-func (o *ProviderInput) SetSouthAfricaNidMatch2Nil() {
-	o.SouthAfricaNidMatch2.Set(nil)
-}
-
-// UnsetSouthAfricaNidMatch2 ensures that no value is present for SouthAfricaNidMatch2, not even an explicit nil
-func (o *ProviderInput) UnsetSouthAfricaNidMatch2() {
-	o.SouthAfricaNidMatch2.Unset()
 }
 
 // GetNigeriaNinLookup2 returns the NigeriaNinLookup2 field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -859,48 +679,6 @@ func (o *ProviderInput) UnsetZimbabweNidLookup2() {
 	o.ZimbabweNidLookup2.Unset()
 }
 
-// GetNigeriaNinMatch2 returns the NigeriaNinMatch2 field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ProviderInput) GetNigeriaNinMatch2() NigeriaNinMatch2Input {
-	if o == nil || IsNil(o.NigeriaNinMatch2.Get()) {
-		var ret NigeriaNinMatch2Input
-		return ret
-	}
-	return *o.NigeriaNinMatch2.Get()
-}
-
-// GetNigeriaNinMatch2Ok returns a tuple with the NigeriaNinMatch2 field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ProviderInput) GetNigeriaNinMatch2Ok() (*NigeriaNinMatch2Input, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return o.NigeriaNinMatch2.Get(), o.NigeriaNinMatch2.IsSet()
-}
-
-// HasNigeriaNinMatch2 returns a boolean if a field has been set.
-func (o *ProviderInput) HasNigeriaNinMatch2() bool {
-	if o != nil && o.NigeriaNinMatch2.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetNigeriaNinMatch2 gets a reference to the given NullableNigeriaNinMatch2Input and assigns it to the NigeriaNinMatch2 field.
-func (o *ProviderInput) SetNigeriaNinMatch2(v NigeriaNinMatch2Input) {
-	o.NigeriaNinMatch2.Set(&v)
-}
-// SetNigeriaNinMatch2Nil sets the value for NigeriaNinMatch2 to be an explicit nil
-func (o *ProviderInput) SetNigeriaNinMatch2Nil() {
-	o.NigeriaNinMatch2.Set(nil)
-}
-
-// UnsetNigeriaNinMatch2 ensures that no value is present for NigeriaNinMatch2, not even an explicit nil
-func (o *ProviderInput) UnsetNigeriaNinMatch2() {
-	o.NigeriaNinMatch2.Unset()
-}
-
 // GetUgandaNidMatch2 returns the UgandaNidMatch2 field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *ProviderInput) GetUgandaNidMatch2() UgandaNidMatch2Input {
 	if o == nil || IsNil(o.UgandaNidMatch2.Get()) {
@@ -941,48 +719,6 @@ func (o *ProviderInput) SetUgandaNidMatch2Nil() {
 // UnsetUgandaNidMatch2 ensures that no value is present for UgandaNidMatch2, not even an explicit nil
 func (o *ProviderInput) UnsetUgandaNidMatch2() {
 	o.UgandaNidMatch2.Unset()
-}
-
-// GetNigeriaNinLookup returns the NigeriaNinLookup field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ProviderInput) GetNigeriaNinLookup() NigeriaNinInput {
-	if o == nil || IsNil(o.NigeriaNinLookup.Get()) {
-		var ret NigeriaNinInput
-		return ret
-	}
-	return *o.NigeriaNinLookup.Get()
-}
-
-// GetNigeriaNinLookupOk returns a tuple with the NigeriaNinLookup field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ProviderInput) GetNigeriaNinLookupOk() (*NigeriaNinInput, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return o.NigeriaNinLookup.Get(), o.NigeriaNinLookup.IsSet()
-}
-
-// HasNigeriaNinLookup returns a boolean if a field has been set.
-func (o *ProviderInput) HasNigeriaNinLookup() bool {
-	if o != nil && o.NigeriaNinLookup.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetNigeriaNinLookup gets a reference to the given NullableNigeriaNinInput and assigns it to the NigeriaNinLookup field.
-func (o *ProviderInput) SetNigeriaNinLookup(v NigeriaNinInput) {
-	o.NigeriaNinLookup.Set(&v)
-}
-// SetNigeriaNinLookupNil sets the value for NigeriaNinLookup to be an explicit nil
-func (o *ProviderInput) SetNigeriaNinLookupNil() {
-	o.NigeriaNinLookup.Set(nil)
-}
-
-// UnsetNigeriaNinLookup ensures that no value is present for NigeriaNinLookup, not even an explicit nil
-func (o *ProviderInput) UnsetNigeriaNinLookup() {
-	o.NigeriaNinLookup.Unset()
 }
 
 // GetIndiaDigilockerAadhaarMatch returns the IndiaDigilockerAadhaarMatch field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -2567,23 +2303,11 @@ func (o ProviderInput) ToMap() (map[string]interface{}, error) {
 	if o.MexicoCurpLookup.IsSet() {
 		toSerialize["mexico-curp-lookup"] = o.MexicoCurpLookup.Get()
 	}
-	if o.SouthAfricaNidLookup.IsSet() {
-		toSerialize["south-africa-nid-lookup"] = o.SouthAfricaNidLookup.Get()
-	}
-	if o.KenyaNidLookup.IsSet() {
-		toSerialize["kenya-nid-lookup"] = o.KenyaNidLookup.Get()
-	}
-	if o.KenyaNidMatch2.IsSet() {
-		toSerialize["kenya-nid-match-2"] = o.KenyaNidMatch2.Get()
-	}
 	if o.KenyaNidLookup2.IsSet() {
 		toSerialize["kenya-nid-lookup-2"] = o.KenyaNidLookup2.Get()
 	}
 	if o.SouthAfricaNidLookup2.IsSet() {
 		toSerialize["south-africa-nid-lookup-2"] = o.SouthAfricaNidLookup2.Get()
-	}
-	if o.SouthAfricaNidMatch2.IsSet() {
-		toSerialize["south-africa-nid-match-2"] = o.SouthAfricaNidMatch2.Get()
 	}
 	if o.NigeriaNinLookup2.IsSet() {
 		toSerialize["nigeria-nin-lookup-2"] = o.NigeriaNinLookup2.Get()
@@ -2600,14 +2324,8 @@ func (o ProviderInput) ToMap() (map[string]interface{}, error) {
 	if o.ZimbabweNidLookup2.IsSet() {
 		toSerialize["zimbabwe-nid-lookup-2"] = o.ZimbabweNidLookup2.Get()
 	}
-	if o.NigeriaNinMatch2.IsSet() {
-		toSerialize["nigeria-nin-match-2"] = o.NigeriaNinMatch2.Get()
-	}
 	if o.UgandaNidMatch2.IsSet() {
 		toSerialize["uganda-nid-match-2"] = o.UgandaNidMatch2.Get()
-	}
-	if o.NigeriaNinLookup.IsSet() {
-		toSerialize["nigeria-nin-lookup"] = o.NigeriaNinLookup.Get()
 	}
 	if o.IndiaDigilockerAadhaarMatch.IsSet() {
 		toSerialize["india-digilocker-aadhaar-match"] = o.IndiaDigilockerAadhaarMatch.Get()
@@ -2748,20 +2466,14 @@ func (o *ProviderInput) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "evrotrust")
 		delete(additionalProperties, "indonesia-dukcapil-match")
 		delete(additionalProperties, "mexico-curp-lookup")
-		delete(additionalProperties, "south-africa-nid-lookup")
-		delete(additionalProperties, "kenya-nid-lookup")
-		delete(additionalProperties, "kenya-nid-match-2")
 		delete(additionalProperties, "kenya-nid-lookup-2")
 		delete(additionalProperties, "south-africa-nid-lookup-2")
-		delete(additionalProperties, "south-africa-nid-match-2")
 		delete(additionalProperties, "nigeria-nin-lookup-2")
 		delete(additionalProperties, "nigeria-nin-lookup-3")
 		delete(additionalProperties, "kenya-nid-lookup-3")
 		delete(additionalProperties, "cote-divoire-nid-lookup-2")
 		delete(additionalProperties, "zimbabwe-nid-lookup-2")
-		delete(additionalProperties, "nigeria-nin-match-2")
 		delete(additionalProperties, "uganda-nid-match-2")
-		delete(additionalProperties, "nigeria-nin-lookup")
 		delete(additionalProperties, "india-digilocker-aadhaar-match")
 		delete(additionalProperties, "india-pan-lookup")
 		delete(additionalProperties, "korea-telco-match")

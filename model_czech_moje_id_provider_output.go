@@ -21,6 +21,8 @@ var _ MappedNullable = &CzechMojeIdProviderOutput{}
 type CzechMojeIdProviderOutput struct {
 	// Require field names in literals created outside this package.
 	_ struct{}
+	// The mailing address returned in the address claim.
+	MailingAddress NullableCzechMojeIdAddressOutput `json:"mailingAddress,omitempty"`
 	// The subject identifier (sub) of the verified individual's MojeID account.              This is a unique identifier that represents the individual within the MojeID system.
 	SubjectIdentifier NullableString `json:"subjectIdentifier,omitempty"`
 	// The individual's full name.
@@ -82,6 +84,48 @@ type _CzechMojeIdProviderOutput CzechMojeIdProviderOutput
 func NewCzechMojeIdProviderOutputWithDefaults() *CzechMojeIdProviderOutput {
 	this := CzechMojeIdProviderOutput{}
 	return &this
+}
+
+// GetMailingAddress returns the MailingAddress field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CzechMojeIdProviderOutput) GetMailingAddress() CzechMojeIdAddressOutput {
+	if o == nil || IsNil(o.MailingAddress.Get()) {
+		var ret CzechMojeIdAddressOutput
+		return ret
+	}
+	return *o.MailingAddress.Get()
+}
+
+// GetMailingAddressOk returns a tuple with the MailingAddress field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CzechMojeIdProviderOutput) GetMailingAddressOk() (*CzechMojeIdAddressOutput, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.MailingAddress.Get(), o.MailingAddress.IsSet()
+}
+
+// HasMailingAddress returns a boolean if a field has been set.
+func (o *CzechMojeIdProviderOutput) HasMailingAddress() bool {
+	if o != nil && o.MailingAddress.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetMailingAddress gets a reference to the given NullableCzechMojeIdAddressOutput and assigns it to the MailingAddress field.
+func (o *CzechMojeIdProviderOutput) SetMailingAddress(v CzechMojeIdAddressOutput) {
+	o.MailingAddress.Set(&v)
+}
+// SetMailingAddressNil sets the value for MailingAddress to be an explicit nil
+func (o *CzechMojeIdProviderOutput) SetMailingAddressNil() {
+	o.MailingAddress.Set(nil)
+}
+
+// UnsetMailingAddress ensures that no value is present for MailingAddress, not even an explicit nil
+func (o *CzechMojeIdProviderOutput) UnsetMailingAddress() {
+	o.MailingAddress.Unset()
 }
 
 // GetSubjectIdentifier returns the SubjectIdentifier field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -1144,6 +1188,9 @@ func (o CzechMojeIdProviderOutput) MarshalJSON() ([]byte, error) {
 
 func (o CzechMojeIdProviderOutput) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if o.MailingAddress.IsSet() {
+		toSerialize["mailingAddress"] = o.MailingAddress.Get()
+	}
 	if o.SubjectIdentifier.IsSet() {
 		toSerialize["subjectIdentifier"] = o.SubjectIdentifier.Get()
 	}
@@ -1241,6 +1288,7 @@ func (o *CzechMojeIdProviderOutput) UnmarshalJSON(data []byte) (err error) {
 	additionalProperties := make(map[string]interface{})
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "mailingAddress")
 		delete(additionalProperties, "subjectIdentifier")
 		delete(additionalProperties, "name")
 		delete(additionalProperties, "givenName")

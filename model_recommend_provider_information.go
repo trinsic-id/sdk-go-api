@@ -28,8 +28,12 @@ type RecommendProviderInformation struct {
 	Name string `json:"name"`
 	// Localized display names for the Provider, if any, keyed by lowercase BCP 47 language codes (eg \"fr\").              If a particular language code is not present, fall back to `name`.              This should not be confused for the list of languages the Provider officially supports.
 	LocalizedDisplayNames map[string]string `json:"localizedDisplayNames,omitempty"`
-	// A URL pointing to the provider's logo
-	LogoUrl string `json:"logoUrl"`
+	// The URL of the provider's app logo. The filename extension identifies the image format.
+	AppLogoUrl string `json:"appLogoUrl"`
+	// The URL of the provider's logo for light surfaces. The filename extension identifies the image format.
+	LightLogoUrl string `json:"lightLogoUrl"`
+	// The URL of the provider's logo for dark surfaces. The filename extension identifies the image format.
+	DarkLogoUrl string `json:"darkLogoUrl"`
 	// The Provider's subtext recommended to be shown next to the name.              This is flavor text, not a full, human-readable description of the provider.
 	Subtext string `json:"subtext"`
 	// The current health status of the provider
@@ -136,28 +140,76 @@ func (o *RecommendProviderInformation) SetLocalizedDisplayNames(v map[string]str
 	o.LocalizedDisplayNames = v
 }
 
-// GetLogoUrl returns the LogoUrl field value
-func (o *RecommendProviderInformation) GetLogoUrl() string {
+// GetAppLogoUrl returns the AppLogoUrl field value
+func (o *RecommendProviderInformation) GetAppLogoUrl() string {
 	if o == nil {
 		var ret string
 		return ret
 	}
 
-	return o.LogoUrl
+	return o.AppLogoUrl
 }
 
-// GetLogoUrlOk returns a tuple with the LogoUrl field value
+// GetAppLogoUrlOk returns a tuple with the AppLogoUrl field value
 // and a boolean to check if the value has been set.
-func (o *RecommendProviderInformation) GetLogoUrlOk() (*string, bool) {
+func (o *RecommendProviderInformation) GetAppLogoUrlOk() (*string, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.LogoUrl, true
+	return &o.AppLogoUrl, true
 }
 
-// SetLogoUrl sets field value
-func (o *RecommendProviderInformation) SetLogoUrl(v string) {
-	o.LogoUrl = v
+// SetAppLogoUrl sets field value
+func (o *RecommendProviderInformation) SetAppLogoUrl(v string) {
+	o.AppLogoUrl = v
+}
+
+// GetLightLogoUrl returns the LightLogoUrl field value
+func (o *RecommendProviderInformation) GetLightLogoUrl() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.LightLogoUrl
+}
+
+// GetLightLogoUrlOk returns a tuple with the LightLogoUrl field value
+// and a boolean to check if the value has been set.
+func (o *RecommendProviderInformation) GetLightLogoUrlOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.LightLogoUrl, true
+}
+
+// SetLightLogoUrl sets field value
+func (o *RecommendProviderInformation) SetLightLogoUrl(v string) {
+	o.LightLogoUrl = v
+}
+
+// GetDarkLogoUrl returns the DarkLogoUrl field value
+func (o *RecommendProviderInformation) GetDarkLogoUrl() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.DarkLogoUrl
+}
+
+// GetDarkLogoUrlOk returns a tuple with the DarkLogoUrl field value
+// and a boolean to check if the value has been set.
+func (o *RecommendProviderInformation) GetDarkLogoUrlOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.DarkLogoUrl, true
+}
+
+// SetDarkLogoUrl sets field value
+func (o *RecommendProviderInformation) SetDarkLogoUrl(v string) {
+	o.DarkLogoUrl = v
 }
 
 // GetSubtext returns the Subtext field value
@@ -328,7 +380,9 @@ func (o RecommendProviderInformation) ToMap() (map[string]interface{}, error) {
 	if o.LocalizedDisplayNames != nil {
 		toSerialize["localizedDisplayNames"] = o.LocalizedDisplayNames
 	}
-	toSerialize["logoUrl"] = o.LogoUrl
+	toSerialize["appLogoUrl"] = o.AppLogoUrl
+	toSerialize["lightLogoUrl"] = o.LightLogoUrl
+	toSerialize["darkLogoUrl"] = o.DarkLogoUrl
 	toSerialize["subtext"] = o.Subtext
 	toSerialize["health"] = o.Health
 	if o.SubProviders != nil {
@@ -352,7 +406,9 @@ func (o *RecommendProviderInformation) UnmarshalJSON(data []byte) (err error) {
 	requiredProperties := []string{
 		"id",
 		"name",
-		"logoUrl",
+		"appLogoUrl",
+		"lightLogoUrl",
+		"darkLogoUrl",
 		"subtext",
 		"health",
 		"regions",
@@ -390,7 +446,9 @@ func (o *RecommendProviderInformation) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "id")
 		delete(additionalProperties, "name")
 		delete(additionalProperties, "localizedDisplayNames")
-		delete(additionalProperties, "logoUrl")
+		delete(additionalProperties, "appLogoUrl")
+		delete(additionalProperties, "lightLogoUrl")
+		delete(additionalProperties, "darkLogoUrl")
 		delete(additionalProperties, "subtext")
 		delete(additionalProperties, "health")
 		delete(additionalProperties, "subProviders")

@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 **DateOfBirth** | Pointer to **NullableString** | The date of birth of the verified individual.              Availability by ID document issuing country: always returned for supported issuing countries except Belgium, where it is best effort. | [optional] 
 **Email** | Pointer to **NullableString** | The email address of the verified individual.              Availability by ID document issuing country: best effort for all supported issuing countries. | [optional] 
 **PhoneNumber** | Pointer to **NullableString** | The phone number of the verified individual, with a leading + country calling code.              Availability by ID document issuing country: always returned for all supported issuing countries. | [optional] 
+**DocumentExpirationDate** | Pointer to **NullableString** | Document expiration date in YYYY-MM-DD format, preserving the source date interpretation. | [optional] 
 **Sub** | Pointer to **NullableString** | The stable OpenID Connect (OIDC) subject (sub) identifier.              This should be a stable identifier, however, if a user deletes and recreates an account, this identifier will change. | [optional] 
 **FullName** | Pointer to **NullableString** | The full name of the verified individual.              Availability by ID document issuing country: always returned for all supported issuing countries. | [optional] 
 **GivenName** | Pointer to **NullableString** | The given name of the verified individual.              Availability by ID document issuing country: best effort for all supported issuing countries. | [optional] 
@@ -146,6 +147,41 @@ HasPhoneNumber returns a boolean if a field has been set.
 `func (o *ItsmeProviderOutput) UnsetPhoneNumber()`
 
 UnsetPhoneNumber ensures that no value is present for PhoneNumber, not even an explicit nil
+### GetDocumentExpirationDate
+
+`func (o *ItsmeProviderOutput) GetDocumentExpirationDate() string`
+
+GetDocumentExpirationDate returns the DocumentExpirationDate field if non-nil, zero value otherwise.
+
+### GetDocumentExpirationDateOk
+
+`func (o *ItsmeProviderOutput) GetDocumentExpirationDateOk() (*string, bool)`
+
+GetDocumentExpirationDateOk returns a tuple with the DocumentExpirationDate field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetDocumentExpirationDate
+
+`func (o *ItsmeProviderOutput) SetDocumentExpirationDate(v string)`
+
+SetDocumentExpirationDate sets DocumentExpirationDate field to given value.
+
+### HasDocumentExpirationDate
+
+`func (o *ItsmeProviderOutput) HasDocumentExpirationDate() bool`
+
+HasDocumentExpirationDate returns a boolean if a field has been set.
+
+### SetDocumentExpirationDateNil
+
+`func (o *ItsmeProviderOutput) SetDocumentExpirationDateNil(b bool)`
+
+ SetDocumentExpirationDateNil sets the value for DocumentExpirationDate to be an explicit nil
+
+### UnsetDocumentExpirationDate
+`func (o *ItsmeProviderOutput) UnsetDocumentExpirationDate()`
+
+UnsetDocumentExpirationDate ensures that no value is present for DocumentExpirationDate, not even an explicit nil
 ### GetSub
 
 `func (o *ItsmeProviderOutput) GetSub() string`

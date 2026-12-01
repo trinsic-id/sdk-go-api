@@ -5,19 +5,10 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **AAtHandySignaturLogin** | Pointer to [**NullableAustriaHandySignaturProviderOutput**](AustriaHandySignaturProviderOutput.md) | Exposed properties for the &#x60;a-at-handy-signatur-login&#x60; Provider which do not directly map to the normalized IdentityData model. | [optional] 
-**ABeIdLogin** | Pointer to [**NullableBelgiumIdCardProviderOutput**](BelgiumIdCardProviderOutput.md) | Exposed properties for the &#x60;a-be-id-login&#x60; Provider which do not directly map to the normalized IdentityData model. | [optional] 
 **AEdoappEidLogin** | Pointer to [**NullablePolandEdoAppProviderOutput**](PolandEdoAppProviderOutput.md) | Exposed properties for the &#x60;a-edoapp-eid-login&#x60; Provider which do not directly map to the normalized IdentityData model. | [optional] 
-**AEeWebEidLogin** | Pointer to [**NullableEstoniaIdCardProviderOutput**](EstoniaIdCardProviderOutput.md) | Exposed properties for the &#x60;a-ee-web-eid-login&#x60; Provider which do not directly map to the normalized IdentityData model. | [optional] 
-**AFiIdLogin** | Pointer to [**NullableFinlandIdCardProviderOutput**](FinlandIdCardProviderOutput.md) | Exposed properties for the &#x60;a-fi-id-login&#x60; Provider which do not directly map to the normalized IdentityData model. | [optional] 
-**AFrejaEidLogin** | Pointer to [**NullableFrejaIndirectProviderOutput**](FrejaIndirectProviderOutput.md) | Exposed properties for the &#x60;a-freja-eid-login&#x60; Provider which do not directly map to the normalized IdentityData model. | [optional] 
 **AItsmeLogin** | Pointer to [**NullableItsmeLoginProviderOutput**](ItsmeLoginProviderOutput.md) | Exposed properties for the &#x60;a-itsme-login&#x60; Provider which do not directly map to the normalized IdentityData model. | [optional] 
-**ALtIdLogin** | Pointer to [**NullableLithuaniaIdCardProviderOutput**](LithuaniaIdCardProviderOutput.md) | Exposed properties for the &#x60;a-lt-id-login&#x60; Provider which do not directly map to the normalized IdentityData model. | [optional] 
-**ALvEparakstsIdLogin** | Pointer to [**NullableLatviaEparakstsProviderOutput**](LatviaEparakstsProviderOutput.md) | Exposed properties for the &#x60;a-lv-eparaksts-id-login&#x60; Provider which do not directly map to the normalized IdentityData model. | [optional] 
 **ALvEparakstsMobileLogin** | Pointer to [**NullableLatviaEparakstsMobileProviderOutput**](LatviaEparakstsMobileProviderOutput.md) | Exposed properties for the &#x60;a-lv-eparaksts-mobile-login&#x60; Provider which do not directly map to the normalized IdentityData model. | [optional] 
-**AMojeid** | Pointer to [**NullableCzechiaMojeIdProviderOutput**](CzechiaMojeIdProviderOutput.md) | Exposed properties for the &#x60;a-mojeid&#x60; Provider which do not directly map to the normalized IdentityData model. | [optional] 
 **APlMojeidLogin** | Pointer to [**NullablePolandMojeIdProviderOutput**](PolandMojeIdProviderOutput.md) | Exposed properties for the &#x60;a-pl-mojeid-login&#x60; Provider which do not directly map to the normalized IdentityData model. | [optional] 
-**APtIdLogin** | Pointer to [**NullablePortugalIdCardProviderOutput**](PortugalIdCardProviderOutput.md) | Exposed properties for the &#x60;a-pt-id-login&#x60; Provider which do not directly map to the normalized IdentityData model. | [optional] 
-**ARsIdLogin** | Pointer to [**NullableSerbiaIdCardProviderOutput**](SerbiaIdCardProviderOutput.md) | Exposed properties for the &#x60;a-rs-id-login&#x60; Provider which do not directly map to the normalized IdentityData model. | [optional] 
 **AppleWallet** | Pointer to [**NullableAppleWalletProviderOutput**](AppleWalletProviderOutput.md) | Exposed properties for the &#x60;apple-wallet&#x60; Provider which do not directly map to the normalized IdentityData model. | [optional] 
 **Audkenni** | Pointer to [**NullableAudkenniProviderOutput**](AudkenniProviderOutput.md) | Exposed properties for the &#x60;audkenni&#x60; provider which do not directly map to the normalized IdentityData model. | [optional] 
 **AustraliaConnectId** | Pointer to [**NullableConnectIdProviderOutput**](ConnectIdProviderOutput.md) | Exposed properties for the &#x60;australia-connect-id&#x60; Provider which do not directly map to the normalized IdentityData model. | [optional] 
@@ -30,6 +21,7 @@ Name | Type | Description | Notes
 **ColombiaCcLookup** | Pointer to [**NullableColombiaCcProviderOutput**](ColombiaCcProviderOutput.md) | Exposed properties for the &#x60;colombia-cc-lookup&#x60; Provider which do not directly map to the normalized IdentityData model. | [optional] 
 **CoteDivoireNidLookup2** | Pointer to [**NullableCoteDIvoireNidLookup2ProviderOutput**](CoteDIvoireNidLookup2ProviderOutput.md) | Exposed properties for the &#x60;cote-divoire-nid-lookup-2&#x60; Provider which do not directly map to the normalized IdentityData model. | [optional] 
 **DenmarkAltid** | Pointer to [**NullableDenmarkAltIdProviderOutput**](DenmarkAltIdProviderOutput.md) | Exposed properties for the &#x60;denmark-altid&#x60; Provider which do not directly map to the normalized IdentityData model. | [optional] 
+**Digidentity** | Pointer to [**NullableDigidentityProviderOutput**](DigidentityProviderOutput.md) | Identity values and verification results returned for the digidentity provider. | [optional] 
 **ElSalvadorDuiLookup** | Pointer to [**NullableElSalvadorDuiProviderOutput**](ElSalvadorDuiProviderOutput.md) | Exposed properties for the &#x60;el-salvador-dui-lookup&#x60; Provider which do not directly map to the normalized IdentityData model. | [optional] 
 **CzechBankId** | Pointer to [**NullableCzechBankIdProviderOutput**](CzechBankIdProviderOutput.md) | Exposed properties for the &#x60;czech-bank-id&#x60; Provider which do not directly map to the normalized IdentityData model. | [optional] 
 **CzechRepublicMojeid** | Pointer to [**NullableCzechMojeIdProviderOutput**](CzechMojeIdProviderOutput.md) | Exposed properties for the &#x60;czech-moje-id&#x60; Provider which do not directly map to the normalized IdentityData model. | [optional] 
@@ -46,7 +38,7 @@ Name | Type | Description | Notes
 **GuatemalaCuiLookup** | Pointer to [**NullableGuatemalaCuiProviderOutput**](GuatemalaCuiProviderOutput.md) | Exposed properties for the &#x60;guatemala-cui-lookup&#x60; Provider which do not directly map to the normalized IdentityData model. | [optional] 
 **PanamaCedulaLookup** | Pointer to [**NullablePanamaCedulaProviderOutput**](PanamaCedulaProviderOutput.md) | Exposed properties for the &#x60;panama-cedula-lookup&#x60; Provider which do not directly map to the normalized IdentityData model. | [optional] 
 **IndiaDigilockerAadhaar** | Pointer to [**NullableDigilockerAadhaarProviderOutput**](DigilockerAadhaarProviderOutput.md) | Exposed properties for the &#x60;india-digilocker-aadhaar&#x60; Provider which do not directly map to the normalized IdentityData model. | [optional] 
-**IndiaDigilockerAadhaarFetch** | Pointer to [**NullableSignzyIndiaAadhaarFetchProviderOutput**](SignzyIndiaAadhaarFetchProviderOutput.md) | Exposed properties for the &#x60;india-digilocker-aadhaar-fetch&#x60; Provider which do not directly map to the normalized IdentityData model. | [optional] 
+**IndiaDigilockerAadhaarFetch** | Pointer to [**NullableIndiaDigilockerAadhaarFetchProviderOutput**](IndiaDigilockerAadhaarFetchProviderOutput.md) | Exposed properties for the &#x60;india-digilocker-aadhaar-fetch&#x60; Provider which do not directly map to the normalized IdentityData model. | [optional] 
 **IndiaDigilockerAadhaarMatch** | Pointer to [**NullableIndiaDigilockerAadhaarMatchProviderOutput**](IndiaDigilockerAadhaarMatchProviderOutput.md) | Exposed properties for the &#x60;india-digilocker-aadhaar-match&#x60; Provider which do not directly map to the normalized IdentityData model. | [optional] 
 **IndiaPanLookup** | Pointer to [**NullableIndiaPanLookupProviderOutput**](IndiaPanLookupProviderOutput.md) | Exposed properties for the &#x60;india-pan-lookup&#x60; Provider which do not directly map to the normalized IdentityData model. | [optional] 
 **IndonesiaDukcapilMatch** | Pointer to [**NullableIndonesiaDukcapilMatchProviderOutput**](IndonesiaDukcapilMatchProviderOutput.md) | Exposed properties for the &#x60;indonesia-dukcapil-match&#x60; Provider which do not directly map to the normalized IdentityData model. | [optional] 
@@ -58,16 +50,13 @@ Name | Type | Description | Notes
 **JordanSanad** | Pointer to [**NullableSanadProviderOutput**](SanadProviderOutput.md) | Exposed properties for the &#x60;jordan-sanad&#x60; Provider which do not directly map to the normalized IdentityData model. | [optional] 
 **KenyaNidLookup2** | Pointer to [**NullableKenyaNidLookup2ProviderOutput**](KenyaNidLookup2ProviderOutput.md) | Exposed properties for the &#x60;kenya-nid-lookup-2&#x60; Provider which do not directly map to the normalized IdentityData model. | [optional] 
 **KenyaNidLookup3** | Pointer to [**NullableKenyaNidLookup3ProviderOutput**](KenyaNidLookup3ProviderOutput.md) | Exposed properties for the &#x60;kenya-nid-lookup-3&#x60; Provider which do not directly map to the normalized IdentityData model. | [optional] 
-**KenyaNidMatch2** | Pointer to [**NullableKenyaNidMatch2ProviderOutput**](KenyaNidMatch2ProviderOutput.md) | Exposed properties for the &#x60;kenya-nid-match-2&#x60; Provider which do not directly map to the normalized IdentityData model. | [optional] 
 **KoreaTelcoMatch** | Pointer to [**NullableKoreaTelcoMatchProviderOutput**](KoreaTelcoMatchProviderOutput.md) | Exposed properties for the &#x60;korea-telco-match&#x60; Provider which do not directly map to the normalized IdentityData model. | [optional] 
-**LloydsSmartId** | Pointer to [**NullableLloydsSmartIdProviderOutput**](LloydsSmartIdProviderOutput.md) | Exposed properties for the &#x60;lloyds-smart-id&#x60; Provider which do not directly map to the normalized IdentityData model. | [optional] 
 **MexicoCurpLookup** | Pointer to [**NullableMexicoCurpProviderOutput**](MexicoCurpProviderOutput.md) | Exposed properties for the &#x60;mexico-curp-lookup&#x60; Provider which do not directly map to the normalized IdentityData model. | [optional] 
 **MobileId** | Pointer to [**NullableMobileIdProviderOutput**](MobileIdProviderOutput.md) | Exposed properties for the &#x60;mobile-id&#x60; Provider which do not directly map to the normalized IdentityData model. | [optional] 
 **MoldovaEvoWallet** | Pointer to [**NullableMoldovaEvoWalletProviderOutput**](MoldovaEvoWalletProviderOutput.md) | Exposed properties for the &#x60;moldova-evo-wallet&#x60; Provider which do not directly map to the normalized IdentityData model. | [optional] 
 **NetherlandsEudiSandbox** | Pointer to [**NullableNetherlandsEudiSandboxProviderOutput**](NetherlandsEudiSandboxProviderOutput.md) | Exposed properties for the &#x60;netherlands-eudi-sandbox&#x60; Provider which do not directly map to the normalized IdentityData model. | [optional] 
 **NigeriaNinLookup2** | Pointer to [**NullableNigeriaNinLookup2ProviderOutput**](NigeriaNinLookup2ProviderOutput.md) | Exposed properties for the &#x60;nigeria-nin-lookup-2&#x60; Provider which do not directly map to the normalized IdentityData model. | [optional] 
 **NigeriaNinLookup3** | Pointer to [**NullableNigeriaNinLookup3ProviderOutput**](NigeriaNinLookup3ProviderOutput.md) | Exposed properties for the &#x60;nigeria-nin-lookup-3&#x60; Provider which do not directly map to the normalized IdentityData model. | [optional] 
-**NigeriaNinMatch2** | Pointer to [**NullableNigeriaNinMatch2ProviderOutput**](NigeriaNinMatch2ProviderOutput.md) | Exposed properties for the &#x60;nigeria-nin-match-2&#x60; Provider which do not directly map to the normalized IdentityData model. | [optional] 
 **Oneid** | Pointer to [**NullableOneIdProviderOutput**](OneIdProviderOutput.md) | Exposed properties for the &#x60;oneid&#x60; Provider which do not directly map to the normalized IdentityData model. | [optional] 
 **Revolut** | Pointer to [**NullableRevolutProviderOutput**](RevolutProviderOutput.md) | Identity claims returned by Revolut. | [optional] 
 **PeruDniLookup** | Pointer to [**NullablePeruDniProviderOutput**](PeruDniProviderOutput.md) | Exposed properties for the &#x60;peru-dni-lookup&#x60; Provider which do not directly map to the normalized IdentityData model. | [optional] 
@@ -83,18 +72,19 @@ Name | Type | Description | Notes
 **SingpassMyinfo** | Pointer to [**NullableSingpassMyInfoProviderOutput**](SingpassMyInfoProviderOutput.md) | Exposed properties for the &#x60;singpass-myinfo&#x60; Provider which do not directly map to the normalized IdentityData model. | [optional] 
 **SmartId** | Pointer to [**NullableSmartIdProviderOutput**](SmartIdProviderOutput.md) | Exposed properties for the &#x60;smart-id&#x60; Provider which do not directly map to the normalized IdentityData model. | [optional] 
 **SouthAfricaNidLookup2** | Pointer to [**NullableSouthAfricaNidLookup2ProviderOutput**](SouthAfricaNidLookup2ProviderOutput.md) | Exposed properties for the &#x60;south-africa-nid-lookup-2&#x60; Provider which do not directly map to the normalized IdentityData model. | [optional] 
-**SouthAfricaNidMatch2** | Pointer to [**NullableSouthAfricaNidMatch2ProviderOutput**](SouthAfricaNidMatch2ProviderOutput.md) | Exposed properties for the &#x60;south-africa-nid-match-2&#x60; Provider which do not directly map to the normalized IdentityData model. | [optional] 
 **UaePass** | Pointer to [**NullableUAEPassProviderOutput**](UAEPassProviderOutput.md) | Exposed properties for the &#x60;uae-pass&#x60; Provider which do not directly map to the normalized IdentityData model. | [optional] 
 **UgandaNidMatch2** | Pointer to [**NullableUgandaNidMatch2ProviderOutput**](UgandaNidMatch2ProviderOutput.md) | Exposed properties for the &#x60;uganda-nid-match-2&#x60; Provider which do not directly map to the normalized IdentityData model. | [optional] 
 **UkEvisaLookup** | Pointer to [**NullableUnitedKingdomEvisaProviderOutput**](UnitedKingdomEvisaProviderOutput.md) | Exposed properties for the &#x60;uk-evisa-lookup&#x60; Provider which do not directly map to the normalized IdentityData model. | [optional] 
 **SwedenBankid** | Pointer to [**NullableSwedenBankIdProviderOutput**](SwedenBankIdProviderOutput.md) | Exposed properties for the &#x60;sweden-bankid&#x60; Provider which do not directly map to the normalized IdentityData model. | [optional] 
 **UkraineDiia** | Pointer to [**NullableDiiaProviderOutput**](DiiaProviderOutput.md) | Exposed properties for the &#x60;ukraine-diia&#x60; Provider which do not directly map to the normalized IdentityData model. | [optional] 
 **UsaAlaskaMobileId** | Pointer to [**NullableAlaskaMobileIdProviderOutput**](AlaskaMobileIdProviderOutput.md) | Exposed properties for the &#x60;usa-alaska-mobile-id&#x60; Provider which do not directly map to the normalized IdentityData model. | [optional] 
+**UsaArkansasMobileId** | Pointer to [**NullableIdemiaMobileIdProviderOutput**](IdemiaMobileIdProviderOutput.md) | Exposed properties for the &#x60;usa-arkansas-mobile-id&#x60; Provider which do not directly map to the normalized IdentityData model. | [optional] 
+**UsaKentuckyMobileId** | Pointer to [**NullableIdemiaMobileIdProviderOutput**](IdemiaMobileIdProviderOutput.md) | Exposed properties for the &#x60;usa-kentucky-mobile-id&#x60; Provider which do not directly map to the normalized IdentityData model. | [optional] 
 **UsaLouisianaWallet** | Pointer to [**NullableLaWalletProviderOutput**](LaWalletProviderOutput.md) | Exposed properties for the &#x60;usa-louisiana-wallet&#x60; Provider which do not directly map to the normalized IdentityData model. | [optional] 
 **UsaNewYorkMobileId** | Pointer to [**NullableIdemiaMobileIdProviderOutput**](IdemiaMobileIdProviderOutput.md) | Exposed properties for the &#x60;usa-new-york-mobile-id&#x60; Provider which do not directly map to the normalized IdentityData model. | [optional] 
+**UsaWestVirginiaMobileId** | Pointer to [**NullableIdemiaMobileIdProviderOutput**](IdemiaMobileIdProviderOutput.md) | Exposed properties for the &#x60;usa-west-virginia-mobile-id&#x60; Provider which do not directly map to the normalized IdentityData model. | [optional] 
 **NetherlandsIdin** | Pointer to [**NullableNetherlandsIdinProviderOutput**](NetherlandsIdinProviderOutput.md) | Exposed properties for the &#x60;netherlands-idin&#x60; Provider which do not directly map to the normalized IdentityData model. | [optional] 
 **Yoti** | Pointer to [**NullableYotiProviderOutput**](YotiProviderOutput.md) | Exposed properties for the &#x60;yoti&#x60; Provider which do not directly map to the normalized IdentityData model. | [optional] 
-**YotiDeeplink** | Pointer to [**NullableYotiDeeplinkProviderOutput**](YotiDeeplinkProviderOutput.md) | Exposed properties for the &#x60;yoti-deeplink&#x60; Provider which do not directly map to the normalized IdentityData model. | [optional] 
 **ZimbabweNidLookup2** | Pointer to [**NullableZimbabweNidLookup2ProviderOutput**](ZimbabweNidLookup2ProviderOutput.md) | Exposed properties for the &#x60;zimbabwe-nid-lookup-2&#x60; Provider which do not directly map to the normalized IdentityData model. | [optional] 
 
 ## Methods
@@ -148,41 +138,6 @@ HasAAtHandySignaturLogin returns a boolean if a field has been set.
 `func (o *ProviderOutput) UnsetAAtHandySignaturLogin()`
 
 UnsetAAtHandySignaturLogin ensures that no value is present for AAtHandySignaturLogin, not even an explicit nil
-### GetABeIdLogin
-
-`func (o *ProviderOutput) GetABeIdLogin() BelgiumIdCardProviderOutput`
-
-GetABeIdLogin returns the ABeIdLogin field if non-nil, zero value otherwise.
-
-### GetABeIdLoginOk
-
-`func (o *ProviderOutput) GetABeIdLoginOk() (*BelgiumIdCardProviderOutput, bool)`
-
-GetABeIdLoginOk returns a tuple with the ABeIdLogin field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetABeIdLogin
-
-`func (o *ProviderOutput) SetABeIdLogin(v BelgiumIdCardProviderOutput)`
-
-SetABeIdLogin sets ABeIdLogin field to given value.
-
-### HasABeIdLogin
-
-`func (o *ProviderOutput) HasABeIdLogin() bool`
-
-HasABeIdLogin returns a boolean if a field has been set.
-
-### SetABeIdLoginNil
-
-`func (o *ProviderOutput) SetABeIdLoginNil(b bool)`
-
- SetABeIdLoginNil sets the value for ABeIdLogin to be an explicit nil
-
-### UnsetABeIdLogin
-`func (o *ProviderOutput) UnsetABeIdLogin()`
-
-UnsetABeIdLogin ensures that no value is present for ABeIdLogin, not even an explicit nil
 ### GetAEdoappEidLogin
 
 `func (o *ProviderOutput) GetAEdoappEidLogin() PolandEdoAppProviderOutput`
@@ -218,111 +173,6 @@ HasAEdoappEidLogin returns a boolean if a field has been set.
 `func (o *ProviderOutput) UnsetAEdoappEidLogin()`
 
 UnsetAEdoappEidLogin ensures that no value is present for AEdoappEidLogin, not even an explicit nil
-### GetAEeWebEidLogin
-
-`func (o *ProviderOutput) GetAEeWebEidLogin() EstoniaIdCardProviderOutput`
-
-GetAEeWebEidLogin returns the AEeWebEidLogin field if non-nil, zero value otherwise.
-
-### GetAEeWebEidLoginOk
-
-`func (o *ProviderOutput) GetAEeWebEidLoginOk() (*EstoniaIdCardProviderOutput, bool)`
-
-GetAEeWebEidLoginOk returns a tuple with the AEeWebEidLogin field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetAEeWebEidLogin
-
-`func (o *ProviderOutput) SetAEeWebEidLogin(v EstoniaIdCardProviderOutput)`
-
-SetAEeWebEidLogin sets AEeWebEidLogin field to given value.
-
-### HasAEeWebEidLogin
-
-`func (o *ProviderOutput) HasAEeWebEidLogin() bool`
-
-HasAEeWebEidLogin returns a boolean if a field has been set.
-
-### SetAEeWebEidLoginNil
-
-`func (o *ProviderOutput) SetAEeWebEidLoginNil(b bool)`
-
- SetAEeWebEidLoginNil sets the value for AEeWebEidLogin to be an explicit nil
-
-### UnsetAEeWebEidLogin
-`func (o *ProviderOutput) UnsetAEeWebEidLogin()`
-
-UnsetAEeWebEidLogin ensures that no value is present for AEeWebEidLogin, not even an explicit nil
-### GetAFiIdLogin
-
-`func (o *ProviderOutput) GetAFiIdLogin() FinlandIdCardProviderOutput`
-
-GetAFiIdLogin returns the AFiIdLogin field if non-nil, zero value otherwise.
-
-### GetAFiIdLoginOk
-
-`func (o *ProviderOutput) GetAFiIdLoginOk() (*FinlandIdCardProviderOutput, bool)`
-
-GetAFiIdLoginOk returns a tuple with the AFiIdLogin field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetAFiIdLogin
-
-`func (o *ProviderOutput) SetAFiIdLogin(v FinlandIdCardProviderOutput)`
-
-SetAFiIdLogin sets AFiIdLogin field to given value.
-
-### HasAFiIdLogin
-
-`func (o *ProviderOutput) HasAFiIdLogin() bool`
-
-HasAFiIdLogin returns a boolean if a field has been set.
-
-### SetAFiIdLoginNil
-
-`func (o *ProviderOutput) SetAFiIdLoginNil(b bool)`
-
- SetAFiIdLoginNil sets the value for AFiIdLogin to be an explicit nil
-
-### UnsetAFiIdLogin
-`func (o *ProviderOutput) UnsetAFiIdLogin()`
-
-UnsetAFiIdLogin ensures that no value is present for AFiIdLogin, not even an explicit nil
-### GetAFrejaEidLogin
-
-`func (o *ProviderOutput) GetAFrejaEidLogin() FrejaIndirectProviderOutput`
-
-GetAFrejaEidLogin returns the AFrejaEidLogin field if non-nil, zero value otherwise.
-
-### GetAFrejaEidLoginOk
-
-`func (o *ProviderOutput) GetAFrejaEidLoginOk() (*FrejaIndirectProviderOutput, bool)`
-
-GetAFrejaEidLoginOk returns a tuple with the AFrejaEidLogin field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetAFrejaEidLogin
-
-`func (o *ProviderOutput) SetAFrejaEidLogin(v FrejaIndirectProviderOutput)`
-
-SetAFrejaEidLogin sets AFrejaEidLogin field to given value.
-
-### HasAFrejaEidLogin
-
-`func (o *ProviderOutput) HasAFrejaEidLogin() bool`
-
-HasAFrejaEidLogin returns a boolean if a field has been set.
-
-### SetAFrejaEidLoginNil
-
-`func (o *ProviderOutput) SetAFrejaEidLoginNil(b bool)`
-
- SetAFrejaEidLoginNil sets the value for AFrejaEidLogin to be an explicit nil
-
-### UnsetAFrejaEidLogin
-`func (o *ProviderOutput) UnsetAFrejaEidLogin()`
-
-UnsetAFrejaEidLogin ensures that no value is present for AFrejaEidLogin, not even an explicit nil
 ### GetAItsmeLogin
 
 `func (o *ProviderOutput) GetAItsmeLogin() ItsmeLoginProviderOutput`
@@ -358,76 +208,6 @@ HasAItsmeLogin returns a boolean if a field has been set.
 `func (o *ProviderOutput) UnsetAItsmeLogin()`
 
 UnsetAItsmeLogin ensures that no value is present for AItsmeLogin, not even an explicit nil
-### GetALtIdLogin
-
-`func (o *ProviderOutput) GetALtIdLogin() LithuaniaIdCardProviderOutput`
-
-GetALtIdLogin returns the ALtIdLogin field if non-nil, zero value otherwise.
-
-### GetALtIdLoginOk
-
-`func (o *ProviderOutput) GetALtIdLoginOk() (*LithuaniaIdCardProviderOutput, bool)`
-
-GetALtIdLoginOk returns a tuple with the ALtIdLogin field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetALtIdLogin
-
-`func (o *ProviderOutput) SetALtIdLogin(v LithuaniaIdCardProviderOutput)`
-
-SetALtIdLogin sets ALtIdLogin field to given value.
-
-### HasALtIdLogin
-
-`func (o *ProviderOutput) HasALtIdLogin() bool`
-
-HasALtIdLogin returns a boolean if a field has been set.
-
-### SetALtIdLoginNil
-
-`func (o *ProviderOutput) SetALtIdLoginNil(b bool)`
-
- SetALtIdLoginNil sets the value for ALtIdLogin to be an explicit nil
-
-### UnsetALtIdLogin
-`func (o *ProviderOutput) UnsetALtIdLogin()`
-
-UnsetALtIdLogin ensures that no value is present for ALtIdLogin, not even an explicit nil
-### GetALvEparakstsIdLogin
-
-`func (o *ProviderOutput) GetALvEparakstsIdLogin() LatviaEparakstsProviderOutput`
-
-GetALvEparakstsIdLogin returns the ALvEparakstsIdLogin field if non-nil, zero value otherwise.
-
-### GetALvEparakstsIdLoginOk
-
-`func (o *ProviderOutput) GetALvEparakstsIdLoginOk() (*LatviaEparakstsProviderOutput, bool)`
-
-GetALvEparakstsIdLoginOk returns a tuple with the ALvEparakstsIdLogin field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetALvEparakstsIdLogin
-
-`func (o *ProviderOutput) SetALvEparakstsIdLogin(v LatviaEparakstsProviderOutput)`
-
-SetALvEparakstsIdLogin sets ALvEparakstsIdLogin field to given value.
-
-### HasALvEparakstsIdLogin
-
-`func (o *ProviderOutput) HasALvEparakstsIdLogin() bool`
-
-HasALvEparakstsIdLogin returns a boolean if a field has been set.
-
-### SetALvEparakstsIdLoginNil
-
-`func (o *ProviderOutput) SetALvEparakstsIdLoginNil(b bool)`
-
- SetALvEparakstsIdLoginNil sets the value for ALvEparakstsIdLogin to be an explicit nil
-
-### UnsetALvEparakstsIdLogin
-`func (o *ProviderOutput) UnsetALvEparakstsIdLogin()`
-
-UnsetALvEparakstsIdLogin ensures that no value is present for ALvEparakstsIdLogin, not even an explicit nil
 ### GetALvEparakstsMobileLogin
 
 `func (o *ProviderOutput) GetALvEparakstsMobileLogin() LatviaEparakstsMobileProviderOutput`
@@ -463,41 +243,6 @@ HasALvEparakstsMobileLogin returns a boolean if a field has been set.
 `func (o *ProviderOutput) UnsetALvEparakstsMobileLogin()`
 
 UnsetALvEparakstsMobileLogin ensures that no value is present for ALvEparakstsMobileLogin, not even an explicit nil
-### GetAMojeid
-
-`func (o *ProviderOutput) GetAMojeid() CzechiaMojeIdProviderOutput`
-
-GetAMojeid returns the AMojeid field if non-nil, zero value otherwise.
-
-### GetAMojeidOk
-
-`func (o *ProviderOutput) GetAMojeidOk() (*CzechiaMojeIdProviderOutput, bool)`
-
-GetAMojeidOk returns a tuple with the AMojeid field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetAMojeid
-
-`func (o *ProviderOutput) SetAMojeid(v CzechiaMojeIdProviderOutput)`
-
-SetAMojeid sets AMojeid field to given value.
-
-### HasAMojeid
-
-`func (o *ProviderOutput) HasAMojeid() bool`
-
-HasAMojeid returns a boolean if a field has been set.
-
-### SetAMojeidNil
-
-`func (o *ProviderOutput) SetAMojeidNil(b bool)`
-
- SetAMojeidNil sets the value for AMojeid to be an explicit nil
-
-### UnsetAMojeid
-`func (o *ProviderOutput) UnsetAMojeid()`
-
-UnsetAMojeid ensures that no value is present for AMojeid, not even an explicit nil
 ### GetAPlMojeidLogin
 
 `func (o *ProviderOutput) GetAPlMojeidLogin() PolandMojeIdProviderOutput`
@@ -533,76 +278,6 @@ HasAPlMojeidLogin returns a boolean if a field has been set.
 `func (o *ProviderOutput) UnsetAPlMojeidLogin()`
 
 UnsetAPlMojeidLogin ensures that no value is present for APlMojeidLogin, not even an explicit nil
-### GetAPtIdLogin
-
-`func (o *ProviderOutput) GetAPtIdLogin() PortugalIdCardProviderOutput`
-
-GetAPtIdLogin returns the APtIdLogin field if non-nil, zero value otherwise.
-
-### GetAPtIdLoginOk
-
-`func (o *ProviderOutput) GetAPtIdLoginOk() (*PortugalIdCardProviderOutput, bool)`
-
-GetAPtIdLoginOk returns a tuple with the APtIdLogin field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetAPtIdLogin
-
-`func (o *ProviderOutput) SetAPtIdLogin(v PortugalIdCardProviderOutput)`
-
-SetAPtIdLogin sets APtIdLogin field to given value.
-
-### HasAPtIdLogin
-
-`func (o *ProviderOutput) HasAPtIdLogin() bool`
-
-HasAPtIdLogin returns a boolean if a field has been set.
-
-### SetAPtIdLoginNil
-
-`func (o *ProviderOutput) SetAPtIdLoginNil(b bool)`
-
- SetAPtIdLoginNil sets the value for APtIdLogin to be an explicit nil
-
-### UnsetAPtIdLogin
-`func (o *ProviderOutput) UnsetAPtIdLogin()`
-
-UnsetAPtIdLogin ensures that no value is present for APtIdLogin, not even an explicit nil
-### GetARsIdLogin
-
-`func (o *ProviderOutput) GetARsIdLogin() SerbiaIdCardProviderOutput`
-
-GetARsIdLogin returns the ARsIdLogin field if non-nil, zero value otherwise.
-
-### GetARsIdLoginOk
-
-`func (o *ProviderOutput) GetARsIdLoginOk() (*SerbiaIdCardProviderOutput, bool)`
-
-GetARsIdLoginOk returns a tuple with the ARsIdLogin field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetARsIdLogin
-
-`func (o *ProviderOutput) SetARsIdLogin(v SerbiaIdCardProviderOutput)`
-
-SetARsIdLogin sets ARsIdLogin field to given value.
-
-### HasARsIdLogin
-
-`func (o *ProviderOutput) HasARsIdLogin() bool`
-
-HasARsIdLogin returns a boolean if a field has been set.
-
-### SetARsIdLoginNil
-
-`func (o *ProviderOutput) SetARsIdLoginNil(b bool)`
-
- SetARsIdLoginNil sets the value for ARsIdLogin to be an explicit nil
-
-### UnsetARsIdLogin
-`func (o *ProviderOutput) UnsetARsIdLogin()`
-
-UnsetARsIdLogin ensures that no value is present for ARsIdLogin, not even an explicit nil
 ### GetAppleWallet
 
 `func (o *ProviderOutput) GetAppleWallet() AppleWalletProviderOutput`
@@ -1023,6 +698,41 @@ HasDenmarkAltid returns a boolean if a field has been set.
 `func (o *ProviderOutput) UnsetDenmarkAltid()`
 
 UnsetDenmarkAltid ensures that no value is present for DenmarkAltid, not even an explicit nil
+### GetDigidentity
+
+`func (o *ProviderOutput) GetDigidentity() DigidentityProviderOutput`
+
+GetDigidentity returns the Digidentity field if non-nil, zero value otherwise.
+
+### GetDigidentityOk
+
+`func (o *ProviderOutput) GetDigidentityOk() (*DigidentityProviderOutput, bool)`
+
+GetDigidentityOk returns a tuple with the Digidentity field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetDigidentity
+
+`func (o *ProviderOutput) SetDigidentity(v DigidentityProviderOutput)`
+
+SetDigidentity sets Digidentity field to given value.
+
+### HasDigidentity
+
+`func (o *ProviderOutput) HasDigidentity() bool`
+
+HasDigidentity returns a boolean if a field has been set.
+
+### SetDigidentityNil
+
+`func (o *ProviderOutput) SetDigidentityNil(b bool)`
+
+ SetDigidentityNil sets the value for Digidentity to be an explicit nil
+
+### UnsetDigidentity
+`func (o *ProviderOutput) UnsetDigidentity()`
+
+UnsetDigidentity ensures that no value is present for Digidentity, not even an explicit nil
 ### GetElSalvadorDuiLookup
 
 `func (o *ProviderOutput) GetElSalvadorDuiLookup() ElSalvadorDuiProviderOutput`
@@ -1585,20 +1295,20 @@ HasIndiaDigilockerAadhaar returns a boolean if a field has been set.
 UnsetIndiaDigilockerAadhaar ensures that no value is present for IndiaDigilockerAadhaar, not even an explicit nil
 ### GetIndiaDigilockerAadhaarFetch
 
-`func (o *ProviderOutput) GetIndiaDigilockerAadhaarFetch() SignzyIndiaAadhaarFetchProviderOutput`
+`func (o *ProviderOutput) GetIndiaDigilockerAadhaarFetch() IndiaDigilockerAadhaarFetchProviderOutput`
 
 GetIndiaDigilockerAadhaarFetch returns the IndiaDigilockerAadhaarFetch field if non-nil, zero value otherwise.
 
 ### GetIndiaDigilockerAadhaarFetchOk
 
-`func (o *ProviderOutput) GetIndiaDigilockerAadhaarFetchOk() (*SignzyIndiaAadhaarFetchProviderOutput, bool)`
+`func (o *ProviderOutput) GetIndiaDigilockerAadhaarFetchOk() (*IndiaDigilockerAadhaarFetchProviderOutput, bool)`
 
 GetIndiaDigilockerAadhaarFetchOk returns a tuple with the IndiaDigilockerAadhaarFetch field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetIndiaDigilockerAadhaarFetch
 
-`func (o *ProviderOutput) SetIndiaDigilockerAadhaarFetch(v SignzyIndiaAadhaarFetchProviderOutput)`
+`func (o *ProviderOutput) SetIndiaDigilockerAadhaarFetch(v IndiaDigilockerAadhaarFetchProviderOutput)`
 
 SetIndiaDigilockerAadhaarFetch sets IndiaDigilockerAadhaarFetch field to given value.
 
@@ -2003,41 +1713,6 @@ HasKenyaNidLookup3 returns a boolean if a field has been set.
 `func (o *ProviderOutput) UnsetKenyaNidLookup3()`
 
 UnsetKenyaNidLookup3 ensures that no value is present for KenyaNidLookup3, not even an explicit nil
-### GetKenyaNidMatch2
-
-`func (o *ProviderOutput) GetKenyaNidMatch2() KenyaNidMatch2ProviderOutput`
-
-GetKenyaNidMatch2 returns the KenyaNidMatch2 field if non-nil, zero value otherwise.
-
-### GetKenyaNidMatch2Ok
-
-`func (o *ProviderOutput) GetKenyaNidMatch2Ok() (*KenyaNidMatch2ProviderOutput, bool)`
-
-GetKenyaNidMatch2Ok returns a tuple with the KenyaNidMatch2 field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetKenyaNidMatch2
-
-`func (o *ProviderOutput) SetKenyaNidMatch2(v KenyaNidMatch2ProviderOutput)`
-
-SetKenyaNidMatch2 sets KenyaNidMatch2 field to given value.
-
-### HasKenyaNidMatch2
-
-`func (o *ProviderOutput) HasKenyaNidMatch2() bool`
-
-HasKenyaNidMatch2 returns a boolean if a field has been set.
-
-### SetKenyaNidMatch2Nil
-
-`func (o *ProviderOutput) SetKenyaNidMatch2Nil(b bool)`
-
- SetKenyaNidMatch2Nil sets the value for KenyaNidMatch2 to be an explicit nil
-
-### UnsetKenyaNidMatch2
-`func (o *ProviderOutput) UnsetKenyaNidMatch2()`
-
-UnsetKenyaNidMatch2 ensures that no value is present for KenyaNidMatch2, not even an explicit nil
 ### GetKoreaTelcoMatch
 
 `func (o *ProviderOutput) GetKoreaTelcoMatch() KoreaTelcoMatchProviderOutput`
@@ -2073,41 +1748,6 @@ HasKoreaTelcoMatch returns a boolean if a field has been set.
 `func (o *ProviderOutput) UnsetKoreaTelcoMatch()`
 
 UnsetKoreaTelcoMatch ensures that no value is present for KoreaTelcoMatch, not even an explicit nil
-### GetLloydsSmartId
-
-`func (o *ProviderOutput) GetLloydsSmartId() LloydsSmartIdProviderOutput`
-
-GetLloydsSmartId returns the LloydsSmartId field if non-nil, zero value otherwise.
-
-### GetLloydsSmartIdOk
-
-`func (o *ProviderOutput) GetLloydsSmartIdOk() (*LloydsSmartIdProviderOutput, bool)`
-
-GetLloydsSmartIdOk returns a tuple with the LloydsSmartId field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetLloydsSmartId
-
-`func (o *ProviderOutput) SetLloydsSmartId(v LloydsSmartIdProviderOutput)`
-
-SetLloydsSmartId sets LloydsSmartId field to given value.
-
-### HasLloydsSmartId
-
-`func (o *ProviderOutput) HasLloydsSmartId() bool`
-
-HasLloydsSmartId returns a boolean if a field has been set.
-
-### SetLloydsSmartIdNil
-
-`func (o *ProviderOutput) SetLloydsSmartIdNil(b bool)`
-
- SetLloydsSmartIdNil sets the value for LloydsSmartId to be an explicit nil
-
-### UnsetLloydsSmartId
-`func (o *ProviderOutput) UnsetLloydsSmartId()`
-
-UnsetLloydsSmartId ensures that no value is present for LloydsSmartId, not even an explicit nil
 ### GetMexicoCurpLookup
 
 `func (o *ProviderOutput) GetMexicoCurpLookup() MexicoCurpProviderOutput`
@@ -2318,41 +1958,6 @@ HasNigeriaNinLookup3 returns a boolean if a field has been set.
 `func (o *ProviderOutput) UnsetNigeriaNinLookup3()`
 
 UnsetNigeriaNinLookup3 ensures that no value is present for NigeriaNinLookup3, not even an explicit nil
-### GetNigeriaNinMatch2
-
-`func (o *ProviderOutput) GetNigeriaNinMatch2() NigeriaNinMatch2ProviderOutput`
-
-GetNigeriaNinMatch2 returns the NigeriaNinMatch2 field if non-nil, zero value otherwise.
-
-### GetNigeriaNinMatch2Ok
-
-`func (o *ProviderOutput) GetNigeriaNinMatch2Ok() (*NigeriaNinMatch2ProviderOutput, bool)`
-
-GetNigeriaNinMatch2Ok returns a tuple with the NigeriaNinMatch2 field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetNigeriaNinMatch2
-
-`func (o *ProviderOutput) SetNigeriaNinMatch2(v NigeriaNinMatch2ProviderOutput)`
-
-SetNigeriaNinMatch2 sets NigeriaNinMatch2 field to given value.
-
-### HasNigeriaNinMatch2
-
-`func (o *ProviderOutput) HasNigeriaNinMatch2() bool`
-
-HasNigeriaNinMatch2 returns a boolean if a field has been set.
-
-### SetNigeriaNinMatch2Nil
-
-`func (o *ProviderOutput) SetNigeriaNinMatch2Nil(b bool)`
-
- SetNigeriaNinMatch2Nil sets the value for NigeriaNinMatch2 to be an explicit nil
-
-### UnsetNigeriaNinMatch2
-`func (o *ProviderOutput) UnsetNigeriaNinMatch2()`
-
-UnsetNigeriaNinMatch2 ensures that no value is present for NigeriaNinMatch2, not even an explicit nil
 ### GetOneid
 
 `func (o *ProviderOutput) GetOneid() OneIdProviderOutput`
@@ -2878,41 +2483,6 @@ HasSouthAfricaNidLookup2 returns a boolean if a field has been set.
 `func (o *ProviderOutput) UnsetSouthAfricaNidLookup2()`
 
 UnsetSouthAfricaNidLookup2 ensures that no value is present for SouthAfricaNidLookup2, not even an explicit nil
-### GetSouthAfricaNidMatch2
-
-`func (o *ProviderOutput) GetSouthAfricaNidMatch2() SouthAfricaNidMatch2ProviderOutput`
-
-GetSouthAfricaNidMatch2 returns the SouthAfricaNidMatch2 field if non-nil, zero value otherwise.
-
-### GetSouthAfricaNidMatch2Ok
-
-`func (o *ProviderOutput) GetSouthAfricaNidMatch2Ok() (*SouthAfricaNidMatch2ProviderOutput, bool)`
-
-GetSouthAfricaNidMatch2Ok returns a tuple with the SouthAfricaNidMatch2 field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetSouthAfricaNidMatch2
-
-`func (o *ProviderOutput) SetSouthAfricaNidMatch2(v SouthAfricaNidMatch2ProviderOutput)`
-
-SetSouthAfricaNidMatch2 sets SouthAfricaNidMatch2 field to given value.
-
-### HasSouthAfricaNidMatch2
-
-`func (o *ProviderOutput) HasSouthAfricaNidMatch2() bool`
-
-HasSouthAfricaNidMatch2 returns a boolean if a field has been set.
-
-### SetSouthAfricaNidMatch2Nil
-
-`func (o *ProviderOutput) SetSouthAfricaNidMatch2Nil(b bool)`
-
- SetSouthAfricaNidMatch2Nil sets the value for SouthAfricaNidMatch2 to be an explicit nil
-
-### UnsetSouthAfricaNidMatch2
-`func (o *ProviderOutput) UnsetSouthAfricaNidMatch2()`
-
-UnsetSouthAfricaNidMatch2 ensures that no value is present for SouthAfricaNidMatch2, not even an explicit nil
 ### GetUaePass
 
 `func (o *ProviderOutput) GetUaePass() UAEPassProviderOutput`
@@ -3123,6 +2693,76 @@ HasUsaAlaskaMobileId returns a boolean if a field has been set.
 `func (o *ProviderOutput) UnsetUsaAlaskaMobileId()`
 
 UnsetUsaAlaskaMobileId ensures that no value is present for UsaAlaskaMobileId, not even an explicit nil
+### GetUsaArkansasMobileId
+
+`func (o *ProviderOutput) GetUsaArkansasMobileId() IdemiaMobileIdProviderOutput`
+
+GetUsaArkansasMobileId returns the UsaArkansasMobileId field if non-nil, zero value otherwise.
+
+### GetUsaArkansasMobileIdOk
+
+`func (o *ProviderOutput) GetUsaArkansasMobileIdOk() (*IdemiaMobileIdProviderOutput, bool)`
+
+GetUsaArkansasMobileIdOk returns a tuple with the UsaArkansasMobileId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetUsaArkansasMobileId
+
+`func (o *ProviderOutput) SetUsaArkansasMobileId(v IdemiaMobileIdProviderOutput)`
+
+SetUsaArkansasMobileId sets UsaArkansasMobileId field to given value.
+
+### HasUsaArkansasMobileId
+
+`func (o *ProviderOutput) HasUsaArkansasMobileId() bool`
+
+HasUsaArkansasMobileId returns a boolean if a field has been set.
+
+### SetUsaArkansasMobileIdNil
+
+`func (o *ProviderOutput) SetUsaArkansasMobileIdNil(b bool)`
+
+ SetUsaArkansasMobileIdNil sets the value for UsaArkansasMobileId to be an explicit nil
+
+### UnsetUsaArkansasMobileId
+`func (o *ProviderOutput) UnsetUsaArkansasMobileId()`
+
+UnsetUsaArkansasMobileId ensures that no value is present for UsaArkansasMobileId, not even an explicit nil
+### GetUsaKentuckyMobileId
+
+`func (o *ProviderOutput) GetUsaKentuckyMobileId() IdemiaMobileIdProviderOutput`
+
+GetUsaKentuckyMobileId returns the UsaKentuckyMobileId field if non-nil, zero value otherwise.
+
+### GetUsaKentuckyMobileIdOk
+
+`func (o *ProviderOutput) GetUsaKentuckyMobileIdOk() (*IdemiaMobileIdProviderOutput, bool)`
+
+GetUsaKentuckyMobileIdOk returns a tuple with the UsaKentuckyMobileId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetUsaKentuckyMobileId
+
+`func (o *ProviderOutput) SetUsaKentuckyMobileId(v IdemiaMobileIdProviderOutput)`
+
+SetUsaKentuckyMobileId sets UsaKentuckyMobileId field to given value.
+
+### HasUsaKentuckyMobileId
+
+`func (o *ProviderOutput) HasUsaKentuckyMobileId() bool`
+
+HasUsaKentuckyMobileId returns a boolean if a field has been set.
+
+### SetUsaKentuckyMobileIdNil
+
+`func (o *ProviderOutput) SetUsaKentuckyMobileIdNil(b bool)`
+
+ SetUsaKentuckyMobileIdNil sets the value for UsaKentuckyMobileId to be an explicit nil
+
+### UnsetUsaKentuckyMobileId
+`func (o *ProviderOutput) UnsetUsaKentuckyMobileId()`
+
+UnsetUsaKentuckyMobileId ensures that no value is present for UsaKentuckyMobileId, not even an explicit nil
 ### GetUsaLouisianaWallet
 
 `func (o *ProviderOutput) GetUsaLouisianaWallet() LaWalletProviderOutput`
@@ -3193,6 +2833,41 @@ HasUsaNewYorkMobileId returns a boolean if a field has been set.
 `func (o *ProviderOutput) UnsetUsaNewYorkMobileId()`
 
 UnsetUsaNewYorkMobileId ensures that no value is present for UsaNewYorkMobileId, not even an explicit nil
+### GetUsaWestVirginiaMobileId
+
+`func (o *ProviderOutput) GetUsaWestVirginiaMobileId() IdemiaMobileIdProviderOutput`
+
+GetUsaWestVirginiaMobileId returns the UsaWestVirginiaMobileId field if non-nil, zero value otherwise.
+
+### GetUsaWestVirginiaMobileIdOk
+
+`func (o *ProviderOutput) GetUsaWestVirginiaMobileIdOk() (*IdemiaMobileIdProviderOutput, bool)`
+
+GetUsaWestVirginiaMobileIdOk returns a tuple with the UsaWestVirginiaMobileId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetUsaWestVirginiaMobileId
+
+`func (o *ProviderOutput) SetUsaWestVirginiaMobileId(v IdemiaMobileIdProviderOutput)`
+
+SetUsaWestVirginiaMobileId sets UsaWestVirginiaMobileId field to given value.
+
+### HasUsaWestVirginiaMobileId
+
+`func (o *ProviderOutput) HasUsaWestVirginiaMobileId() bool`
+
+HasUsaWestVirginiaMobileId returns a boolean if a field has been set.
+
+### SetUsaWestVirginiaMobileIdNil
+
+`func (o *ProviderOutput) SetUsaWestVirginiaMobileIdNil(b bool)`
+
+ SetUsaWestVirginiaMobileIdNil sets the value for UsaWestVirginiaMobileId to be an explicit nil
+
+### UnsetUsaWestVirginiaMobileId
+`func (o *ProviderOutput) UnsetUsaWestVirginiaMobileId()`
+
+UnsetUsaWestVirginiaMobileId ensures that no value is present for UsaWestVirginiaMobileId, not even an explicit nil
 ### GetNetherlandsIdin
 
 `func (o *ProviderOutput) GetNetherlandsIdin() NetherlandsIdinProviderOutput`
@@ -3263,41 +2938,6 @@ HasYoti returns a boolean if a field has been set.
 `func (o *ProviderOutput) UnsetYoti()`
 
 UnsetYoti ensures that no value is present for Yoti, not even an explicit nil
-### GetYotiDeeplink
-
-`func (o *ProviderOutput) GetYotiDeeplink() YotiDeeplinkProviderOutput`
-
-GetYotiDeeplink returns the YotiDeeplink field if non-nil, zero value otherwise.
-
-### GetYotiDeeplinkOk
-
-`func (o *ProviderOutput) GetYotiDeeplinkOk() (*YotiDeeplinkProviderOutput, bool)`
-
-GetYotiDeeplinkOk returns a tuple with the YotiDeeplink field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetYotiDeeplink
-
-`func (o *ProviderOutput) SetYotiDeeplink(v YotiDeeplinkProviderOutput)`
-
-SetYotiDeeplink sets YotiDeeplink field to given value.
-
-### HasYotiDeeplink
-
-`func (o *ProviderOutput) HasYotiDeeplink() bool`
-
-HasYotiDeeplink returns a boolean if a field has been set.
-
-### SetYotiDeeplinkNil
-
-`func (o *ProviderOutput) SetYotiDeeplinkNil(b bool)`
-
- SetYotiDeeplinkNil sets the value for YotiDeeplink to be an explicit nil
-
-### UnsetYotiDeeplink
-`func (o *ProviderOutput) UnsetYotiDeeplink()`
-
-UnsetYotiDeeplink ensures that no value is present for YotiDeeplink, not even an explicit nil
 ### GetZimbabweNidLookup2
 
 `func (o *ProviderOutput) GetZimbabweNidLookup2() ZimbabweNidLookup2ProviderOutput`

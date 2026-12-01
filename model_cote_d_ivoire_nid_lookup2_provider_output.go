@@ -21,6 +21,10 @@ var _ MappedNullable = &CoteDIvoireNidLookup2ProviderOutput{}
 type CoteDIvoireNidLookup2ProviderOutput struct {
 	// Require field names in literals created outside this package.
 	_ struct{}
+	// Country of the identity registry, as an ISO 3166-1 alpha-2 code.
+	IssuingCountry NullableString `json:"issuingCountry,omitempty"`
+	// Primary identifier returned for the lookup; may identify the person or the document.
+	LookupIdNumber NullableString `json:"lookupIdNumber,omitempty"`
 	// Full name as returned by ONECI (National Civil Registry and Identification Office).
 	FullName NullableString `json:"fullName,omitempty"`
 	// Given name of the ID holder as returned by ONECI (National Civil Registry and Identification Office).
@@ -50,6 +54,90 @@ type _CoteDIvoireNidLookup2ProviderOutput CoteDIvoireNidLookup2ProviderOutput
 func NewCoteDIvoireNidLookup2ProviderOutputWithDefaults() *CoteDIvoireNidLookup2ProviderOutput {
 	this := CoteDIvoireNidLookup2ProviderOutput{}
 	return &this
+}
+
+// GetIssuingCountry returns the IssuingCountry field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CoteDIvoireNidLookup2ProviderOutput) GetIssuingCountry() string {
+	if o == nil || IsNil(o.IssuingCountry.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.IssuingCountry.Get()
+}
+
+// GetIssuingCountryOk returns a tuple with the IssuingCountry field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CoteDIvoireNidLookup2ProviderOutput) GetIssuingCountryOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.IssuingCountry.Get(), o.IssuingCountry.IsSet()
+}
+
+// HasIssuingCountry returns a boolean if a field has been set.
+func (o *CoteDIvoireNidLookup2ProviderOutput) HasIssuingCountry() bool {
+	if o != nil && o.IssuingCountry.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetIssuingCountry gets a reference to the given NullableString and assigns it to the IssuingCountry field.
+func (o *CoteDIvoireNidLookup2ProviderOutput) SetIssuingCountry(v string) {
+	o.IssuingCountry.Set(&v)
+}
+// SetIssuingCountryNil sets the value for IssuingCountry to be an explicit nil
+func (o *CoteDIvoireNidLookup2ProviderOutput) SetIssuingCountryNil() {
+	o.IssuingCountry.Set(nil)
+}
+
+// UnsetIssuingCountry ensures that no value is present for IssuingCountry, not even an explicit nil
+func (o *CoteDIvoireNidLookup2ProviderOutput) UnsetIssuingCountry() {
+	o.IssuingCountry.Unset()
+}
+
+// GetLookupIdNumber returns the LookupIdNumber field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CoteDIvoireNidLookup2ProviderOutput) GetLookupIdNumber() string {
+	if o == nil || IsNil(o.LookupIdNumber.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.LookupIdNumber.Get()
+}
+
+// GetLookupIdNumberOk returns a tuple with the LookupIdNumber field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CoteDIvoireNidLookup2ProviderOutput) GetLookupIdNumberOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.LookupIdNumber.Get(), o.LookupIdNumber.IsSet()
+}
+
+// HasLookupIdNumber returns a boolean if a field has been set.
+func (o *CoteDIvoireNidLookup2ProviderOutput) HasLookupIdNumber() bool {
+	if o != nil && o.LookupIdNumber.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetLookupIdNumber gets a reference to the given NullableString and assigns it to the LookupIdNumber field.
+func (o *CoteDIvoireNidLookup2ProviderOutput) SetLookupIdNumber(v string) {
+	o.LookupIdNumber.Set(&v)
+}
+// SetLookupIdNumberNil sets the value for LookupIdNumber to be an explicit nil
+func (o *CoteDIvoireNidLookup2ProviderOutput) SetLookupIdNumberNil() {
+	o.LookupIdNumber.Set(nil)
+}
+
+// UnsetLookupIdNumber ensures that no value is present for LookupIdNumber, not even an explicit nil
+func (o *CoteDIvoireNidLookup2ProviderOutput) UnsetLookupIdNumber() {
+	o.LookupIdNumber.Unset()
 }
 
 // GetFullName returns the FullName field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -440,6 +528,12 @@ func (o CoteDIvoireNidLookup2ProviderOutput) MarshalJSON() ([]byte, error) {
 
 func (o CoteDIvoireNidLookup2ProviderOutput) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if o.IssuingCountry.IsSet() {
+		toSerialize["issuingCountry"] = o.IssuingCountry.Get()
+	}
+	if o.LookupIdNumber.IsSet() {
+		toSerialize["lookupIdNumber"] = o.LookupIdNumber.Get()
+	}
 	if o.FullName.IsSet() {
 		toSerialize["fullName"] = o.FullName.Get()
 	}
@@ -489,6 +583,8 @@ func (o *CoteDIvoireNidLookup2ProviderOutput) UnmarshalJSON(data []byte) (err er
 	additionalProperties := make(map[string]interface{})
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "issuingCountry")
+		delete(additionalProperties, "lookupIdNumber")
 		delete(additionalProperties, "fullName")
 		delete(additionalProperties, "givenName")
 		delete(additionalProperties, "familyName")

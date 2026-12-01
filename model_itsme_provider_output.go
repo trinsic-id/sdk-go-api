@@ -27,6 +27,8 @@ type ItsmeProviderOutput struct {
 	Email NullableString `json:"email,omitempty"`
 	// The phone number of the verified individual, with a leading + country calling code.              Availability by ID document issuing country: always returned for all supported issuing countries.
 	PhoneNumber NullableString `json:"phoneNumber,omitempty"`
+	// Document expiration date in YYYY-MM-DD format, preserving the source date interpretation.
+	DocumentExpirationDate NullableString `json:"documentExpirationDate,omitempty"`
 	// The stable OpenID Connect (OIDC) subject (sub) identifier.              This should be a stable identifier, however, if a user deletes and recreates an account, this identifier will change.
 	Sub NullableString `json:"sub,omitempty"`
 	// The full name of the verified individual.              Availability by ID document issuing country: always returned for all supported issuing countries.
@@ -198,6 +200,48 @@ func (o *ItsmeProviderOutput) SetPhoneNumberNil() {
 // UnsetPhoneNumber ensures that no value is present for PhoneNumber, not even an explicit nil
 func (o *ItsmeProviderOutput) UnsetPhoneNumber() {
 	o.PhoneNumber.Unset()
+}
+
+// GetDocumentExpirationDate returns the DocumentExpirationDate field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ItsmeProviderOutput) GetDocumentExpirationDate() string {
+	if o == nil || IsNil(o.DocumentExpirationDate.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.DocumentExpirationDate.Get()
+}
+
+// GetDocumentExpirationDateOk returns a tuple with the DocumentExpirationDate field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ItsmeProviderOutput) GetDocumentExpirationDateOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.DocumentExpirationDate.Get(), o.DocumentExpirationDate.IsSet()
+}
+
+// HasDocumentExpirationDate returns a boolean if a field has been set.
+func (o *ItsmeProviderOutput) HasDocumentExpirationDate() bool {
+	if o != nil && o.DocumentExpirationDate.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetDocumentExpirationDate gets a reference to the given NullableString and assigns it to the DocumentExpirationDate field.
+func (o *ItsmeProviderOutput) SetDocumentExpirationDate(v string) {
+	o.DocumentExpirationDate.Set(&v)
+}
+// SetDocumentExpirationDateNil sets the value for DocumentExpirationDate to be an explicit nil
+func (o *ItsmeProviderOutput) SetDocumentExpirationDateNil() {
+	o.DocumentExpirationDate.Set(nil)
+}
+
+// UnsetDocumentExpirationDate ensures that no value is present for DocumentExpirationDate, not even an explicit nil
+func (o *ItsmeProviderOutput) UnsetDocumentExpirationDate() {
+	o.DocumentExpirationDate.Unset()
 }
 
 // GetSub returns the Sub field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -933,6 +977,9 @@ func (o ItsmeProviderOutput) ToMap() (map[string]interface{}, error) {
 	if o.PhoneNumber.IsSet() {
 		toSerialize["phoneNumber"] = o.PhoneNumber.Get()
 	}
+	if o.DocumentExpirationDate.IsSet() {
+		toSerialize["documentExpirationDate"] = o.DocumentExpirationDate.Get()
+	}
 	if o.Sub.IsSet() {
 		toSerialize["sub"] = o.Sub.Get()
 	}
@@ -1009,6 +1056,7 @@ func (o *ItsmeProviderOutput) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "dateOfBirth")
 		delete(additionalProperties, "email")
 		delete(additionalProperties, "phoneNumber")
+		delete(additionalProperties, "documentExpirationDate")
 		delete(additionalProperties, "sub")
 		delete(additionalProperties, "fullName")
 		delete(additionalProperties, "givenName")

@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 **Locality** | Pointer to **NullableString** | The locality of the address. | [optional] 
 **PostalCode** | Pointer to **NullableString** | The postal code of the address. | [optional] 
 **StreetAddress** | Pointer to **NullableString** | The street address of the individual. | [optional] 
+**Country** | Pointer to **NullableString** | The ISO 3166-1 alpha-2 country code of the verified individual&#39;s address. | [optional] 
 
 ## Methods
 
@@ -129,6 +130,41 @@ HasStreetAddress returns a boolean if a field has been set.
 `func (o *FinnishTrustNetworkAddressOutput) UnsetStreetAddress()`
 
 UnsetStreetAddress ensures that no value is present for StreetAddress, not even an explicit nil
+### GetCountry
+
+`func (o *FinnishTrustNetworkAddressOutput) GetCountry() string`
+
+GetCountry returns the Country field if non-nil, zero value otherwise.
+
+### GetCountryOk
+
+`func (o *FinnishTrustNetworkAddressOutput) GetCountryOk() (*string, bool)`
+
+GetCountryOk returns a tuple with the Country field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCountry
+
+`func (o *FinnishTrustNetworkAddressOutput) SetCountry(v string)`
+
+SetCountry sets Country field to given value.
+
+### HasCountry
+
+`func (o *FinnishTrustNetworkAddressOutput) HasCountry() bool`
+
+HasCountry returns a boolean if a field has been set.
+
+### SetCountryNil
+
+`func (o *FinnishTrustNetworkAddressOutput) SetCountryNil(b bool)`
+
+ SetCountryNil sets the value for Country to be an explicit nil
+
+### UnsetCountry
+`func (o *FinnishTrustNetworkAddressOutput) UnsetCountry()`
+
+UnsetCountry ensures that no value is present for Country, not even an explicit nil
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

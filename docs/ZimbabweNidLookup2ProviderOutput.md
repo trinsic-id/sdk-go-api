@@ -4,6 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**IssuingCountry** | Pointer to **NullableString** | Country of the identity registry, as an ISO 3166-1 alpha-2 code. | [optional] 
 **NationalIdNumber** | Pointer to **NullableString** | Zimbabwe National ID number (NID) issued by the Zimbabwean government.              Format: - 8-9 digits followed by 1 letter and 2 digits - Regex: /^[0-9]{8,9}[A-Za-z]\\d{2}$/ - There is no publicly documented encoding scheme for encoding personal information in the NID - No check digit or algorithm has been publicly documented by the Zimbabwean government | [optional] 
 **GivenName** | Pointer to **NullableString** | Given name(s) of the individual. | [optional] 
 **FamilyName** | Pointer to **NullableString** | Family name of the individual. | [optional] 
@@ -30,6 +31,41 @@ NewZimbabweNidLookup2ProviderOutputWithDefaults instantiates a new ZimbabweNidLo
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
 
+### GetIssuingCountry
+
+`func (o *ZimbabweNidLookup2ProviderOutput) GetIssuingCountry() string`
+
+GetIssuingCountry returns the IssuingCountry field if non-nil, zero value otherwise.
+
+### GetIssuingCountryOk
+
+`func (o *ZimbabweNidLookup2ProviderOutput) GetIssuingCountryOk() (*string, bool)`
+
+GetIssuingCountryOk returns a tuple with the IssuingCountry field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetIssuingCountry
+
+`func (o *ZimbabweNidLookup2ProviderOutput) SetIssuingCountry(v string)`
+
+SetIssuingCountry sets IssuingCountry field to given value.
+
+### HasIssuingCountry
+
+`func (o *ZimbabweNidLookup2ProviderOutput) HasIssuingCountry() bool`
+
+HasIssuingCountry returns a boolean if a field has been set.
+
+### SetIssuingCountryNil
+
+`func (o *ZimbabweNidLookup2ProviderOutput) SetIssuingCountryNil(b bool)`
+
+ SetIssuingCountryNil sets the value for IssuingCountry to be an explicit nil
+
+### UnsetIssuingCountry
+`func (o *ZimbabweNidLookup2ProviderOutput) UnsetIssuingCountry()`
+
+UnsetIssuingCountry ensures that no value is present for IssuingCountry, not even an explicit nil
 ### GetNationalIdNumber
 
 `func (o *ZimbabweNidLookup2ProviderOutput) GetNationalIdNumber() string`

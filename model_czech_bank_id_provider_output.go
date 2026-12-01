@@ -38,7 +38,7 @@ type CzechBankIdProviderOutput struct {
 	PreferredUsername NullableString `json:"preferredUsername,omitempty"`
 	// The individual's gender.              Possible values: - Male - Female - Other              Only returned for Identify verifications.
 	Gender NullableString `json:"gender,omitempty"`
-	// The individual's date of birth.              This is a string because the value may have reduced precision, such as only a year.
+	// The individual's date of birth in YYYY-MM-DD format.
 	DateOfBirth NullableString `json:"dateOfBirth,omitempty"`
 	// The individual's Czech birth number.              This value is written without the traditional forward slash. Czech birth numbers are Czech public-authority identifiers administered through the Ministry of Interior's birth-number register. The Ministry can assign one to Czech citizens and to foreign nationals with temporary or permanent residence in the Czech Republic. For foreign nationals, this is still a Czech birth number in the Czech format, not an identity number from another country.              The common current format is YYXXDDSSSC: - YY: Two digit birth year - XX: Encoded birth month, see below for encoding logic - DD: Birth day - SSS: Sequence number - C: Modulo-11 checksum digit. Not present for people born before 1954. The encoded month is MM for men, MM + 50 for women, and can be MM + 20 for men or MM + 70 for women when additional number ranges are needed. Older numbers for people born before 1954 can use YYXXDDSSS and do not use the modulo-11 checksum.              Only returned for Identify verifications.
 	BirthNumber NullableString `json:"birthNumber,omitempty"`

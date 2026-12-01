@@ -2074,6 +2074,48 @@ components:
             villageTownCity: Ahmedabad
           nullable: true
       type: object
+    AadhaarDocumentOutput:
+      description: The identity details extracted from an Aadhaar document.
+      properties:
+        aadhaarNumberLastFour:
+          description: The last four digits of the Aadhaar number on the document.
+          example: "1234"
+          nullable: true
+          type: string
+        name:
+          description: The full name on the Aadhaar document.
+          example: Rajesh Kumar
+          nullable: true
+          type: string
+        dateOfBirth:
+          description: "The date of birth on the Aadhaar document, in YYYY-MM-DD format."
+          example: 1943-08-15
+          format: date
+          nullable: true
+          type: string
+        gender:
+          description: The gender value on the Aadhaar document.
+          example: M
+          nullable: true
+          type: string
+        address:
+          allOf:
+          - $ref: "#/components/schemas/AadhaarAddress"
+          description: The address on the Aadhaar document.
+          example:
+            house: "12"
+            location: Navrangpura
+            district: Ahmedabad
+            state: Gujarat
+            postalCode: "380009"
+            country: IN
+          nullable: true
+        fullAddress:
+          description: The complete address returned with the Aadhaar details.
+          example: "12 Navrangpura, Ahmedabad, Gujarat 380009"
+          nullable: true
+          type: string
+      type: object
     AadhaarInput:
       properties:
         fullName:
@@ -2558,39 +2600,6 @@ components:
           description: The raw output of the 18013-7 exchange performed through Valera.
           nullable: true
       type: object
-    BelgiumIdCardProviderOutput:
-      description: Exposed properties for the `a-be-id-login` Provider which do not
-        directly map to the normalized IdentityData model.
-      properties:
-        firstName:
-          description: The first name of the verified individual
-          example: John
-          nullable: true
-          type: string
-        lastName:
-          description: The last name of the verified individual
-          example: Doe
-          nullable: true
-          type: string
-        dateOfBirth:
-          description: The date of birth of the verified individual
-          example: 1985-12-10
-          format: date
-          nullable: true
-          type: string
-        nationalRegisterNumber:
-          description: "The Belgian National Register Number (\"Rijksregisternummer\"\
-            ) of the verified individual.\n            \nThis is an 11-digit number\
-            \ in the format YYMMDDXXXCC, where:\n- YYMMDD represents the individual's\
-            \ date of birth (year, month, day).\n- XXX is a sequential birth number,\
-            \ odd for males and even for females.\n- CC is a checksum, calculated\
-            \ with the equation: 97 - (YYMMDDXXX mod 97)\n            \nFor births\
-            \ in the year 2000 or later, the digit '2' is prepended to the first 9\
-            \ digits during checksum calculation."
-          example: "83122412413"
-          nullable: true
-          type: string
-      type: object
     BoliviaCiLookupInput:
       properties:
         documentNumber:
@@ -2747,6 +2756,20 @@ components:
       description: Exposed properties for the `brazil-digital-cnh` Provider which
         do not directly map to the normalized IdentityData model.
       properties:
+        lastIssueDate:
+          description: "The most recent issue date decoded from the CNH QR code, in\
+            \ YYYY-MM-DD format."
+          example: 2020-01-31
+          format: date
+          nullable: true
+          type: string
+        expirationDate:
+          description: "The expiration date decoded from the CNH QR code, in YYYY-MM-DD\
+            \ format."
+          example: 2030-01-31
+          format: date
+          nullable: true
+          type: string
         cpfNumber:
           description: "The individual's CPF number.\n            \nA CPF (Cadastro\
             \ de Pessoas Físicas) is the Brazilian individual taxpayer identification\
@@ -3011,13 +3034,6 @@ components:
           format: date
           nullable: true
           type: string
-        yearOfDeath:
-          deprecated: true
-          description: "Deprecated as of September 19, 2026.\n            \nThe year\
-            \ of death of the individual, if applicable."
-          example: "2020"
-          nullable: true
-          type: string
         dateOfRegistration:
           description: The date of registration of the individual with the Federal
             Revenue Service.
@@ -3104,12 +3120,23 @@ components:
           example: 陈明志
           nullable: true
           type: string
+        fullNameMatch:
+          description: Whether the submitted full name matched the authoritative record.
+          example: true
+          nullable: true
+          type: boolean
         dateOfBirth:
           description: The birthdate of the individual.
           example: 1980-01-31
           format: date
           nullable: true
           type: string
+        dateOfBirthMatch:
+          description: Whether the submitted date of birth matched the authoritative
+            record.
+          example: true
+          nullable: true
+          type: boolean
         residentIdNumber:
           description: "The Resident ID number from the People's Republic of China\
             \ (PRC) ID card.\n            \nThe Resident ID number is an 18-digit\
@@ -3124,6 +3151,12 @@ components:
           example: "110102198001318811"
           nullable: true
           type: string
+        residentIdNumberMatch:
+          description: Whether the submitted resident ID number matched the authoritative
+            record.
+          example: true
+          nullable: true
+          type: boolean
       type: object
     ClearProviderOutput:
       description: Exposed properties for the `clear` Provider which do not directly
@@ -4375,6 +4408,18 @@ components:
       description: Exposed properties for the `cote-divoire-nid-lookup-2` Provider
         which do not directly map to the normalized IdentityData model.
       properties:
+        issuingCountry:
+          description: "Country of the identity registry, as an ISO 3166-1 alpha-2\
+            \ code."
+          example: CI
+          nullable: true
+          type: string
+        lookupIdNumber:
+          description: Primary identifier returned for the lookup; may identify the
+            person or the document.
+          example: "12345678901"
+          nullable: true
+          type: string
         fullName:
           description: Full name as returned by ONECI (National Civil Registry and
             Identification Office).
@@ -4838,9 +4883,9 @@ components:
           nullable: true
           type: string
         dateOfBirth:
-          description: "The individual's date of birth.\n            \nThis is a string\
-            \ because the value may have reduced precision, such as only a year."
+          description: The individual's date of birth in YYYY-MM-DD format.
           example: 1978-01-23
+          format: date
           nullable: true
           type: string
         birthNumber:
@@ -5099,6 +5144,15 @@ components:
       description: Exposed properties for the `czech-moje-id` Provider which do not
         directly map to the normalized IdentityData model.
       properties:
+        mailingAddress:
+          allOf:
+          - $ref: "#/components/schemas/CzechMojeIdAddressOutput"
+          description: The mailing address returned in the address claim.
+          example:
+            streetAddress: Václavské náměstí 1
+            city: Praha
+            country: CZ
+          nullable: true
         subjectIdentifier:
           description: "The subject identifier (sub) of the verified individual's\
             \ MojeID account.\n            \nThis is a unique identifier that represents\
@@ -5246,34 +5300,6 @@ components:
             \ claim."
           nullable: true
       type: object
-    CzechiaMojeIdProviderOutput:
-      description: Exposed properties for the `a-mojeid` Provider which do not directly
-        map to the normalized IdentityData model.
-      properties:
-        firstName:
-          description: The first name of the verified individual
-          example: John
-          nullable: true
-          type: string
-        lastName:
-          description: The last name of the verified individual
-          example: Doe
-          nullable: true
-          type: string
-        dateOfBirth:
-          description: The date of birth of the verified individual
-          example: 1985-12-10
-          format: date
-          nullable: true
-          type: string
-        openId2Identifier:
-          description: "The OpenID 2.0 Identifier (\"openid2_id\") of the verified\
-            \ individual's MojeID account.\n            \nThis is an HTTPS URL which\
-            \ uniquely identifies the individual within the MojeID system."
-          example: https://tpalts3.mojeid.regtest.nic.cz/#jjczaJE2Hfsg
-          nullable: true
-          type: string
-      type: object
     DenmarkAltIdInput:
       properties:
         preview_raw18013Request:
@@ -5306,10 +5332,107 @@ components:
           description: The raw output of the 18013-7 exchange performed through AltID.
           nullable: true
       type: object
+    DigidentityAddressOutput:
+      properties:
+        streetAddress:
+          description: Street address.
+          example: Voorbeeldstraat 1
+          nullable: true
+          type: string
+        postalCode:
+          description: Postal code.
+          example: 1011 AB
+          nullable: true
+          type: string
+        country:
+          description: Country code returned by Digidentity.
+          example: NL
+          nullable: true
+          type: string
+      type: object
+    DigidentityProviderOutput:
+      description: Identity output for the digidentity provider.
+      properties:
+        sub:
+          description: Subject identifier returned by Digidentity.
+          example: subject-123
+          nullable: true
+          type: string
+        preferredUsername:
+          description: Preferred username returned by Digidentity.
+          example: alex.example
+          nullable: true
+          type: string
+        email:
+          description: Email address returned by Digidentity.
+          example: alex@example.com
+          nullable: true
+          type: string
+        emailVerified:
+          description: "Whether Digidentity verified the email address, when reported."
+          example: true
+          nullable: true
+          type: boolean
+        phoneNumberVerified:
+          description: "Whether Digidentity verified the phone number, when reported."
+          example: true
+          nullable: true
+          type: boolean
+        givenName:
+          description: Given name returned by Digidentity.
+          example: Alex
+          nullable: true
+          type: string
+        middleName:
+          description: Middle name returned by Digidentity.
+          example: Morgan
+          nullable: true
+          type: string
+        familyName:
+          description: Family name returned by Digidentity.
+          example: Example
+          nullable: true
+          type: string
+        birthDate:
+          description: Date of birth in YYYY-MM-DD format.
+          example: 1990-01-31
+          format: date
+          nullable: true
+          type: string
+        gender:
+          description: Gender returned by Digidentity.
+          example: female
+          nullable: true
+          type: string
+        phoneNumber:
+          description: Phone number returned by Digidentity.
+          example: "+31612345678"
+          nullable: true
+          type: string
+        address:
+          allOf:
+          - $ref: "#/components/schemas/DigidentityAddressOutput"
+          description: Registered address returned by Digidentity.
+          example:
+            streetAddress: Voorbeeldstraat 1
+            postalCode: 1011 AB
+            country: NL
+          nullable: true
+      type: object
     DigilockerAadhaarProviderOutput:
       description: Exposed properties for the `india-digilocker-aadhaar` Provider
         which do not directly map to the normalized IdentityData model.
       properties:
+        document:
+          allOf:
+          - $ref: "#/components/schemas/AadhaarDocumentOutput"
+          description: The identity details extracted from the Aadhaar document.
+          example:
+            aadhaarNumberLastFour: "1234"
+            name: Rajesh Kumar
+            dateOfBirth: 1943-08-15
+            gender: M
+          nullable: true
         documentType:
           description: The document type from which the identity data was retrieved.
           example: ADHAR
@@ -5353,6 +5476,11 @@ components:
           example: true
           nullable: true
           type: boolean
+        gender:
+          description: The gender value returned by IDfy.
+          example: M
+          nullable: true
+          type: string
       type: object
     DiiaIssuerOutput:
       properties:
@@ -5537,19 +5665,19 @@ components:
       properties:
         fullName:
           description: |-
-            Full name as it appears on the DUI (Documento Único de Identidad), as returned by Verifik from
+            Full name as it appears on the DUI (Documento Único de Identidad), from
             official records administered by the Registro Nacional de las Personas Naturales (RNPN).
           example: Juan Pérez
           nullable: true
           type: string
         documentNumber:
-          description: "The DUI (Documento Único de Identidad) document number as\
-            \ returned by Verifik for the matched record.\n            \nNine numeric\
-            \ digits after sanitization. Commonly printed as ########-# (hyphen before\
-            \ the final digit).\nThe output will be stripped of the hyphen and will\
-            \ preserve leading zeros.\n            \nThe ninth digit is a check digit.\
-            \ This is not publicly documented by the Salvadoran government, but the\n\
-            algorithm is available in the public domain for those who seek it."
+          description: "The DUI (Documento Único de Identidad) document number for\
+            \ the matched record.\n            \nNine numeric digits after sanitization.\
+            \ Commonly printed as ########-# (hyphen before the final digit).\nThe\
+            \ output will be stripped of the hyphen and will preserve leading zeros.\n\
+            \            \nThe ninth digit is a check digit. This is not publicly\
+            \ documented by the Salvadoran government, but the\nalgorithm is available\
+            \ in the public domain for those who seek it."
           example: "123456789"
           nullable: true
           type: string
@@ -5558,42 +5686,6 @@ components:
             as matching the DUI record.
           example: 1995-12-01
           format: date
-          nullable: true
-          type: string
-      type: object
-    EstoniaIdCardProviderOutput:
-      description: Exposed properties for the `a-ee-web-eid-login` Provider which
-        do not directly map to the normalized IdentityData model.
-      properties:
-        firstName:
-          description: The first name of the verified individual
-          example: John
-          nullable: true
-          type: string
-        lastName:
-          description: The last name of the verified individual
-          example: Doe
-          nullable: true
-          type: string
-        dateOfBirth:
-          description: The date of birth of the verified individual
-          example: 1985-12-10
-          format: date
-          nullable: true
-          type: string
-        personalIdentificationCode:
-          description: "The 11-digit Estonian personal identification code (\"isikukood\"\
-            ) of the verified individual.\n            \nThis is in the format GYYMMDDSSSC,\
-            \ where:\n- G combines the century and sex of birth\n- YYMMDD is the date\
-            \ of birth within the given century\n- SSS is a serial number distinguishing\
-            \ people born on the same date\n- C is a checksum digit\n            \n\
-            If G is odd, the individual is male.\nIf G is even, the individual is\
-            \ female.\n            \nIf G is 1 or 2, the individual was born in the\
-            \ 19th century (1800-1899).\nIf G is 3 or 4, the individual was born in\
-            \ the 20th century (1900-1999).\nIf G is 5 or 6, the individual was born\
-            \ in the 21st century (2000-2099).\nIf G is 7 or 8, the individual was\
-            \ born in the 22nd century (2100-2199)."
-          example: "39006301234"
           nullable: true
           type: string
       type: object
@@ -6181,41 +6273,6 @@ components:
             \ attribute is only available if registered directly."
           nullable: true
       type: object
-    FinlandIdCardProviderOutput:
-      description: Exposed properties for the `a-fi-id-login` Provider which do not
-        directly map to the normalized IdentityData model.
-      properties:
-        firstName:
-          description: The first name of the verified individual
-          example: John
-          nullable: true
-          type: string
-        lastName:
-          description: The last name of the verified individual
-          example: Doe
-          nullable: true
-          type: string
-        dateOfBirth:
-          description: The date of birth of the verified individual
-          example: 1985-12-10
-          format: date
-          nullable: true
-          type: string
-        personalIdentificationCode:
-          description: "The 11-digit Finnish Personal Identification Code (Henkilö\
-            tunnus) of the verified individual.\n            \n This is in the format\
-            \ DDMMYYCZZZQ, where:\n- DDMMYY is the date of birth\n- C is a symbol\
-            \ which determines the century of birth\n- ZZZ is an individual number,\
-            \ indicating gender\n- Q is a checksum character\n            \nIf ZZZ\
-            \ is even, the individual is female.\nIf ZZZ is odd, the individual is\
-            \ male.\n            \nIf C is '+', the individual was born in the 19th\
-            \ century (1800-1899).\nIf C is '-', 'U', 'V', 'W', 'X', or 'Y', the individual\
-            \ was born in the 20th century (1900-1999).\nIf C is 'A', 'B', 'C', 'D',\
-            \ 'E', or 'F', the individual was born in the 21st century (2000-2099)."
-          example: 300690-543X
-          nullable: true
-          type: string
-      type: object
     FinnishTrustNetworkAddressOutput:
       properties:
         locality:
@@ -6231,6 +6288,12 @@ components:
         streetAddress:
           description: The street address of the individual.
           example: Mannerheimintie 30
+          nullable: true
+          type: string
+        country:
+          description: The ISO 3166-1 alpha-2 country code of the verified individual's
+            address.
+          example: FI
           nullable: true
           type: string
       type: object
@@ -6330,6 +6393,7 @@ components:
             locality: Helsinki
             postalCode: "00100"
             streetAddress: Mannerheimintie 30
+            country: FI
           nullable: true
         organizationName:
           description: "The organization name that the individual is associated with.\n\
@@ -6378,35 +6442,6 @@ components:
           description: The raw output of the 18013-7 exchange performed through France
             Identité.
           nullable: true
-      type: object
-    FrejaIndirectProviderOutput:
-      description: Exposed properties for the `a-freja-eid-login` Provider which do
-        not directly map to the normalized IdentityData model.
-      properties:
-        firstName:
-          description: The first name of the verified individual
-          example: John
-          nullable: true
-          type: string
-        lastName:
-          description: The last name of the verified individual
-          example: Doe
-          nullable: true
-          type: string
-        personalNumber:
-          description: "The value returned by Freja in the \"ssn\" field.\n      \
-            \      \nThe actual value of this field depends on the country of origin\
-            \ used to create the Freja credential. It is typically\na Social Security\
-            \ Number, National Identification Number, or equivalent personal identifier."
-          example: "200003276624"
-          nullable: true
-          type: string
-        personalNumberCountry:
-          description: The 2-digit ISO country code of the country which issued the
-            personal number.
-          example: SE
-          nullable: true
-          type: string
       type: object
     FrejaProviderOutput:
       description: Exposed properties for the `freja` Provider which do not directly
@@ -7368,6 +7403,113 @@ components:
           nullable: true
           type: string
       type: object
+    IndiaDigilockerAadhaarFetchProviderOutput:
+      description: Exposed properties for the `india-digilocker-aadhaar-fetch` Provider
+        which do not directly map to the normalized IdentityData model.
+      properties:
+        document:
+          allOf:
+          - $ref: "#/components/schemas/AadhaarDocumentOutput"
+          description: The identity details extracted from the Aadhaar document.
+          example:
+            aadhaarNumberLastFour: "1234"
+            name: Rajesh Kumar
+            dateOfBirth: 1943-08-15
+            gender: M
+          nullable: true
+        documentType:
+          description: The document type from which the identity data was retrieved.
+          example: ADHAR
+          nullable: true
+          type: string
+        timestamp:
+          description: The timestamp when the signed document was generated and verified.
+          example: 2025-06-01T20:43:54.472+05:30
+          format: date-time
+          nullable: true
+          type: string
+        timeToLive:
+          description: The validity expiration timestamp for the verification document.
+          format: date-time
+          nullable: true
+          type: string
+        aadhaarNumberLastFour:
+          description: "The Aadhaar number (UID) value for the individual.\n     \
+            \       \nThis is only the last four digits of the Aadhaar number."
+          example: "1234"
+          nullable: true
+          type: string
+        claims:
+          allOf:
+          - $ref: "#/components/schemas/AadhaarClaims"
+          description: The claims extracted from the Aadhaar document.
+          nullable: true
+        localizedClaims:
+          allOf:
+          - $ref: "#/components/schemas/AadhaarLocalizedClaims"
+          description: The localized claims extracted from the Aadhaar document.
+          nullable: true
+        documentSignatureValidated:
+          description: "Whether our own validation of the Aadhaar document signature\
+            \ and certificate chain succeeded.\n            \nWhen the signed document\
+            \ (e.g. Digilocker XML) is available, we validate it using the standard\
+            \ CCA/SafeScrypt chain.\nWhen the document is not returned, the signature\
+            \ cannot be validated and this is false. Some providers also supply a\
+            \ separate\nDSC validation indicator in the webhook payload; that is independent\
+            \ of this flag, which reflects only our validation."
+          example: true
+          nullable: true
+          type: boolean
+        details:
+          allOf:
+          - $ref: "#/components/schemas/AadhaarDocumentOutput"
+          description: The complete address and original gender returned with the
+            Aadhaar details.
+          example:
+            fullAddress: "12 Navrangpura, Ahmedabad, Gujarat 380009"
+            gender: M
+          nullable: true
+        digilockerId:
+          description: "DigiLocker's 36-character stable account identifier.\n   \
+            \         \nThis identifier is deemed safe to use to reference the individual.\n\
+            *Note, the format is not guaranteed to be a UUID."
+          example: 9b2d5f6e-3c4a-4d7f-a1e2-8f6b9c0d1a2e
+          nullable: true
+          type: string
+        issuerId:
+          description: The identifier for the issuer of the DigiLocker document.
+          example: in.gov.uidai
+          nullable: true
+          type: string
+        issuer:
+          description: Issuer name for the DigiLocker document.
+          example: Unique Identification Authority of India (UIDAI)
+          nullable: true
+          type: string
+        mobilePhone:
+          description: The individual's mobile phone number from DigiLocker's account
+            details.
+          example: "7981112222"
+          nullable: true
+          type: string
+        scope:
+          description: |-
+            DigiLocker consent scopes that the individual actually consented to for this session.
+            Included in provider output so customers can verify what was granted: the customer does not control
+            these—the individual chooses scopes in the DigiLocker consent UI, and there is no way to pre-select
+            or enforce them. This is a common source of error (e.g. the individual skips a scope), so surfacing the
+            granted scopes lets customers confirm the session had the expected consent.
+          example:
+          - file.partners/PANCR
+          - userdetails
+          - email
+          - files.issueddocs
+          - picture
+          items:
+            type: string
+          nullable: true
+          type: array
+      type: object
     IndiaDigilockerAadhaarMatchDateOfBirthField:
       properties:
         inputValue:
@@ -7671,6 +7813,27 @@ components:
       description: Exposed properties for the `indonesia-dukcapil-match` Provider
         which do not directly map to the normalized IdentityData model.
       properties:
+        liveness:
+          description: "Liveness probability, from 0 to 1; omitted when biometrics\
+            \ were not performed."
+          example: 0.98
+          format: double
+          nullable: true
+          type: number
+        faceMatch:
+          description: "Face match probability, from 0 to 1; omitted when biometrics\
+            \ were not performed."
+          example: 0.98
+          format: double
+          nullable: true
+          type: number
+        imageAuthenticity:
+          description: "Image authenticity probability, from 0 to 1; omitted when\
+            \ biometrics were not performed."
+          example: 0.98
+          format: double
+          nullable: true
+          type: number
         nationalIdNumber:
           allOf:
           - $ref: "#/components/schemas/IndonesiaDukcapilMatchNationalIdNumberField"
@@ -9179,6 +9342,13 @@ components:
           example: +32 485694175
           nullable: true
           type: string
+        documentExpirationDate:
+          description: "Document expiration date in YYYY-MM-DD format, preserving\
+            \ the source date interpretation."
+          example: 2028-11-10
+          format: date
+          nullable: true
+          type: string
         sub:
           description: "The stable OpenID Connect (OIDC) subject (sub) identifier.\n\
             \            \nThis should be a stable identifier, however, if a user\
@@ -9346,42 +9516,6 @@ components:
           nullable: true
           type: string
       type: object
-    KenyaNidInput:
-      properties:
-        firstName:
-          description: The user's first name as it appears in their National ID
-          minLength: 1
-          type: string
-        middleName:
-          description: The user's middle name as it appears in their National ID (optional)
-          nullable: true
-          type: string
-        lastName:
-          description: The user's middle name as it appears in their National ID (optional)
-          minLength: 1
-          type: string
-        dateOfBirth:
-          description: "The user's date of birth, in `YYYY-MM-DD` format"
-          format: date
-          type: string
-        gender:
-          description: "The user's gender as it appears in their National ID (e.g.,\
-            \ male, female)"
-          minLength: 1
-          type: string
-        nationalIdNumber:
-          description: The user's Kenya National ID number
-          maxLength: 8
-          minLength: 8
-          pattern: ^\d*$
-          type: string
-      required:
-      - dateOfBirth
-      - firstName
-      - gender
-      - lastName
-      - nationalIdNumber
-      type: object
     KenyaNidLookup2Address:
       description: "Represents a Kenya address as stored in the IPRS (Integrated Population\
         \ Registration System) database.\n            \nThe structure reflects the\
@@ -9458,6 +9592,17 @@ components:
       description: Exposed properties for the `kenya-nid-lookup-2` Provider which
         do not directly map to the normalized IdentityData model.
       properties:
+        issuingCountry:
+          description: "Country of the identity registry, as an ISO 3166-1 alpha-2\
+            \ code."
+          example: KE
+          nullable: true
+          type: string
+        fullName:
+          description: Full name returned by the identity registry.
+          example: JUMA OTIENO ODHIAMBO
+          nullable: true
+          type: string
         firstName:
           description: The first name (given name) of the ID holder as recorded in
             IPRS.
@@ -9635,150 +9780,6 @@ components:
           nullable: true
           type: string
       type: object
-    KenyaNidMatch2DateOfBirthField:
-      properties:
-        inputValue:
-          description: The date of birth submitted for this check.
-          example: 1985-01-02
-          format: date
-          nullable: true
-          type: string
-        outcome:
-          description: "The outcome of comparing the submitted date of birth against\
-            \ the Integrated Population Registration System (IPRS).\n            \n\
-            Possible values:\n- Exact Match\n- Partial Match\n- Transposed\n- No Match\n\
-            - Not Returned"
-          example: Partial Match
-          nullable: true
-          type: string
-      type: object
-    KenyaNidMatch2FullNameField:
-      properties:
-        inputValue:
-          description: The full name string submitted for this check (as provided
-            in the match input).
-          example: OTIENO JUMA ODHIAMBO
-          nullable: true
-          type: string
-        outcome:
-          description: "The outcome of comparing the submitted full name against the\
-            \ Integrated Population Registration System (IPRS).\n            \nPossible\
-            \ values:\n- Exact Match\n- Partial Match\n- Transposed\n- No Match\n\
-            - Not Returned"
-          example: Transposed
-          nullable: true
-          type: string
-      type: object
-    KenyaNidMatch2Input:
-      properties:
-        idNumber:
-          description: "The Kenya National ID Number (Nambari ya Kitambulisho) or\
-            \ Unique Personal Identifier (Maisha Namba).\n            \nThis is the\
-            \ primary unique identifier for Kenyan citizens in all government systems,\
-            \ issued by\nthe National Registration Bureau (NRB). The format is either\
-            \ 8 digits for National ID\nor 9 digits for Maisha Namba UPI (the new\
-            \ format since 2023)."
-          nullable: true
-          type: string
-        givenName:
-          description: The user's first name as it appears in their National ID
-          nullable: true
-          type: string
-        familyName:
-          description: The user's last name as it appears in their National ID
-          nullable: true
-          type: string
-        middleName:
-          description: The user's middle name as it appears in their National ID (optional)
-          nullable: true
-          type: string
-        dateOfBirth:
-          description: "The user's date of birth, in `YYYY-MM-DD` format"
-          format: date
-          nullable: true
-          type: string
-        sex:
-          allOf:
-          - $ref: "#/components/schemas/KenyaNidMatch2InputSex"
-          description: The user's sex as it appears in their National ID
-          nullable: true
-          x-enumDescriptions:
-            Male: ""
-            Female: ""
-      type: object
-    KenyaNidMatch2InputSex:
-      enum:
-      - Male
-      - Female
-      type: string
-      x-enumDescriptions:
-        Male: ""
-        Female: ""
-    KenyaNidMatch2NationalIdNumberField:
-      properties:
-        inputValue:
-          description: "The Kenya National ID Number (Nambari ya Kitambulisho) or\
-            \ Unique Personal Identifier (Maisha Namba).\n            \nThis is the\
-            \ primary unique identifier for Kenyan citizens in all government systems,\
-            \ issued by\nthe National Registration Bureau (NRB). The format is up\
-            \ to 8 digits for National ID\nor 9 digits for Maisha Namba UPI (the new\
-            \ format since 2023).\n            \nFormat:\n- Up to 8 digits for National\
-            \ ID, unique and sequentially generated\n- 9 digits for Maisha Namba UPI,\
-            \ unique and randomly generated\n- Neither number encodes any information\
-            \ about the individual"
-          example: "12345678"
-          nullable: true
-          type: string
-        outcome:
-          description: "The outcome of verifying the national ID number against the\
-            \ Integrated Population Registration System (IPRS).\n            \nPossible\
-            \ values:\n- Verified\n- Not Verified\n- Not Done\n- Issuer Unavailable\n\
-            - Not Returned"
-          example: Verified
-          nullable: true
-          type: string
-      type: object
-    KenyaNidMatch2ProviderOutput:
-      description: Exposed properties for the `kenya-nid-match-2` Provider which do
-        not directly map to the normalized IdentityData model.
-      properties:
-        nationalIdNumber:
-          allOf:
-          - $ref: "#/components/schemas/KenyaNidMatch2NationalIdNumberField"
-          description: Outcome of the verification of the national ID number.
-          nullable: true
-        fullName:
-          allOf:
-          - $ref: "#/components/schemas/KenyaNidMatch2FullNameField"
-          description: Outcome of the verification of the full name.
-          nullable: true
-        dateOfBirth:
-          allOf:
-          - $ref: "#/components/schemas/KenyaNidMatch2DateOfBirthField"
-          description: Outcome of the verification of the date of birth.
-          nullable: true
-        sex:
-          allOf:
-          - $ref: "#/components/schemas/KenyaNidMatch2SexField"
-          description: Outcome of the verification of the sex.
-          nullable: true
-      type: object
-    KenyaNidMatch2SexField:
-      properties:
-        inputValue:
-          description: "The sex value submitted for this check.\n            \nPossible\
-            \ input values:\n- Male\n- Female"
-          example: Female
-          nullable: true
-          type: string
-        outcome:
-          description: "The outcome of comparing the submitted sex against the Integrated\
-            \ Population Registration System (IPRS).\n            \nPossible values:\n\
-            - Exact Match\n- No Match\n- Not Provided\n- Not Returned"
-          example: No Match
-          nullable: true
-          type: string
-      type: object
     KoreaTelcoMatchInput:
       properties:
         phoneNumber:
@@ -9828,6 +9829,24 @@ components:
       description: Exposed properties for the `korea-telco-match` Provider which do
         not directly map to the normalized IdentityData model.
       properties:
+        fullName:
+          description: The full legal name submitted for the successful carrier match.
+          example: 홍길동
+          nullable: true
+          type: string
+        dateOfBirth:
+          description: "The date of birth submitted for the successful carrier match,\
+            \ in YYYY-MM-DD format."
+          example: 1990-01-31
+          format: date
+          nullable: true
+          type: string
+        sex:
+          description: "The sex submitted for the successful carrier match.\n    \
+            \        \nKnown values: Male, Female."
+          example: Male
+          nullable: true
+          type: string
         phoneNumber:
           description: The phone number submitted for the carrier match.
           example: "01012345678"
@@ -10002,39 +10021,6 @@ components:
           nullable: true
           type: string
       type: object
-    LatviaEparakstsProviderOutput:
-      description: Exposed properties for the `a-lv-eparaksts-id-login` Provider which
-        do not directly map to the normalized IdentityData model.
-      properties:
-        firstName:
-          description: The first name of the verified individual
-          example: John
-          nullable: true
-          type: string
-        lastName:
-          description: The last name of the verified individual
-          example: Doe
-          nullable: true
-          type: string
-        personalCode:
-          description: "The 11-digit Latvian personal code (\"personas kods\") of\
-            \ the verified individual.\n            \nThis has two possible formats,\
-            \ depending on whether the personal code was issued after July 1, 2017.\n\
-            \            \nFor personal codes issued before July 1, 2017, the format\
-            \ is DDMMYY-CZZZQ, where:\n- DDMMYY is the date of birth, followed by\
-            \ an optional hyphen\n- C represents the century of birth ('0' for 1800-1899,\
-            \ '1' for 1900-1999, '2' for 2000-2099)\n- ZZZ is a serial number\n- Q\
-            \ is a checksum digit\n            \nFor personal codes issued on or after\
-            \ July 1, 2017, the format is 32ZZZZZZZZQ, where:\n- 32 is a fixed prefix\n\
-            - ZZZZZZZQ are 8 random digits\n- Q is a checksum digit\n            \n\
-            NOTE: Individuals born before July 1, 2017 can elect to be issued a new\
-            \ personal code which does not contain their birthdate.\nTherefore, no\
-            \ concrete assumptions may be made about an individual's date of birth\
-            \ based solely on the format of their personal code."
-          example: 300680-15055
-          nullable: true
-          type: string
-      type: object
     ListProvidersResponse:
       example:
         providers:
@@ -10043,7 +10029,9 @@ components:
           localizedDisplayNames:
             en: Brazil CPF
             pt: Verificação CPF
-          logoUrl: https://cdn.trinsic.id/providers/yoti.png
+          appLogoUrl: https://openapi-generator.tech
+          lightLogoUrl: https://openapi-generator.tech
+          darkLogoUrl: https://openapi-generator.tech
           subtext: dmv.ca.gov
           regions:
           - Europe
@@ -10080,13 +10068,15 @@ components:
           - id: id
             name: name
             subtext: dmv.ca.gov
-            logoUrl: logoUrl
-            darkModeLogoUrl: darkModeLogoUrl
+            appLogoUrl: https://openapi-generator.tech
+            lightLogoUrl: https://openapi-generator.tech
+            darkLogoUrl: https://openapi-generator.tech
           - id: id
             name: name
             subtext: dmv.ca.gov
-            logoUrl: logoUrl
-            darkModeLogoUrl: darkModeLogoUrl
+            appLogoUrl: https://openapi-generator.tech
+            lightLogoUrl: https://openapi-generator.tech
+            darkLogoUrl: https://openapi-generator.tech
           liveHealth: Offline
           testHealth: Offline
         - id: yoti
@@ -10094,7 +10084,9 @@ components:
           localizedDisplayNames:
             en: Brazil CPF
             pt: Verificação CPF
-          logoUrl: https://cdn.trinsic.id/providers/yoti.png
+          appLogoUrl: https://openapi-generator.tech
+          lightLogoUrl: https://openapi-generator.tech
+          darkLogoUrl: https://openapi-generator.tech
           subtext: dmv.ca.gov
           regions:
           - Europe
@@ -10131,13 +10123,15 @@ components:
           - id: id
             name: name
             subtext: dmv.ca.gov
-            logoUrl: logoUrl
-            darkModeLogoUrl: darkModeLogoUrl
+            appLogoUrl: https://openapi-generator.tech
+            lightLogoUrl: https://openapi-generator.tech
+            darkLogoUrl: https://openapi-generator.tech
           - id: id
             name: name
             subtext: dmv.ca.gov
-            logoUrl: logoUrl
-            darkModeLogoUrl: darkModeLogoUrl
+            appLogoUrl: https://openapi-generator.tech
+            lightLogoUrl: https://openapi-generator.tech
+            darkLogoUrl: https://openapi-generator.tech
           liveHealth: Offline
           testHealth: Offline
       properties:
@@ -10249,129 +10243,6 @@ components:
       required:
       - more
       - verificationProfiles
-      type: object
-    LithuaniaIdCardProviderOutput:
-      description: Exposed properties for the `a-lt-id-login` Provider which do not
-        directly map to the normalized IdentityData model.
-      properties:
-        firstName:
-          description: The first name of the verified individual
-          example: John
-          nullable: true
-          type: string
-        lastName:
-          description: The last name of the verified individual
-          example: Doe
-          nullable: true
-          type: string
-        dateOfBirth:
-          description: The date of birth of the verified individual
-          example: 1985-12-10
-          format: date
-          nullable: true
-          type: string
-        personalCode:
-          description: "The 11-digit Lithuanian Personal Code (asmens kodas) of the\
-            \ verified individual.\n            \nIf the first digit is \"9\" (rare),\
-            \ the rest of the identifier is random and has no structure.\n       \
-            \     \nOtherwise, this is in the format GYYMMDDSSSC, where:\n       \
-            \     \n- G is both gender and century of birth\n- YYMMDD is the date\
-            \ of birth\n- SSS is a sequential serial number\n- C is a checksum digit\n\
-            \            \nIf G is odd, the gender is male.\nIf G is even, the gender\
-            \ is female.\n            \nIf G is 1 or 2, the individual was born in\
-            \ the 19th century (1800-1899).\nIf G is 3 or 4, the individual was born\
-            \ in the 20th century (1900-1999).\nIf G is 5 or 6, the individual was\
-            \ born in the 21st century (2000-2099).\n            \nRarely, the date\
-            \ of birth may be encoded as 000000 if it is not known."
-          example: "38006309999"
-          nullable: true
-          type: string
-      type: object
-    LloydsSmartIdProviderOutput:
-      description: Exposed properties for the `lloyds-smart-id` Provider which do
-        not directly map to the normalized IdentityData model.
-      properties:
-        yotiRememberMeId:
-          description: "A Yoti-generated unique ID for this individual, consistent\
-            \ across repeat shares and different for each Relying Party."
-          example: Ic3NCB/dWVB1k4QPOD98IpDJ8ut04 lPHPSNV0RWikAc+szH2NrZFK1 nG+cZgaXe8
-          nullable: true
-          type: string
-        email:
-          description: The email address of the individual
-          example: johndoe@example.com
-          nullable: true
-          type: string
-        givenName:
-          description: The given name of the individual. This can correspond to first
-            and middle names in English.
-          example: John Alvin
-          nullable: true
-          type: string
-        familyName:
-          description: The family name of the individual
-          example: Doe
-          nullable: true
-          type: string
-        fullName:
-          description: |-
-            Full name of the individual which is composed of the given and family name.
-            Unverified full name may be safe to use. For example, Aadhaar card provides full name, but due to certain limitations of verifying Aadhaar, Yoti is unable to verify this property so it is listed as "unverified".
-          example: John Alvin Doe
-          nullable: true
-          type: string
-        dateOfBirth:
-          description: |-
-            The date of birth of the individual.
-            Unverified date of birth may be safe to use. For example, Aadhaar card provides date of birth, but due to certain limitations of verifying Aadhaar, Yoti is unable to verify this property so it is listed as "unverified".
-          example: 1985-01-31
-          format: date
-          nullable: true
-          type: string
-        gender:
-          description: "The gender of the individual. Depending on the source or country,\
-            \ gender may not be verified. This is a setting that can be configured\
-            \ while setting up scopes.\n            \nUnverified gender may be safe\
-            \ to use. For example, Aadhaar card provides gender, but due to certain\
-            \ limitations of verifying Aadhaar, Yoti is unable to verify this property\
-            \ so it is listed as \"unverified\".\nIn some countries\nPossible values:\n\
-            - \"MALE\"\n- \"FEMALE\"\n- \"TRANSGENDER\"\n- \"OTHER\""
-          example: MALE
-          nullable: true
-          type: string
-        nationality:
-          description: The nationality of the individual as a ISO alpha-3 code
-          example: GBR
-          nullable: true
-          type: string
-        mobileNumber:
-          description: "The mobile phone number of the individual. This number was\
-            \ verified with a one time password (OTP) during the individual's registration\
-            \ with Yoti. In some cases, Yoti may do additional checks against its\
-            \ sources to confirm the individual's identity."
-          example: "+447777123456"
-          nullable: true
-          type: string
-        structuredPostalAddress:
-          allOf:
-          - $ref: "#/components/schemas/YotiStructuredPostalAddress"
-          description: |-
-            A structured postal address for the individual that comes from the underlying document or can be manually added. In the case of being manually added, the address is considered "unverified".
-            Unverified addresses may be safe to use. For example, Aadhaar card provides an address, but due to certain limitations of verifying Aadhaar, Yoti is unable to verify this property so it is listed as "unverified".
-          nullable: true
-        postalAddress:
-          description: |-
-            The whole address for the individual that comes from the underlying document or can be manually added. In the case of being manually added, the address is considered "unverified". The format of this will be different for each country.
-            Refer to `StructuredPostalAddress` for a detailed version of the address.
-          example: "6th Floor, 107 Leadenhall St, London, EC3A 4AF"
-          nullable: true
-          type: string
-        documentDetails:
-          allOf:
-          - $ref: "#/components/schemas/YotiDocumentDetails"
-          description: The details of the underlying document used to help create
-            the Yoti credential
-          nullable: true
       type: object
     Match:
       properties:
@@ -11661,45 +11532,6 @@ components:
           nullable: true
           type: string
       type: object
-    NigeriaNinInput:
-      properties:
-        firstName:
-          description: The user's first name as it appears in their National ID
-          minLength: 1
-          type: string
-        middleName:
-          description: The user's middle name as it appears in their National ID (optional)
-          nullable: true
-          type: string
-        lastName:
-          description: The user's last name as it appears in their National ID (optional)
-          minLength: 1
-          type: string
-        phoneNumber:
-          description: The user's phone number (optional)
-          nullable: true
-          type: string
-        dateOfBirth:
-          description: "The user's date of birth, in `YYYY-MM-DD` format"
-          format: date
-          type: string
-        gender:
-          description: "The user's gender as it appears in their National ID (e.g.,\
-            \ male, female)"
-          nullable: true
-          type: string
-        nationalIdNumber:
-          description: The user's National ID number
-          maxLength: 11
-          minLength: 11
-          pattern: ^\d*$
-          type: string
-      required:
-      - dateOfBirth
-      - firstName
-      - lastName
-      - nationalIdNumber
-      type: object
     NigeriaNinLookup2Input:
       properties:
         idNumber:
@@ -11716,6 +11548,17 @@ components:
       description: Exposed properties for the `nigeria-nin-lookup-2` Provider which
         do not directly map to the normalized IdentityData model.
       properties:
+        issuingCountry:
+          description: "Country of the identity registry, as an ISO 3166-1 alpha-2\
+            \ code."
+          example: NG
+          nullable: true
+          type: string
+        fullName:
+          description: Full name returned by the identity registry.
+          example: MUSA IBRAHIM MOHAMMED
+          nullable: true
+          type: string
         firstName:
           description: The first name (given name) of the ID holder.
           example: MUSA
@@ -11911,169 +11754,6 @@ components:
         nextOfKinTown:
           description: Town of residence of the individual's next of kin.
           example: BARIGA
-          nullable: true
-          type: string
-      type: object
-    NigeriaNinMatch2DateOfBirthField:
-      properties:
-        inputValue:
-          description: The date of birth submitted for this check.
-          example: 1990-01-31
-          format: date
-          nullable: true
-          type: string
-        outcome:
-          description: "The outcome of comparing the submitted date of birth to the\
-            \ issuer record.\n            \nPossible values:\n- Exact Match\n- Partial\
-            \ Match\n- Transposed\n- No Match\n- Not Returned"
-          example: Partial Match
-          nullable: true
-          type: string
-      type: object
-    NigeriaNinMatch2FullNameField:
-      properties:
-        inputValue:
-          description: The full name string submitted for this check (as provided
-            in the match input).
-          example: MUSA IBRAHIM MOHAMMED
-          nullable: true
-          type: string
-        outcome:
-          description: "The outcome of comparing the submitted full name to the issuer\
-            \ record.\n            \nPossible values:\n- Exact Match\n- Partial Match\n\
-            - Transposed\n- No Match\n- Not Returned"
-          example: Exact Match
-          nullable: true
-          type: string
-      type: object
-    NigeriaNinMatch2Input:
-      properties:
-        idNumber:
-          description: "National Identification Number (NIN).\n            \nThis\
-            \ is a unique, permanent identifier assigned by the National Identity\
-            \ Management Commission\n(NIMC) upon enrollment.\n            \nFormat:\n\
-            - 11 numeric digits\n- No publicly known encoding scheme is used to encode\
-            \ personal information in the NIN\n- Last digit is a checksum using the\
-            \ Verhoeff algorithm"
-          nullable: true
-          type: string
-        givenName:
-          description: The user's first name as it appears in their National ID
-          nullable: true
-          type: string
-        familyName:
-          description: The user's last name as it appears in their National ID
-          nullable: true
-          type: string
-        middleName:
-          description: The user's middle name as it appears in their National ID (optional)
-          nullable: true
-          type: string
-        dateOfBirth:
-          description: "The user's date of birth, in `YYYY-MM-DD` format"
-          format: date
-          nullable: true
-          type: string
-        sex:
-          allOf:
-          - $ref: "#/components/schemas/NigeriaNinMatch2InputSex"
-          description: The user's sex as it appears in their National ID
-          nullable: true
-          x-enumDescriptions:
-            Male: ""
-            Female: ""
-        phoneNumber:
-          description: |-
-            The user's phone number as it appears in their National ID (optional).
-            Must be in E.164 international format: "+234XXXXXXXXX"
-          nullable: true
-          type: string
-      type: object
-    NigeriaNinMatch2InputSex:
-      enum:
-      - Male
-      - Female
-      type: string
-      x-enumDescriptions:
-        Male: ""
-        Female: ""
-    NigeriaNinMatch2NationalIdNumberField:
-      properties:
-        inputValue:
-          description: "National Identification Number (NIN).\n            \nThis\
-            \ is a unique, permanent identifier assigned by the National Identity\
-            \ Management Commission\n(NIMC) upon enrollment.\n            \nFormat:\n\
-            - 11 numeric digits\n- No personal information is encoded in the NIN"
-          example: "12345678902"
-          nullable: true
-          type: string
-        outcome:
-          description: "The outcome of verifying the NIN against the National Identity\
-            \ Database.\n            \nPossible values:\n- Verified\n- Not Verified\n\
-            - Not Done\n- Issuer Unavailable\n- Not Returned"
-          example: Verified
-          nullable: true
-          type: string
-      type: object
-    NigeriaNinMatch2PhoneNumberField:
-      properties:
-        inputValue:
-          description: "The phone number as submitted for this check.\n          \
-            \  \nFormat:\n- International E.164"
-          example: "+2340123456789"
-          nullable: true
-          type: string
-        outcome:
-          description: "The outcome of comparing the submitted phone number to the\
-            \ issuer record.\n            \nPossible values:\n- Exact Match\n- No\
-            \ Match\n- Not Provided\n- Not Returned"
-          example: Exact Match
-          nullable: true
-          type: string
-      type: object
-    NigeriaNinMatch2ProviderOutput:
-      description: Exposed properties for the `nigeria-nin-match-2` Provider which
-        do not directly map to the normalized IdentityData model.
-      properties:
-        nationalIdNumber:
-          allOf:
-          - $ref: "#/components/schemas/NigeriaNinMatch2NationalIdNumberField"
-          description: Outcome of the verification of the NIN.
-          nullable: true
-        fullName:
-          allOf:
-          - $ref: "#/components/schemas/NigeriaNinMatch2FullNameField"
-          description: Outcome of the verification of the full name.
-          nullable: true
-        dateOfBirth:
-          allOf:
-          - $ref: "#/components/schemas/NigeriaNinMatch2DateOfBirthField"
-          description: Outcome of the verification of the date of birth.
-          nullable: true
-        sex:
-          allOf:
-          - $ref: "#/components/schemas/NigeriaNinMatch2SexField"
-          description: Outcome of the verification of the sex.
-          nullable: true
-        phoneNumber:
-          allOf:
-          - $ref: "#/components/schemas/NigeriaNinMatch2PhoneNumberField"
-          description: Outcome of the verification of the phone number.
-          nullable: true
-      type: object
-    NigeriaNinMatch2SexField:
-      properties:
-        inputValue:
-          description: "The sex value submitted for this check.\n            \nPossible\
-            \ input values:\n- Male\n- Female"
-          example: Female
-          nullable: true
-          type: string
-        outcome:
-          description: "The outcome of comparing the submitted sex to the issuer record.\n\
-            \            \nPossible values:\n- Exact Match\n- No Match\n- Not Provided\n\
-            - Not Returned"
-          example: Exact Match
           nullable: true
           type: string
       type: object
@@ -12774,6 +12454,16 @@ components:
           format: date
           nullable: true
           type: string
+        documentNumber:
+          description: The document number of the digital National ID.
+          example: "12345678901234"
+          nullable: true
+          type: string
+        issuingAuthority:
+          description: The issuing authority of the document.
+          example: Philippine Statistics Authority
+          nullable: true
+          type: string
       type: object
     PolandEdoAppProviderOutput:
       description: Exposed properties for the `a-edoapp-eid-login` Provider which
@@ -12874,6 +12564,17 @@ components:
       description: Exposed properties for the `poland-mobywatel-match` Provider which
         do not directly map to the normalized IdentityData model.
       properties:
+        isMatchForUploadedSelfie:
+          description: Whether the uploaded selfie matches the wallet portrait.
+          example: true
+          nullable: true
+          type: boolean
+        imageAuthenticity:
+          description: "Combined result of the portrait similarity, forbidden-face,\
+            \ and single-face checks."
+          example: true
+          nullable: true
+          type: boolean
         givenName:
           description: Given name as provided by the individual.
           example: Jan
@@ -13032,33 +12733,6 @@ components:
           nullable: true
           type: string
       type: object
-    PortugalIdCardProviderOutput:
-      description: Exposed properties for the `a-pt-id-login` Provider which do not
-        directly map to the normalized IdentityData model.
-      properties:
-        firstName:
-          description: The first name of the verified individual
-          example: John
-          nullable: true
-          type: string
-        lastName:
-          description: The last name of the verified individual
-          example: Doe
-          nullable: true
-          type: string
-        dateOfBirth:
-          description: The date of birth of the verified individual
-          example: 1985-12-10
-          format: date
-          nullable: true
-          type: string
-        civilIdentificationNumber:
-          description: The 8-digit Portuguese Civil Identification Number (número
-            de identificação civil) of the verified individual.
-          example: "12345678"
-          nullable: true
-          type: string
-      type: object
     PostOfficeEasyIdProviderOutput:
       description: Exposed properties for the `post-office-easyid` Provider which
         do not directly map to the normalized IdentityData model.
@@ -13178,7 +12852,9 @@ components:
         localizedDisplayNames:
           en: Brazil CPF
           pt: Verificação CPF
-        logoUrl: https://cdn.trinsic.id/providers/yoti.png
+        appLogoUrl: https://openapi-generator.tech
+        lightLogoUrl: https://openapi-generator.tech
+        darkLogoUrl: https://openapi-generator.tech
         subtext: dmv.ca.gov
         regions:
         - Europe
@@ -13215,13 +12891,15 @@ components:
         - id: id
           name: name
           subtext: dmv.ca.gov
-          logoUrl: logoUrl
-          darkModeLogoUrl: darkModeLogoUrl
+          appLogoUrl: https://openapi-generator.tech
+          lightLogoUrl: https://openapi-generator.tech
+          darkLogoUrl: https://openapi-generator.tech
         - id: id
           name: name
           subtext: dmv.ca.gov
-          logoUrl: logoUrl
-          darkModeLogoUrl: darkModeLogoUrl
+          appLogoUrl: https://openapi-generator.tech
+          lightLogoUrl: https://openapi-generator.tech
+          darkLogoUrl: https://openapi-generator.tech
         liveHealth: Offline
         testHealth: Offline
       properties:
@@ -13246,9 +12924,20 @@ components:
             pt: Verificação CPF
           nullable: true
           type: object
-        logoUrl:
-          description: The URL of the provider's logo
-          example: https://cdn.trinsic.id/providers/yoti.png
+        appLogoUrl:
+          description: The URL of the provider's app logo. The filename extension
+            identifies the image format.
+          format: uri
+          type: string
+        lightLogoUrl:
+          description: The URL of the provider's logo for light surfaces. The filename
+            extension identifies the image format.
+          format: uri
+          type: string
+        darkLogoUrl:
+          description: The URL of the provider's logo for dark surfaces. The filename
+            extension identifies the image format.
+          format: uri
           type: string
         subtext:
           description: "The Provider's subtext recommended to be shown next to the\
@@ -13411,15 +13100,17 @@ components:
             Offline: The integration has been disabled and unavailable at this time
               to perform verification sessions.
       required:
+      - appLogoUrl
       - collectionMethod
       - countries
+      - darkLogoUrl
       - hasRefreshableContent
       - hasTrinsicInterface
       - id
       - launchMethod
       - licensed
+      - lightLogoUrl
       - liveHealth
-      - logoUrl
       - name
       - regions
       - requiresInput
@@ -13473,21 +13164,6 @@ components:
           - $ref: "#/components/schemas/MexicoCurpInput"
           description: Input for the `mexico-curp-lookup` provider
           nullable: true
-        south-africa-nid-lookup:
-          allOf:
-          - $ref: "#/components/schemas/SouthAfricaNidInput"
-          description: Input for the `south-africa-nid-lookup` provider
-          nullable: true
-        kenya-nid-lookup:
-          allOf:
-          - $ref: "#/components/schemas/KenyaNidInput"
-          description: Input for the `kenya-nid-lookup` provider
-          nullable: true
-        kenya-nid-match-2:
-          allOf:
-          - $ref: "#/components/schemas/KenyaNidMatch2Input"
-          description: Input for the `kenya-nid-match-2` provider
-          nullable: true
         kenya-nid-lookup-2:
           allOf:
           - $ref: "#/components/schemas/KenyaNidLookup2Input"
@@ -13497,11 +13173,6 @@ components:
           allOf:
           - $ref: "#/components/schemas/SouthAfricaNidLookup2Input"
           description: Input for the `south-africa-nid-lookup-2` provider
-          nullable: true
-        south-africa-nid-match-2:
-          allOf:
-          - $ref: "#/components/schemas/SouthAfricaNidMatch2Input"
-          description: Input for the `south-africa-nid-match-2` provider
           nullable: true
         nigeria-nin-lookup-2:
           allOf:
@@ -13528,20 +13199,10 @@ components:
           - $ref: "#/components/schemas/ZimbabweNidLookup2Input"
           description: Input for the `zimbabwe-nid-lookup-2` provider
           nullable: true
-        nigeria-nin-match-2:
-          allOf:
-          - $ref: "#/components/schemas/NigeriaNinMatch2Input"
-          description: Input for the `nigeria-nin-match-2` provider
-          nullable: true
         uganda-nid-match-2:
           allOf:
           - $ref: "#/components/schemas/UgandaNidMatch2Input"
           description: Input for the `uganda-nid-match-2` provider
-          nullable: true
-        nigeria-nin-lookup:
-          allOf:
-          - $ref: "#/components/schemas/NigeriaNinInput"
-          description: Input for the `nigeria-nin-lookup` provider
           nullable: true
         india-digilocker-aadhaar-match:
           allOf:
@@ -13736,36 +13397,11 @@ components:
           description: Exposed properties for the `a-at-handy-signatur-login` Provider
             which do not directly map to the normalized IdentityData model.
           nullable: true
-        a-be-id-login:
-          allOf:
-          - $ref: "#/components/schemas/BelgiumIdCardProviderOutput"
-          description: Exposed properties for the `a-be-id-login` Provider which do
-            not directly map to the normalized IdentityData model.
-          nullable: true
         a-edoapp-eid-login:
           allOf:
           - $ref: "#/components/schemas/PolandEdoAppProviderOutput"
           description: Exposed properties for the `a-edoapp-eid-login` Provider which
             do not directly map to the normalized IdentityData model.
-          nullable: true
-        a-ee-web-eid-login:
-          allOf:
-          - $ref: "#/components/schemas/EstoniaIdCardProviderOutput"
-          description: Exposed properties for the `a-ee-web-eid-login` Provider which
-            do not directly map to the normalized IdentityData model.
-          nullable: true
-        a-fi-id-login:
-          allOf:
-          - $ref: "#/components/schemas/FinlandIdCardProviderOutput"
-          description: Exposed properties for the `a-fi-id-login` Provider which do
-            not directly map to the normalized IdentityData model.
-          nullable: true
-        a-freja-eid-login:
-          allOf:
-          - $ref: "#/components/schemas/FrejaIndirectProviderOutput"
-          description: |-
-            Exposed properties for the `a-freja-eid-login` Provider which do not directly map to the normalized IdentityData
-            model.
           nullable: true
         a-itsme-login:
           allOf:
@@ -13773,47 +13409,17 @@ components:
           description: Exposed properties for the `a-itsme-login` Provider which do
             not directly map to the normalized IdentityData model.
           nullable: true
-        a-lt-id-login:
-          allOf:
-          - $ref: "#/components/schemas/LithuaniaIdCardProviderOutput"
-          description: Exposed properties for the `a-lt-id-login` Provider which do
-            not directly map to the normalized IdentityData model.
-          nullable: true
-        a-lv-eparaksts-id-login:
-          allOf:
-          - $ref: "#/components/schemas/LatviaEparakstsProviderOutput"
-          description: Exposed properties for the `a-lv-eparaksts-id-login` Provider
-            which do not directly map to the normalized IdentityData model.
-          nullable: true
         a-lv-eparaksts-mobile-login:
           allOf:
           - $ref: "#/components/schemas/LatviaEparakstsMobileProviderOutput"
           description: Exposed properties for the `a-lv-eparaksts-mobile-login` Provider
             which do not directly map to the normalized IdentityData model.
           nullable: true
-        a-mojeid:
-          allOf:
-          - $ref: "#/components/schemas/CzechiaMojeIdProviderOutput"
-          description: Exposed properties for the `a-mojeid` Provider which do not
-            directly map to the normalized IdentityData model.
-          nullable: true
         a-pl-mojeid-login:
           allOf:
           - $ref: "#/components/schemas/PolandMojeIdProviderOutput"
           description: Exposed properties for the `a-pl-mojeid-login` Provider which
             do not directly map to the normalized IdentityData model.
-          nullable: true
-        a-pt-id-login:
-          allOf:
-          - $ref: "#/components/schemas/PortugalIdCardProviderOutput"
-          description: Exposed properties for the `a-pt-id-login` Provider which do
-            not directly map to the normalized IdentityData model.
-          nullable: true
-        a-rs-id-login:
-          allOf:
-          - $ref: "#/components/schemas/SerbiaIdCardProviderOutput"
-          description: Exposed properties for the `a-rs-id-login` Provider which do
-            not directly map to the normalized IdentityData model.
           nullable: true
         apple-wallet:
           allOf:
@@ -13886,6 +13492,12 @@ components:
           - $ref: "#/components/schemas/DenmarkAltIdProviderOutput"
           description: Exposed properties for the `denmark-altid` Provider which do
             not directly map to the normalized IdentityData model.
+          nullable: true
+        digidentity:
+          allOf:
+          - $ref: "#/components/schemas/DigidentityProviderOutput"
+          description: Identity values and verification results returned for the digidentity
+            provider.
           nullable: true
         el-salvador-dui-lookup:
           allOf:
@@ -13986,7 +13598,7 @@ components:
           nullable: true
         india-digilocker-aadhaar-fetch:
           allOf:
-          - $ref: "#/components/schemas/SignzyIndiaAadhaarFetchProviderOutput"
+          - $ref: "#/components/schemas/IndiaDigilockerAadhaarFetchProviderOutput"
           description: Exposed properties for the `india-digilocker-aadhaar-fetch`
             Provider which do not directly map to the normalized IdentityData model.
           nullable: true
@@ -14056,22 +13668,10 @@ components:
           description: Exposed properties for the `kenya-nid-lookup-3` Provider which
             do not directly map to the normalized IdentityData model.
           nullable: true
-        kenya-nid-match-2:
-          allOf:
-          - $ref: "#/components/schemas/KenyaNidMatch2ProviderOutput"
-          description: Exposed properties for the `kenya-nid-match-2` Provider which
-            do not directly map to the normalized IdentityData model.
-          nullable: true
         korea-telco-match:
           allOf:
           - $ref: "#/components/schemas/KoreaTelcoMatchProviderOutput"
           description: Exposed properties for the `korea-telco-match` Provider which
-            do not directly map to the normalized IdentityData model.
-          nullable: true
-        lloyds-smart-id:
-          allOf:
-          - $ref: "#/components/schemas/LloydsSmartIdProviderOutput"
-          description: Exposed properties for the `lloyds-smart-id` Provider which
             do not directly map to the normalized IdentityData model.
           nullable: true
         mexico-curp-lookup:
@@ -14109,12 +13709,6 @@ components:
           - $ref: "#/components/schemas/NigeriaNinLookup3ProviderOutput"
           description: Exposed properties for the `nigeria-nin-lookup-3` Provider
             which do not directly map to the normalized IdentityData model.
-          nullable: true
-        nigeria-nin-match-2:
-          allOf:
-          - $ref: "#/components/schemas/NigeriaNinMatch2ProviderOutput"
-          description: Exposed properties for the `nigeria-nin-match-2` Provider which
-            do not directly map to the normalized IdentityData model.
           nullable: true
         oneid:
           allOf:
@@ -14205,12 +13799,6 @@ components:
           description: Exposed properties for the `south-africa-nid-lookup-2` Provider
             which do not directly map to the normalized IdentityData model.
           nullable: true
-        south-africa-nid-match-2:
-          allOf:
-          - $ref: "#/components/schemas/SouthAfricaNidMatch2ProviderOutput"
-          description: Exposed properties for the `south-africa-nid-match-2` Provider
-            which do not directly map to the normalized IdentityData model.
-          nullable: true
         uae-pass:
           allOf:
           - $ref: "#/components/schemas/UAEPassProviderOutput"
@@ -14247,6 +13835,18 @@ components:
           description: Exposed properties for the `usa-alaska-mobile-id` Provider
             which do not directly map to the normalized IdentityData model.
           nullable: true
+        usa-arkansas-mobile-id:
+          allOf:
+          - $ref: "#/components/schemas/IdemiaMobileIdProviderOutput"
+          description: Exposed properties for the `usa-arkansas-mobile-id` Provider
+            which do not directly map to the normalized IdentityData model.
+          nullable: true
+        usa-kentucky-mobile-id:
+          allOf:
+          - $ref: "#/components/schemas/IdemiaMobileIdProviderOutput"
+          description: Exposed properties for the `usa-kentucky-mobile-id` Provider
+            which do not directly map to the normalized IdentityData model.
+          nullable: true
         usa-louisiana-wallet:
           allOf:
           - $ref: "#/components/schemas/LaWalletProviderOutput"
@@ -14257,6 +13857,12 @@ components:
           allOf:
           - $ref: "#/components/schemas/IdemiaMobileIdProviderOutput"
           description: Exposed properties for the `usa-new-york-mobile-id` Provider
+            which do not directly map to the normalized IdentityData model.
+          nullable: true
+        usa-west-virginia-mobile-id:
+          allOf:
+          - $ref: "#/components/schemas/IdemiaMobileIdProviderOutput"
+          description: Exposed properties for the `usa-west-virginia-mobile-id` Provider
             which do not directly map to the normalized IdentityData model.
           nullable: true
         netherlands-idin:
@@ -14270,12 +13876,6 @@ components:
           - $ref: "#/components/schemas/YotiProviderOutput"
           description: Exposed properties for the `yoti` Provider which do not directly
             map to the normalized IdentityData model.
-          nullable: true
-        yoti-deeplink:
-          allOf:
-          - $ref: "#/components/schemas/YotiDeeplinkProviderOutput"
-          description: Exposed properties for the `yoti-deeplink` Provider which do
-            not directly map to the normalized IdentityData model.
           nullable: true
         zimbabwe-nid-lookup-2:
           allOf:
@@ -14379,20 +13979,24 @@ components:
         localizedDisplayNames:
           en: Brazil CPF
           pt: Verificação CPF
-        logoUrl: logoUrl
+        appLogoUrl: https://openapi-generator.tech
+        lightLogoUrl: https://openapi-generator.tech
+        darkLogoUrl: https://openapi-generator.tech
         subtext: dmv.ca.gov
         health: online | offline
         subProviders:
         - id: id
           name: name
           subtext: dmv.ca.gov
-          logoUrl: logoUrl
-          darkModeLogoUrl: darkModeLogoUrl
+          appLogoUrl: https://openapi-generator.tech
+          lightLogoUrl: https://openapi-generator.tech
+          darkLogoUrl: https://openapi-generator.tech
         - id: id
           name: name
           subtext: dmv.ca.gov
-          logoUrl: logoUrl
-          darkModeLogoUrl: darkModeLogoUrl
+          appLogoUrl: https://openapi-generator.tech
+          lightLogoUrl: https://openapi-generator.tech
+          darkLogoUrl: https://openapi-generator.tech
         regions: Europe
         countries: US
         subdivisions: US-CA
@@ -14419,9 +14023,20 @@ components:
           nullable: true
           readOnly: true
           type: object
-        logoUrl:
-          description: A URL pointing to the provider's logo
-          readOnly: true
+        appLogoUrl:
+          description: The URL of the provider's app logo. The filename extension
+            identifies the image format.
+          format: uri
+          type: string
+        lightLogoUrl:
+          description: The URL of the provider's logo for light surfaces. The filename
+            extension identifies the image format.
+          format: uri
+          type: string
+        darkLogoUrl:
+          description: The URL of the provider's logo for dark surfaces. The filename
+            extension identifies the image format.
+          format: uri
           type: string
         subtext:
           description: "The Provider's subtext recommended to be shown next to the\
@@ -14467,10 +14082,12 @@ components:
           readOnly: true
           type: array
       required:
+      - appLogoUrl
       - countries
+      - darkLogoUrl
       - health
       - id
-      - logoUrl
+      - lightLogoUrl
       - name
       - regions
       - subdivisions
@@ -14513,20 +14130,24 @@ components:
           localizedDisplayNames:
             en: Brazil CPF
             pt: Verificação CPF
-          logoUrl: logoUrl
+          appLogoUrl: https://openapi-generator.tech
+          lightLogoUrl: https://openapi-generator.tech
+          darkLogoUrl: https://openapi-generator.tech
           subtext: dmv.ca.gov
           health: online | offline
           subProviders:
           - id: id
             name: name
             subtext: dmv.ca.gov
-            logoUrl: logoUrl
-            darkModeLogoUrl: darkModeLogoUrl
+            appLogoUrl: https://openapi-generator.tech
+            lightLogoUrl: https://openapi-generator.tech
+            darkLogoUrl: https://openapi-generator.tech
           - id: id
             name: name
             subtext: dmv.ca.gov
-            logoUrl: logoUrl
-            darkModeLogoUrl: darkModeLogoUrl
+            appLogoUrl: https://openapi-generator.tech
+            lightLogoUrl: https://openapi-generator.tech
+            darkLogoUrl: https://openapi-generator.tech
           regions: Europe
           countries: US
           subdivisions: US-CA
@@ -14535,20 +14156,24 @@ components:
           localizedDisplayNames:
             en: Brazil CPF
             pt: Verificação CPF
-          logoUrl: logoUrl
+          appLogoUrl: https://openapi-generator.tech
+          lightLogoUrl: https://openapi-generator.tech
+          darkLogoUrl: https://openapi-generator.tech
           subtext: dmv.ca.gov
           health: online | offline
           subProviders:
           - id: id
             name: name
             subtext: dmv.ca.gov
-            logoUrl: logoUrl
-            darkModeLogoUrl: darkModeLogoUrl
+            appLogoUrl: https://openapi-generator.tech
+            lightLogoUrl: https://openapi-generator.tech
+            darkLogoUrl: https://openapi-generator.tech
           - id: id
             name: name
             subtext: dmv.ca.gov
-            logoUrl: logoUrl
-            darkModeLogoUrl: darkModeLogoUrl
+            appLogoUrl: https://openapi-generator.tech
+            lightLogoUrl: https://openapi-generator.tech
+            darkLogoUrl: https://openapi-generator.tech
           regions: Europe
           countries: US
           subdivisions: US-CA
@@ -14558,20 +14183,24 @@ components:
           localizedDisplayNames:
             en: Brazil CPF
             pt: Verificação CPF
-          logoUrl: logoUrl
+          appLogoUrl: https://openapi-generator.tech
+          lightLogoUrl: https://openapi-generator.tech
+          darkLogoUrl: https://openapi-generator.tech
           subtext: dmv.ca.gov
           health: online | offline
           subProviders:
           - id: id
             name: name
             subtext: dmv.ca.gov
-            logoUrl: logoUrl
-            darkModeLogoUrl: darkModeLogoUrl
+            appLogoUrl: https://openapi-generator.tech
+            lightLogoUrl: https://openapi-generator.tech
+            darkLogoUrl: https://openapi-generator.tech
           - id: id
             name: name
             subtext: dmv.ca.gov
-            logoUrl: logoUrl
-            darkModeLogoUrl: darkModeLogoUrl
+            appLogoUrl: https://openapi-generator.tech
+            lightLogoUrl: https://openapi-generator.tech
+            darkLogoUrl: https://openapi-generator.tech
           regions: Europe
           countries: US
           subdivisions: US-CA
@@ -14580,20 +14209,24 @@ components:
           localizedDisplayNames:
             en: Brazil CPF
             pt: Verificação CPF
-          logoUrl: logoUrl
+          appLogoUrl: https://openapi-generator.tech
+          lightLogoUrl: https://openapi-generator.tech
+          darkLogoUrl: https://openapi-generator.tech
           subtext: dmv.ca.gov
           health: online | offline
           subProviders:
           - id: id
             name: name
             subtext: dmv.ca.gov
-            logoUrl: logoUrl
-            darkModeLogoUrl: darkModeLogoUrl
+            appLogoUrl: https://openapi-generator.tech
+            lightLogoUrl: https://openapi-generator.tech
+            darkLogoUrl: https://openapi-generator.tech
           - id: id
             name: name
             subtext: dmv.ca.gov
-            logoUrl: logoUrl
-            darkModeLogoUrl: darkModeLogoUrl
+            appLogoUrl: https://openapi-generator.tech
+            lightLogoUrl: https://openapi-generator.tech
+            darkLogoUrl: https://openapi-generator.tech
           regions: Europe
           countries: US
           subdivisions: US-CA
@@ -15730,45 +15363,6 @@ components:
           nullable: true
           type: string
       type: object
-    SerbiaIdCardProviderOutput:
-      description: Exposed properties for the `a-rs-id-login` Provider which do not
-        directly map to the normalized IdentityData model.
-      properties:
-        firstName:
-          description: The first name of the verified individual
-          example: John
-          nullable: true
-          type: string
-        lastName:
-          description: The last name of the verified individual
-          example: Doe
-          nullable: true
-          type: string
-        dateOfBirth:
-          description: The date of birth of the verified individual
-          example: 1985-12-10
-          format: date
-          nullable: true
-          type: string
-        uniqueMasterCitizenNumber:
-          description: "The 13-digit Serbian Unique Master Citizen Number (\"JMBG\"\
-            \ / \"Jedinstveni Matični Broj Građana\") of the verified individual.\n\
-            \            \nThis is in the format DDMMYYYRRSSSC, where:\n- DDMM is\
-            \ the day and month of birth\n- YYY is the last three digits of the year\
-            \ of birth\n- RR is the political region code of the region of birth (if\
-            \ born after 1976) or of first registration (if born before 1976)\n- SSS\
-            \ is a unique sex-specific serial number for individuals born on the same\
-            \ date in the same region\n- C is a checksum digit\n            \nIf YYY\
-            \ is between 000 and 099, the millennium digit of the year is \"2\"; the\
-            \ individual was born after the year 2000.\nIf YYY is between 800 and\
-            \ 999, the millennium digit of the year is \"1\"; the individual was born\
-            \ before the year 2000.\n            \nIf SSS is between 000 and 499,\
-            \ the individual is male.\nIf SSS is between 500 and 999, the individual\
-            \ is female."
-          example: "3006990711231"
-          nullable: true
-          type: string
-      type: object
     Session:
       example:
         id: 678c1ff6-2178-49e7-81d2-548afb6f85ec
@@ -15895,94 +15489,6 @@ components:
         NotApplicable: ""
         Male: ""
         Female: ""
-    SignzyIndiaAadhaarFetchProviderOutput:
-      description: Exposed properties for the `india-digilocker-aadhaar-fetch` Provider
-        which do not directly map to the normalized IdentityData model.
-      properties:
-        documentType:
-          description: The document type from which the identity data was retrieved.
-          example: ADHAR
-          nullable: true
-          type: string
-        timestamp:
-          description: The timestamp when the signed document was generated and verified.
-          example: 2025-06-01T20:43:54.472+05:30
-          format: date-time
-          nullable: true
-          type: string
-        timeToLive:
-          description: The validity expiration timestamp for the verification document.
-          format: date-time
-          nullable: true
-          type: string
-        aadhaarNumberLastFour:
-          description: "The Aadhaar number (UID) value for the individual.\n     \
-            \       \nThis is only the last four digits of the Aadhaar number."
-          example: "1234"
-          nullable: true
-          type: string
-        claims:
-          allOf:
-          - $ref: "#/components/schemas/AadhaarClaims"
-          description: The claims extracted from the Aadhaar document.
-          nullable: true
-        localizedClaims:
-          allOf:
-          - $ref: "#/components/schemas/AadhaarLocalizedClaims"
-          description: The localized claims extracted from the Aadhaar document.
-          nullable: true
-        documentSignatureValidated:
-          description: "Whether our own validation of the Aadhaar document signature\
-            \ and certificate chain succeeded.\n            \nWhen the signed document\
-            \ (e.g. Digilocker XML) is available, we validate it using the standard\
-            \ CCA/SafeScrypt chain.\nWhen the document is not returned, the signature\
-            \ cannot be validated and this is false. Some providers also supply a\
-            \ separate\nDSC validation indicator in the webhook payload; that is independent\
-            \ of this flag, which reflects only our validation."
-          example: true
-          nullable: true
-          type: boolean
-        digilockerId:
-          description: "DigiLocker's 36-character stable account identifier.\n   \
-            \         \nThis identifier is deemed safe to use to reference the individual.\n\
-            *Note, the format is not guaranteed to be a UUID."
-          example: 9b2d5f6e-3c4a-4d7f-a1e2-8f6b9c0d1a2e
-          nullable: true
-          type: string
-        issuerId:
-          description: The identifier for the issuer of the DigiLocker document.
-          example: in.gov.uidai
-          nullable: true
-          type: string
-        issuer:
-          description: Issuer name for the DigiLocker document.
-          example: Unique Identification Authority of India (UIDAI)
-          nullable: true
-          type: string
-        mobilePhone:
-          description: The individual's mobile phone number from DigiLocker's account
-            details.
-          example: "7981112222"
-          nullable: true
-          type: string
-        scope:
-          description: |-
-            DigiLocker consent scopes that the individual actually consented to for this session.
-            Included in provider output so customers can verify what was granted: the customer does not control
-            these—the individual chooses scopes in the DigiLocker consent UI, and there is no way to pre-select
-            or enforce them. This is a common source of error (e.g. the individual skips a scope), so surfacing the
-            granted scopes lets customers confirm the session had the expected consent.
-          example:
-          - file.partners/PANCR
-          - userdetails
-          - email
-          - files.issueddocs
-          - picture
-          items:
-            type: string
-          nullable: true
-          type: array
-      type: object
     SingpassLoginProviderOutput:
       description: Exposed properties for the `singpass-login` Provider which do not
         directly map to the normalized IdentityData model.
@@ -16471,33 +15977,6 @@ components:
           nullable: true
           type: string
       type: object
-    SouthAfricaNidInput:
-      properties:
-        fullName:
-          description: The user's full name as it appears in their National ID
-          minLength: 1
-          type: string
-        dateOfBirth:
-          description: "The user's date of birth, in `YYYY-MM-DD` format"
-          format: date
-          type: string
-        gender:
-          description: "The user's gender as it appears in their National ID (e.g.,\
-            \ male, female)"
-          minLength: 1
-          type: string
-        nationalIdNumber:
-          description: The user's National ID number
-          maxLength: 13
-          minLength: 13
-          pattern: ^\d*$
-          type: string
-      required:
-      - dateOfBirth
-      - fullName
-      - gender
-      - nationalIdNumber
-      type: object
     SouthAfricaNidLookup2Input:
       properties:
         idNumber:
@@ -16519,6 +15998,12 @@ components:
       description: Exposed properties for the `south-africa-nid-lookup-2` Provider
         which do not directly map to the normalized IdentityData model.
       properties:
+        issuingCountry:
+          description: "Country of the identity registry, as an ISO 3166-1 alpha-2\
+            \ code."
+          example: ZA
+          nullable: true
+          type: string
         nationalIdNumber:
           description: "The South African National Identity Number (13 digits).\n\
             \            \nIssued for life by the Department of Home Affairs (DHA)\
@@ -16586,160 +16071,6 @@ components:
           description: Country of birth of the individual as an ISO 3166-1 alpha-2
             country code.
           example: ZA
-          nullable: true
-          type: string
-      type: object
-    SouthAfricaNidMatch2DateOfBirthField:
-      properties:
-        inputValue:
-          description: The date of birth submitted for this check.
-          example: 1990-01-30
-          format: date
-          nullable: true
-          type: string
-        outcome:
-          description: "The outcome of comparing the submitted date of birth to the\
-            \ issuer record.\n            \nPossible values:\n- Exact Match\n- Partial\
-            \ Match\n- Transposed\n- No Match\n- Not Returned"
-          example: Partial Match
-          nullable: true
-          type: string
-      type: object
-    SouthAfricaNidMatch2FullNameField:
-      properties:
-        inputValue:
-          description: The full name string submitted for this check (as provided
-            in the match input).
-          example: MOKOENA THABO
-          nullable: true
-          type: string
-        outcome:
-          description: "The outcome of comparing the submitted full name to the issuer\
-            \ record.\n            \nPossible values:\n- Exact Match\n- Partial Match\n\
-            - Transposed\n- No Match\n- Not Returned"
-          example: Transposed
-          nullable: true
-          type: string
-      type: object
-    SouthAfricaNidMatch2Input:
-      properties:
-        idNumber:
-          description: "The South African National Identity Number (13 digits).\n\
-            \            \nIssued for life by the Department of Home Affairs (DHA)\
-            \ and stored in the HANIS (Home\nAffairs National Identification System)\
-            \ database. The same number is mandatory for\nbanking, employment, taxation,\
-            \ and voting, and is printed on both the legacy green ID\nbook and the\
-            \ Smart ID Card (rolled out from 2013 onward).\n            \nFormat:\n\
-            - YYMMDD G(4) C A Z\n- YYMMDD is the date of birth\n- G(4) is the gender\
-            \ code (below 5000 female, 5000 or above male)\n- C is the citizenship\
-            \ indicator (0 citizen, 1 permanent resident)\n- A is reserved (it had\
-            \ a politically sensitive meaning in the past, but is currently\n  semantically\
-            \ meaningless)\n- Z is a Luhn check digit"
-          nullable: true
-          type: string
-        givenName:
-          description: The user's first name as it appears in their National ID
-          nullable: true
-          type: string
-        familyName:
-          description: The user's last name as it appears in their National ID
-          nullable: true
-          type: string
-        middleName:
-          description: The user's middle name as it appears in their National ID (optional)
-          nullable: true
-          type: string
-        dateOfBirth:
-          description: "The user's date of birth, in `YYYY-MM-DD` format"
-          format: date
-          nullable: true
-          type: string
-        sex:
-          allOf:
-          - $ref: "#/components/schemas/SouthAfricaNidMatch2InputSex"
-          description: The user's sex as it appears in their National ID
-          nullable: true
-          x-enumDescriptions:
-            Male: ""
-            Female: ""
-      type: object
-    SouthAfricaNidMatch2InputSex:
-      enum:
-      - Male
-      - Female
-      type: string
-      x-enumDescriptions:
-        Male: ""
-        Female: ""
-    SouthAfricaNidMatch2NationalIdNumberField:
-      properties:
-        inputValue:
-          description: "The South African National Identity Number (13 digits) is\
-            \ issued for life by the\nDepartment of Home Affairs (DHA) and stored\
-            \ in the Home Affairs National\nIdentification System (HANIS) database.\
-            \ The same number is mandatory for banking,\nemployment, taxation, and\
-            \ voting, and is printed on both the legacy green ID\nbook and the Smart\
-            \ ID Card (rolled out from 2013 onward).\n            \nFormat:\n- YYMMDD\
-            \ G(4) C A Z\n- YYMMDD is the date of birth\n- G(4) is the gender code\
-            \ (below 5000 female, 5000 or above male)\n- C is the citizenship indicator\
-            \ (0 citizen, 1 permanent resident)\n- A is reserved (it had a politically\
-            \ sensitive meaning in the past, but is currently\n  semantically meaningless)\n\
-            - Z is a Luhn check digit"
-          example: "9001315000082"
-          nullable: true
-          type: string
-        outcome:
-          description: "The outcome of verifying the national ID number.\n       \
-            \     \nPossible values:\n- Verified\n- Not Verified\n- Not Done\n- Issuer\
-            \ Unavailable\n- Not Returned"
-          example: Verified
-          nullable: true
-          type: string
-      type: object
-    SouthAfricaNidMatch2ProviderOutput:
-      description: Exposed properties for the `south-africa-nid-match-2` Provider
-        which do not directly map to the normalized IdentityData model.
-      properties:
-        nationalIdNumber:
-          allOf:
-          - $ref: "#/components/schemas/SouthAfricaNidMatch2NationalIdNumberField"
-          description: Outcome of the verification of the national ID number.
-          nullable: true
-        fullName:
-          allOf:
-          - $ref: "#/components/schemas/SouthAfricaNidMatch2FullNameField"
-          description: Outcome of the verification of the full name.
-          nullable: true
-        dateOfBirth:
-          allOf:
-          - $ref: "#/components/schemas/SouthAfricaNidMatch2DateOfBirthField"
-          description: Outcome of the verification of the date of birth.
-          nullable: true
-        sex:
-          allOf:
-          - $ref: "#/components/schemas/SouthAfricaNidMatch2SexField"
-          description: Outcome of the verification of the sex.
-          nullable: true
-        citizenshipStatus:
-          description: "Citizenship status of the individual, if the ID number is\
-            \ valid.\n            \nPossible values:\n- Citizen\n- PermanentResident"
-          example: Citizen
-          nullable: true
-          type: string
-      type: object
-    SouthAfricaNidMatch2SexField:
-      properties:
-        inputValue:
-          description: "The sex value submitted for this check.\n            \nPossible\
-            \ input values:\n- Male\n- Female"
-          example: Female
-          nullable: true
-          type: string
-        outcome:
-          description: "The outcome of comparing the submitted sex to the issuer record.\n\
-            \            \nPossible values:\n- Exact Match\n- No Match\n- Not Provided\n\
-            - Not Returned"
-          example: No Match
           nullable: true
           type: string
       type: object
@@ -16966,8 +16297,9 @@ components:
         id: id
         name: name
         subtext: dmv.ca.gov
-        logoUrl: logoUrl
-        darkModeLogoUrl: darkModeLogoUrl
+        appLogoUrl: https://openapi-generator.tech
+        lightLogoUrl: https://openapi-generator.tech
+        darkLogoUrl: https://openapi-generator.tech
       properties:
         id:
           description: "The ID of the sub-provider.\n            \nThis cannot be\
@@ -16983,19 +16315,29 @@ components:
             \ description of the provider."
           example: dmv.ca.gov
           type: string
-        logoUrl:
-          description: "A URL pointing to the logo on Trinsic's CDN.\n           \
-            \ \nIt may be a PNG, JPG, or SVG image."
+        appLogoUrl:
+          description: The URL of the sub-provider's app logo. The filename extension
+            identifies the image format.
+          format: uri
+          readOnly: true
           type: string
-        darkModeLogoUrl:
-          description: "An optional URL pointing to a dark mode logo on Trinsic's\
-            \ CDN.\n            \nIt may be a PNG, JPG, or SVG image. If omitted,\
-            \ use LogoUrl in dark mode."
-          nullable: true
+        lightLogoUrl:
+          description: The URL of the sub-provider's logo for light surfaces. The
+            filename extension identifies the image format.
+          format: uri
+          readOnly: true
+          type: string
+        darkLogoUrl:
+          description: The URL of the sub-provider's logo for dark surfaces. The filename
+            extension identifies the image format.
+          format: uri
+          readOnly: true
           type: string
       required:
+      - appLogoUrl
+      - darkLogoUrl
       - id
-      - logoUrl
+      - lightLogoUrl
       - name
       - subtext
       type: object
@@ -17009,7 +16351,7 @@ components:
           minLength: 1
           type: string
         responseToken:
-          description: The response token retrieved from a Trinsic UI SDK's performMdlExchange()
+          description: The response token retrieved from a Trinsic UI SDK's performNativeChallenge()
             call.
           minLength: 1
           type: string
@@ -17734,92 +17076,6 @@ components:
       - primaryColor
       - sessionExpiration
       type: object
-    YotiDeeplinkProviderOutput:
-      description: Exposed properties for the `yoti-deeplink` Provider which do not
-        directly map to the normalized IdentityData model.
-      properties:
-        yotiRememberMeId:
-          description: "A Yoti-generated unique ID for this individual, consistent\
-            \ across repeat shares and different for each Relying Party."
-          example: Ic3NCB/dWVB1k4QPOD98IpDJ8ut04 lPHPSNV0RWikAc+szH2NrZFK1 nG+cZgaXe8
-          nullable: true
-          type: string
-        email:
-          description: The email address of the individual
-          example: johndoe@example.com
-          nullable: true
-          type: string
-        givenName:
-          description: The given name of the individual. This can correspond to first
-            and middle names in English.
-          example: John Alvin
-          nullable: true
-          type: string
-        familyName:
-          description: The family name of the individual
-          example: Doe
-          nullable: true
-          type: string
-        fullName:
-          description: |-
-            Full name of the individual which is composed of the given and family name.
-            Unverified full name may be safe to use. For example, Aadhaar card provides full name, but due to certain limitations of verifying Aadhaar, Yoti is unable to verify this property so it is listed as "unverified".
-          example: John Alvin Doe
-          nullable: true
-          type: string
-        dateOfBirth:
-          description: |-
-            The date of birth of the individual.
-            Unverified date of birth may be safe to use. For example, Aadhaar card provides date of birth, but due to certain limitations of verifying Aadhaar, Yoti is unable to verify this property so it is listed as "unverified".
-          example: 1985-01-31
-          format: date
-          nullable: true
-          type: string
-        gender:
-          description: "The gender of the individual. Depending on the source or country,\
-            \ gender may not be verified. This is a setting that can be configured\
-            \ while setting up scopes.\n            \nUnverified gender may be safe\
-            \ to use. For example, Aadhaar card provides gender, but due to certain\
-            \ limitations of verifying Aadhaar, Yoti is unable to verify this property\
-            \ so it is listed as \"unverified\".\nIn some countries\nPossible values:\n\
-            - \"MALE\"\n- \"FEMALE\"\n- \"TRANSGENDER\"\n- \"OTHER\""
-          example: MALE
-          nullable: true
-          type: string
-        nationality:
-          description: The nationality of the individual as a ISO alpha-3 code
-          example: GBR
-          nullable: true
-          type: string
-        mobileNumber:
-          description: "The mobile phone number of the individual. This number was\
-            \ verified with a one time password (OTP) during the individual's registration\
-            \ with Yoti. In some cases, Yoti may do additional checks against its\
-            \ sources to confirm the individual's identity."
-          example: "+447777123456"
-          nullable: true
-          type: string
-        structuredPostalAddress:
-          allOf:
-          - $ref: "#/components/schemas/YotiStructuredPostalAddress"
-          description: |-
-            A structured postal address for the individual that comes from the underlying document or can be manually added. In the case of being manually added, the address is considered "unverified".
-            Unverified addresses may be safe to use. For example, Aadhaar card provides an address, but due to certain limitations of verifying Aadhaar, Yoti is unable to verify this property so it is listed as "unverified".
-          nullable: true
-        postalAddress:
-          description: |-
-            The whole address for the individual that comes from the underlying document or can be manually added. In the case of being manually added, the address is considered "unverified". The format of this will be different for each country.
-            Refer to `StructuredPostalAddress` for a detailed version of the address.
-          example: "6th Floor, 107 Leadenhall St, London, EC3A 4AF"
-          nullable: true
-          type: string
-        documentDetails:
-          allOf:
-          - $ref: "#/components/schemas/YotiDocumentDetails"
-          description: The details of the underlying document used to help create
-            the Yoti credential
-          nullable: true
-      type: object
     YotiDocumentDetails:
       properties:
         type:
@@ -18075,6 +17331,12 @@ components:
       description: Exposed properties for the `zimbabwe-nid-lookup-2` Provider which
         do not directly map to the normalized IdentityData model.
       properties:
+        issuingCountry:
+          description: "Country of the identity registry, as an ISO 3166-1 alpha-2\
+            \ code."
+          example: ZW
+          nullable: true
+          type: string
         nationalIdNumber:
           description: "Zimbabwe National ID number (NID) issued by the Zimbabwean\
             \ government.\n            \nFormat:\n- 8-9 digits followed by 1 letter\

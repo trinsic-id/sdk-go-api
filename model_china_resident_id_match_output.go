@@ -23,10 +23,16 @@ type ChinaResidentIdMatchOutput struct {
 	_ struct{}
 	// The fullname of the individual in Chinese.
 	FullName NullableString `json:"fullName,omitempty"`
+	// Whether the submitted full name matched the authoritative record.
+	FullNameMatch NullableBool `json:"fullNameMatch,omitempty"`
 	// The birthdate of the individual.
 	DateOfBirth NullableString `json:"dateOfBirth,omitempty"`
+	// Whether the submitted date of birth matched the authoritative record.
+	DateOfBirthMatch NullableBool `json:"dateOfBirthMatch,omitempty"`
 	// The Resident ID number from the People's Republic of China (PRC) ID card.              The Resident ID number is an 18-digit number follows the format (AAAAAAYYYYMMDDXXX@): - Six digits (AAAAAA) are the area code of where the person was born or the area of first issuance for those who were born before the resident system was created. - Eight digits are the birthdate of the individual in YYYYMMDD format - Three digits are the order code assigned to individual. Males are assigned odd numbers and females even numbers. - Final digit is the checksum confirming the validity of the ID number's first 17 digits using ISO 7064:1983, MOD 11-2.
 	ResidentIdNumber NullableString `json:"residentIdNumber,omitempty"`
+	// Whether the submitted resident ID number matched the authoritative record.
+	ResidentIdNumberMatch NullableBool `json:"residentIdNumberMatch,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -82,6 +88,48 @@ func (o *ChinaResidentIdMatchOutput) UnsetFullName() {
 	o.FullName.Unset()
 }
 
+// GetFullNameMatch returns the FullNameMatch field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ChinaResidentIdMatchOutput) GetFullNameMatch() bool {
+	if o == nil || IsNil(o.FullNameMatch.Get()) {
+		var ret bool
+		return ret
+	}
+	return *o.FullNameMatch.Get()
+}
+
+// GetFullNameMatchOk returns a tuple with the FullNameMatch field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ChinaResidentIdMatchOutput) GetFullNameMatchOk() (*bool, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.FullNameMatch.Get(), o.FullNameMatch.IsSet()
+}
+
+// HasFullNameMatch returns a boolean if a field has been set.
+func (o *ChinaResidentIdMatchOutput) HasFullNameMatch() bool {
+	if o != nil && o.FullNameMatch.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetFullNameMatch gets a reference to the given NullableBool and assigns it to the FullNameMatch field.
+func (o *ChinaResidentIdMatchOutput) SetFullNameMatch(v bool) {
+	o.FullNameMatch.Set(&v)
+}
+// SetFullNameMatchNil sets the value for FullNameMatch to be an explicit nil
+func (o *ChinaResidentIdMatchOutput) SetFullNameMatchNil() {
+	o.FullNameMatch.Set(nil)
+}
+
+// UnsetFullNameMatch ensures that no value is present for FullNameMatch, not even an explicit nil
+func (o *ChinaResidentIdMatchOutput) UnsetFullNameMatch() {
+	o.FullNameMatch.Unset()
+}
+
 // GetDateOfBirth returns the DateOfBirth field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *ChinaResidentIdMatchOutput) GetDateOfBirth() string {
 	if o == nil || IsNil(o.DateOfBirth.Get()) {
@@ -122,6 +170,48 @@ func (o *ChinaResidentIdMatchOutput) SetDateOfBirthNil() {
 // UnsetDateOfBirth ensures that no value is present for DateOfBirth, not even an explicit nil
 func (o *ChinaResidentIdMatchOutput) UnsetDateOfBirth() {
 	o.DateOfBirth.Unset()
+}
+
+// GetDateOfBirthMatch returns the DateOfBirthMatch field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ChinaResidentIdMatchOutput) GetDateOfBirthMatch() bool {
+	if o == nil || IsNil(o.DateOfBirthMatch.Get()) {
+		var ret bool
+		return ret
+	}
+	return *o.DateOfBirthMatch.Get()
+}
+
+// GetDateOfBirthMatchOk returns a tuple with the DateOfBirthMatch field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ChinaResidentIdMatchOutput) GetDateOfBirthMatchOk() (*bool, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.DateOfBirthMatch.Get(), o.DateOfBirthMatch.IsSet()
+}
+
+// HasDateOfBirthMatch returns a boolean if a field has been set.
+func (o *ChinaResidentIdMatchOutput) HasDateOfBirthMatch() bool {
+	if o != nil && o.DateOfBirthMatch.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetDateOfBirthMatch gets a reference to the given NullableBool and assigns it to the DateOfBirthMatch field.
+func (o *ChinaResidentIdMatchOutput) SetDateOfBirthMatch(v bool) {
+	o.DateOfBirthMatch.Set(&v)
+}
+// SetDateOfBirthMatchNil sets the value for DateOfBirthMatch to be an explicit nil
+func (o *ChinaResidentIdMatchOutput) SetDateOfBirthMatchNil() {
+	o.DateOfBirthMatch.Set(nil)
+}
+
+// UnsetDateOfBirthMatch ensures that no value is present for DateOfBirthMatch, not even an explicit nil
+func (o *ChinaResidentIdMatchOutput) UnsetDateOfBirthMatch() {
+	o.DateOfBirthMatch.Unset()
 }
 
 // GetResidentIdNumber returns the ResidentIdNumber field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -166,6 +256,48 @@ func (o *ChinaResidentIdMatchOutput) UnsetResidentIdNumber() {
 	o.ResidentIdNumber.Unset()
 }
 
+// GetResidentIdNumberMatch returns the ResidentIdNumberMatch field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ChinaResidentIdMatchOutput) GetResidentIdNumberMatch() bool {
+	if o == nil || IsNil(o.ResidentIdNumberMatch.Get()) {
+		var ret bool
+		return ret
+	}
+	return *o.ResidentIdNumberMatch.Get()
+}
+
+// GetResidentIdNumberMatchOk returns a tuple with the ResidentIdNumberMatch field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ChinaResidentIdMatchOutput) GetResidentIdNumberMatchOk() (*bool, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.ResidentIdNumberMatch.Get(), o.ResidentIdNumberMatch.IsSet()
+}
+
+// HasResidentIdNumberMatch returns a boolean if a field has been set.
+func (o *ChinaResidentIdMatchOutput) HasResidentIdNumberMatch() bool {
+	if o != nil && o.ResidentIdNumberMatch.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetResidentIdNumberMatch gets a reference to the given NullableBool and assigns it to the ResidentIdNumberMatch field.
+func (o *ChinaResidentIdMatchOutput) SetResidentIdNumberMatch(v bool) {
+	o.ResidentIdNumberMatch.Set(&v)
+}
+// SetResidentIdNumberMatchNil sets the value for ResidentIdNumberMatch to be an explicit nil
+func (o *ChinaResidentIdMatchOutput) SetResidentIdNumberMatchNil() {
+	o.ResidentIdNumberMatch.Set(nil)
+}
+
+// UnsetResidentIdNumberMatch ensures that no value is present for ResidentIdNumberMatch, not even an explicit nil
+func (o *ChinaResidentIdMatchOutput) UnsetResidentIdNumberMatch() {
+	o.ResidentIdNumberMatch.Unset()
+}
+
 func (o ChinaResidentIdMatchOutput) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -179,11 +311,20 @@ func (o ChinaResidentIdMatchOutput) ToMap() (map[string]interface{}, error) {
 	if o.FullName.IsSet() {
 		toSerialize["fullName"] = o.FullName.Get()
 	}
+	if o.FullNameMatch.IsSet() {
+		toSerialize["fullNameMatch"] = o.FullNameMatch.Get()
+	}
 	if o.DateOfBirth.IsSet() {
 		toSerialize["dateOfBirth"] = o.DateOfBirth.Get()
 	}
+	if o.DateOfBirthMatch.IsSet() {
+		toSerialize["dateOfBirthMatch"] = o.DateOfBirthMatch.Get()
+	}
 	if o.ResidentIdNumber.IsSet() {
 		toSerialize["residentIdNumber"] = o.ResidentIdNumber.Get()
+	}
+	if o.ResidentIdNumberMatch.IsSet() {
+		toSerialize["residentIdNumberMatch"] = o.ResidentIdNumberMatch.Get()
 	}
 
 	for key, value := range o.AdditionalProperties {
@@ -208,8 +349,11 @@ func (o *ChinaResidentIdMatchOutput) UnmarshalJSON(data []byte) (err error) {
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "fullName")
+		delete(additionalProperties, "fullNameMatch")
 		delete(additionalProperties, "dateOfBirth")
+		delete(additionalProperties, "dateOfBirthMatch")
 		delete(additionalProperties, "residentIdNumber")
+		delete(additionalProperties, "residentIdNumberMatch")
 		o.AdditionalProperties = additionalProperties
 	}
 

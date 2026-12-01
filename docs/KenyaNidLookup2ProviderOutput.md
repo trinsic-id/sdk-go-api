@@ -4,6 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**IssuingCountry** | Pointer to **NullableString** | Country of the identity registry, as an ISO 3166-1 alpha-2 code. | [optional] 
+**FullName** | Pointer to **NullableString** | Full name returned by the identity registry. | [optional] 
 **FirstName** | Pointer to **NullableString** | The first name (given name) of the ID holder as recorded in IPRS. | [optional] 
 **Surname** | Pointer to **NullableString** | The surname (family name) of the ID holder as recorded in IPRS. | [optional] 
 **OtherName** | Pointer to **NullableString** | The other name (middle name) of the ID holder as recorded in IPRS. | [optional] 
@@ -32,6 +34,76 @@ NewKenyaNidLookup2ProviderOutputWithDefaults instantiates a new KenyaNidLookup2P
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
 
+### GetIssuingCountry
+
+`func (o *KenyaNidLookup2ProviderOutput) GetIssuingCountry() string`
+
+GetIssuingCountry returns the IssuingCountry field if non-nil, zero value otherwise.
+
+### GetIssuingCountryOk
+
+`func (o *KenyaNidLookup2ProviderOutput) GetIssuingCountryOk() (*string, bool)`
+
+GetIssuingCountryOk returns a tuple with the IssuingCountry field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetIssuingCountry
+
+`func (o *KenyaNidLookup2ProviderOutput) SetIssuingCountry(v string)`
+
+SetIssuingCountry sets IssuingCountry field to given value.
+
+### HasIssuingCountry
+
+`func (o *KenyaNidLookup2ProviderOutput) HasIssuingCountry() bool`
+
+HasIssuingCountry returns a boolean if a field has been set.
+
+### SetIssuingCountryNil
+
+`func (o *KenyaNidLookup2ProviderOutput) SetIssuingCountryNil(b bool)`
+
+ SetIssuingCountryNil sets the value for IssuingCountry to be an explicit nil
+
+### UnsetIssuingCountry
+`func (o *KenyaNidLookup2ProviderOutput) UnsetIssuingCountry()`
+
+UnsetIssuingCountry ensures that no value is present for IssuingCountry, not even an explicit nil
+### GetFullName
+
+`func (o *KenyaNidLookup2ProviderOutput) GetFullName() string`
+
+GetFullName returns the FullName field if non-nil, zero value otherwise.
+
+### GetFullNameOk
+
+`func (o *KenyaNidLookup2ProviderOutput) GetFullNameOk() (*string, bool)`
+
+GetFullNameOk returns a tuple with the FullName field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetFullName
+
+`func (o *KenyaNidLookup2ProviderOutput) SetFullName(v string)`
+
+SetFullName sets FullName field to given value.
+
+### HasFullName
+
+`func (o *KenyaNidLookup2ProviderOutput) HasFullName() bool`
+
+HasFullName returns a boolean if a field has been set.
+
+### SetFullNameNil
+
+`func (o *KenyaNidLookup2ProviderOutput) SetFullNameNil(b bool)`
+
+ SetFullNameNil sets the value for FullName to be an explicit nil
+
+### UnsetFullName
+`func (o *KenyaNidLookup2ProviderOutput) UnsetFullName()`
+
+UnsetFullName ensures that no value is present for FullName, not even an explicit nil
 ### GetFirstName
 
 `func (o *KenyaNidLookup2ProviderOutput) GetFirstName() string`

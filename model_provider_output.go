@@ -23,32 +23,14 @@ type ProviderOutput struct {
 	_ struct{}
 	// Exposed properties for the `a-at-handy-signatur-login` Provider which do not directly map to the normalized IdentityData model.
 	AAtHandySignaturLogin NullableAustriaHandySignaturProviderOutput `json:"a-at-handy-signatur-login,omitempty"`
-	// Exposed properties for the `a-be-id-login` Provider which do not directly map to the normalized IdentityData model.
-	ABeIdLogin NullableBelgiumIdCardProviderOutput `json:"a-be-id-login,omitempty"`
 	// Exposed properties for the `a-edoapp-eid-login` Provider which do not directly map to the normalized IdentityData model.
 	AEdoappEidLogin NullablePolandEdoAppProviderOutput `json:"a-edoapp-eid-login,omitempty"`
-	// Exposed properties for the `a-ee-web-eid-login` Provider which do not directly map to the normalized IdentityData model.
-	AEeWebEidLogin NullableEstoniaIdCardProviderOutput `json:"a-ee-web-eid-login,omitempty"`
-	// Exposed properties for the `a-fi-id-login` Provider which do not directly map to the normalized IdentityData model.
-	AFiIdLogin NullableFinlandIdCardProviderOutput `json:"a-fi-id-login,omitempty"`
-	// Exposed properties for the `a-freja-eid-login` Provider which do not directly map to the normalized IdentityData model.
-	AFrejaEidLogin NullableFrejaIndirectProviderOutput `json:"a-freja-eid-login,omitempty"`
 	// Exposed properties for the `a-itsme-login` Provider which do not directly map to the normalized IdentityData model.
 	AItsmeLogin NullableItsmeLoginProviderOutput `json:"a-itsme-login,omitempty"`
-	// Exposed properties for the `a-lt-id-login` Provider which do not directly map to the normalized IdentityData model.
-	ALtIdLogin NullableLithuaniaIdCardProviderOutput `json:"a-lt-id-login,omitempty"`
-	// Exposed properties for the `a-lv-eparaksts-id-login` Provider which do not directly map to the normalized IdentityData model.
-	ALvEparakstsIdLogin NullableLatviaEparakstsProviderOutput `json:"a-lv-eparaksts-id-login,omitempty"`
 	// Exposed properties for the `a-lv-eparaksts-mobile-login` Provider which do not directly map to the normalized IdentityData model.
 	ALvEparakstsMobileLogin NullableLatviaEparakstsMobileProviderOutput `json:"a-lv-eparaksts-mobile-login,omitempty"`
-	// Exposed properties for the `a-mojeid` Provider which do not directly map to the normalized IdentityData model.
-	AMojeid NullableCzechiaMojeIdProviderOutput `json:"a-mojeid,omitempty"`
 	// Exposed properties for the `a-pl-mojeid-login` Provider which do not directly map to the normalized IdentityData model.
 	APlMojeidLogin NullablePolandMojeIdProviderOutput `json:"a-pl-mojeid-login,omitempty"`
-	// Exposed properties for the `a-pt-id-login` Provider which do not directly map to the normalized IdentityData model.
-	APtIdLogin NullablePortugalIdCardProviderOutput `json:"a-pt-id-login,omitempty"`
-	// Exposed properties for the `a-rs-id-login` Provider which do not directly map to the normalized IdentityData model.
-	ARsIdLogin NullableSerbiaIdCardProviderOutput `json:"a-rs-id-login,omitempty"`
 	// Exposed properties for the `apple-wallet` Provider which do not directly map to the normalized IdentityData model.
 	AppleWallet NullableAppleWalletProviderOutput `json:"apple-wallet,omitempty"`
 	// Exposed properties for the `audkenni` provider which do not directly map to the normalized IdentityData model.
@@ -73,6 +55,8 @@ type ProviderOutput struct {
 	CoteDivoireNidLookup2 NullableCoteDIvoireNidLookup2ProviderOutput `json:"cote-divoire-nid-lookup-2,omitempty"`
 	// Exposed properties for the `denmark-altid` Provider which do not directly map to the normalized IdentityData model.
 	DenmarkAltid NullableDenmarkAltIdProviderOutput `json:"denmark-altid,omitempty"`
+	// Identity values and verification results returned for the digidentity provider.
+	Digidentity NullableDigidentityProviderOutput `json:"digidentity,omitempty"`
 	// Exposed properties for the `el-salvador-dui-lookup` Provider which do not directly map to the normalized IdentityData model.
 	ElSalvadorDuiLookup NullableElSalvadorDuiProviderOutput `json:"el-salvador-dui-lookup,omitempty"`
 	// Exposed properties for the `czech-bank-id` Provider which do not directly map to the normalized IdentityData model.
@@ -106,7 +90,7 @@ type ProviderOutput struct {
 	// Exposed properties for the `india-digilocker-aadhaar` Provider which do not directly map to the normalized IdentityData model.
 	IndiaDigilockerAadhaar NullableDigilockerAadhaarProviderOutput `json:"india-digilocker-aadhaar,omitempty"`
 	// Exposed properties for the `india-digilocker-aadhaar-fetch` Provider which do not directly map to the normalized IdentityData model.
-	IndiaDigilockerAadhaarFetch NullableSignzyIndiaAadhaarFetchProviderOutput `json:"india-digilocker-aadhaar-fetch,omitempty"`
+	IndiaDigilockerAadhaarFetch NullableIndiaDigilockerAadhaarFetchProviderOutput `json:"india-digilocker-aadhaar-fetch,omitempty"`
 	// Exposed properties for the `india-digilocker-aadhaar-match` Provider which do not directly map to the normalized IdentityData model.
 	IndiaDigilockerAadhaarMatch NullableIndiaDigilockerAadhaarMatchProviderOutput `json:"india-digilocker-aadhaar-match,omitempty"`
 	// Exposed properties for the `india-pan-lookup` Provider which do not directly map to the normalized IdentityData model.
@@ -129,12 +113,8 @@ type ProviderOutput struct {
 	KenyaNidLookup2 NullableKenyaNidLookup2ProviderOutput `json:"kenya-nid-lookup-2,omitempty"`
 	// Exposed properties for the `kenya-nid-lookup-3` Provider which do not directly map to the normalized IdentityData model.
 	KenyaNidLookup3 NullableKenyaNidLookup3ProviderOutput `json:"kenya-nid-lookup-3,omitempty"`
-	// Exposed properties for the `kenya-nid-match-2` Provider which do not directly map to the normalized IdentityData model.
-	KenyaNidMatch2 NullableKenyaNidMatch2ProviderOutput `json:"kenya-nid-match-2,omitempty"`
 	// Exposed properties for the `korea-telco-match` Provider which do not directly map to the normalized IdentityData model.
 	KoreaTelcoMatch NullableKoreaTelcoMatchProviderOutput `json:"korea-telco-match,omitempty"`
-	// Exposed properties for the `lloyds-smart-id` Provider which do not directly map to the normalized IdentityData model.
-	LloydsSmartId NullableLloydsSmartIdProviderOutput `json:"lloyds-smart-id,omitempty"`
 	// Exposed properties for the `mexico-curp-lookup` Provider which do not directly map to the normalized IdentityData model.
 	MexicoCurpLookup NullableMexicoCurpProviderOutput `json:"mexico-curp-lookup,omitempty"`
 	// Exposed properties for the `mobile-id` Provider which do not directly map to the normalized IdentityData model.
@@ -147,8 +127,6 @@ type ProviderOutput struct {
 	NigeriaNinLookup2 NullableNigeriaNinLookup2ProviderOutput `json:"nigeria-nin-lookup-2,omitempty"`
 	// Exposed properties for the `nigeria-nin-lookup-3` Provider which do not directly map to the normalized IdentityData model.
 	NigeriaNinLookup3 NullableNigeriaNinLookup3ProviderOutput `json:"nigeria-nin-lookup-3,omitempty"`
-	// Exposed properties for the `nigeria-nin-match-2` Provider which do not directly map to the normalized IdentityData model.
-	NigeriaNinMatch2 NullableNigeriaNinMatch2ProviderOutput `json:"nigeria-nin-match-2,omitempty"`
 	// Exposed properties for the `oneid` Provider which do not directly map to the normalized IdentityData model.
 	Oneid NullableOneIdProviderOutput `json:"oneid,omitempty"`
 	// Identity claims returned by Revolut.
@@ -179,8 +157,6 @@ type ProviderOutput struct {
 	SmartId NullableSmartIdProviderOutput `json:"smart-id,omitempty"`
 	// Exposed properties for the `south-africa-nid-lookup-2` Provider which do not directly map to the normalized IdentityData model.
 	SouthAfricaNidLookup2 NullableSouthAfricaNidLookup2ProviderOutput `json:"south-africa-nid-lookup-2,omitempty"`
-	// Exposed properties for the `south-africa-nid-match-2` Provider which do not directly map to the normalized IdentityData model.
-	SouthAfricaNidMatch2 NullableSouthAfricaNidMatch2ProviderOutput `json:"south-africa-nid-match-2,omitempty"`
 	// Exposed properties for the `uae-pass` Provider which do not directly map to the normalized IdentityData model.
 	UaePass NullableUAEPassProviderOutput `json:"uae-pass,omitempty"`
 	// Exposed properties for the `uganda-nid-match-2` Provider which do not directly map to the normalized IdentityData model.
@@ -193,16 +169,20 @@ type ProviderOutput struct {
 	UkraineDiia NullableDiiaProviderOutput `json:"ukraine-diia,omitempty"`
 	// Exposed properties for the `usa-alaska-mobile-id` Provider which do not directly map to the normalized IdentityData model.
 	UsaAlaskaMobileId NullableAlaskaMobileIdProviderOutput `json:"usa-alaska-mobile-id,omitempty"`
+	// Exposed properties for the `usa-arkansas-mobile-id` Provider which do not directly map to the normalized IdentityData model.
+	UsaArkansasMobileId NullableIdemiaMobileIdProviderOutput `json:"usa-arkansas-mobile-id,omitempty"`
+	// Exposed properties for the `usa-kentucky-mobile-id` Provider which do not directly map to the normalized IdentityData model.
+	UsaKentuckyMobileId NullableIdemiaMobileIdProviderOutput `json:"usa-kentucky-mobile-id,omitempty"`
 	// Exposed properties for the `usa-louisiana-wallet` Provider which do not directly map to the normalized IdentityData model.
 	UsaLouisianaWallet NullableLaWalletProviderOutput `json:"usa-louisiana-wallet,omitempty"`
 	// Exposed properties for the `usa-new-york-mobile-id` Provider which do not directly map to the normalized IdentityData model.
 	UsaNewYorkMobileId NullableIdemiaMobileIdProviderOutput `json:"usa-new-york-mobile-id,omitempty"`
+	// Exposed properties for the `usa-west-virginia-mobile-id` Provider which do not directly map to the normalized IdentityData model.
+	UsaWestVirginiaMobileId NullableIdemiaMobileIdProviderOutput `json:"usa-west-virginia-mobile-id,omitempty"`
 	// Exposed properties for the `netherlands-idin` Provider which do not directly map to the normalized IdentityData model.
 	NetherlandsIdin NullableNetherlandsIdinProviderOutput `json:"netherlands-idin,omitempty"`
 	// Exposed properties for the `yoti` Provider which do not directly map to the normalized IdentityData model.
 	Yoti NullableYotiProviderOutput `json:"yoti,omitempty"`
-	// Exposed properties for the `yoti-deeplink` Provider which do not directly map to the normalized IdentityData model.
-	YotiDeeplink NullableYotiDeeplinkProviderOutput `json:"yoti-deeplink,omitempty"`
 	// Exposed properties for the `zimbabwe-nid-lookup-2` Provider which do not directly map to the normalized IdentityData model.
 	ZimbabweNidLookup2 NullableZimbabweNidLookup2ProviderOutput `json:"zimbabwe-nid-lookup-2,omitempty"`
 	AdditionalProperties map[string]interface{}
@@ -260,48 +240,6 @@ func (o *ProviderOutput) UnsetAAtHandySignaturLogin() {
 	o.AAtHandySignaturLogin.Unset()
 }
 
-// GetABeIdLogin returns the ABeIdLogin field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ProviderOutput) GetABeIdLogin() BelgiumIdCardProviderOutput {
-	if o == nil || IsNil(o.ABeIdLogin.Get()) {
-		var ret BelgiumIdCardProviderOutput
-		return ret
-	}
-	return *o.ABeIdLogin.Get()
-}
-
-// GetABeIdLoginOk returns a tuple with the ABeIdLogin field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ProviderOutput) GetABeIdLoginOk() (*BelgiumIdCardProviderOutput, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return o.ABeIdLogin.Get(), o.ABeIdLogin.IsSet()
-}
-
-// HasABeIdLogin returns a boolean if a field has been set.
-func (o *ProviderOutput) HasABeIdLogin() bool {
-	if o != nil && o.ABeIdLogin.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetABeIdLogin gets a reference to the given NullableBelgiumIdCardProviderOutput and assigns it to the ABeIdLogin field.
-func (o *ProviderOutput) SetABeIdLogin(v BelgiumIdCardProviderOutput) {
-	o.ABeIdLogin.Set(&v)
-}
-// SetABeIdLoginNil sets the value for ABeIdLogin to be an explicit nil
-func (o *ProviderOutput) SetABeIdLoginNil() {
-	o.ABeIdLogin.Set(nil)
-}
-
-// UnsetABeIdLogin ensures that no value is present for ABeIdLogin, not even an explicit nil
-func (o *ProviderOutput) UnsetABeIdLogin() {
-	o.ABeIdLogin.Unset()
-}
-
 // GetAEdoappEidLogin returns the AEdoappEidLogin field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *ProviderOutput) GetAEdoappEidLogin() PolandEdoAppProviderOutput {
 	if o == nil || IsNil(o.AEdoappEidLogin.Get()) {
@@ -342,132 +280,6 @@ func (o *ProviderOutput) SetAEdoappEidLoginNil() {
 // UnsetAEdoappEidLogin ensures that no value is present for AEdoappEidLogin, not even an explicit nil
 func (o *ProviderOutput) UnsetAEdoappEidLogin() {
 	o.AEdoappEidLogin.Unset()
-}
-
-// GetAEeWebEidLogin returns the AEeWebEidLogin field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ProviderOutput) GetAEeWebEidLogin() EstoniaIdCardProviderOutput {
-	if o == nil || IsNil(o.AEeWebEidLogin.Get()) {
-		var ret EstoniaIdCardProviderOutput
-		return ret
-	}
-	return *o.AEeWebEidLogin.Get()
-}
-
-// GetAEeWebEidLoginOk returns a tuple with the AEeWebEidLogin field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ProviderOutput) GetAEeWebEidLoginOk() (*EstoniaIdCardProviderOutput, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return o.AEeWebEidLogin.Get(), o.AEeWebEidLogin.IsSet()
-}
-
-// HasAEeWebEidLogin returns a boolean if a field has been set.
-func (o *ProviderOutput) HasAEeWebEidLogin() bool {
-	if o != nil && o.AEeWebEidLogin.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetAEeWebEidLogin gets a reference to the given NullableEstoniaIdCardProviderOutput and assigns it to the AEeWebEidLogin field.
-func (o *ProviderOutput) SetAEeWebEidLogin(v EstoniaIdCardProviderOutput) {
-	o.AEeWebEidLogin.Set(&v)
-}
-// SetAEeWebEidLoginNil sets the value for AEeWebEidLogin to be an explicit nil
-func (o *ProviderOutput) SetAEeWebEidLoginNil() {
-	o.AEeWebEidLogin.Set(nil)
-}
-
-// UnsetAEeWebEidLogin ensures that no value is present for AEeWebEidLogin, not even an explicit nil
-func (o *ProviderOutput) UnsetAEeWebEidLogin() {
-	o.AEeWebEidLogin.Unset()
-}
-
-// GetAFiIdLogin returns the AFiIdLogin field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ProviderOutput) GetAFiIdLogin() FinlandIdCardProviderOutput {
-	if o == nil || IsNil(o.AFiIdLogin.Get()) {
-		var ret FinlandIdCardProviderOutput
-		return ret
-	}
-	return *o.AFiIdLogin.Get()
-}
-
-// GetAFiIdLoginOk returns a tuple with the AFiIdLogin field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ProviderOutput) GetAFiIdLoginOk() (*FinlandIdCardProviderOutput, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return o.AFiIdLogin.Get(), o.AFiIdLogin.IsSet()
-}
-
-// HasAFiIdLogin returns a boolean if a field has been set.
-func (o *ProviderOutput) HasAFiIdLogin() bool {
-	if o != nil && o.AFiIdLogin.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetAFiIdLogin gets a reference to the given NullableFinlandIdCardProviderOutput and assigns it to the AFiIdLogin field.
-func (o *ProviderOutput) SetAFiIdLogin(v FinlandIdCardProviderOutput) {
-	o.AFiIdLogin.Set(&v)
-}
-// SetAFiIdLoginNil sets the value for AFiIdLogin to be an explicit nil
-func (o *ProviderOutput) SetAFiIdLoginNil() {
-	o.AFiIdLogin.Set(nil)
-}
-
-// UnsetAFiIdLogin ensures that no value is present for AFiIdLogin, not even an explicit nil
-func (o *ProviderOutput) UnsetAFiIdLogin() {
-	o.AFiIdLogin.Unset()
-}
-
-// GetAFrejaEidLogin returns the AFrejaEidLogin field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ProviderOutput) GetAFrejaEidLogin() FrejaIndirectProviderOutput {
-	if o == nil || IsNil(o.AFrejaEidLogin.Get()) {
-		var ret FrejaIndirectProviderOutput
-		return ret
-	}
-	return *o.AFrejaEidLogin.Get()
-}
-
-// GetAFrejaEidLoginOk returns a tuple with the AFrejaEidLogin field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ProviderOutput) GetAFrejaEidLoginOk() (*FrejaIndirectProviderOutput, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return o.AFrejaEidLogin.Get(), o.AFrejaEidLogin.IsSet()
-}
-
-// HasAFrejaEidLogin returns a boolean if a field has been set.
-func (o *ProviderOutput) HasAFrejaEidLogin() bool {
-	if o != nil && o.AFrejaEidLogin.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetAFrejaEidLogin gets a reference to the given NullableFrejaIndirectProviderOutput and assigns it to the AFrejaEidLogin field.
-func (o *ProviderOutput) SetAFrejaEidLogin(v FrejaIndirectProviderOutput) {
-	o.AFrejaEidLogin.Set(&v)
-}
-// SetAFrejaEidLoginNil sets the value for AFrejaEidLogin to be an explicit nil
-func (o *ProviderOutput) SetAFrejaEidLoginNil() {
-	o.AFrejaEidLogin.Set(nil)
-}
-
-// UnsetAFrejaEidLogin ensures that no value is present for AFrejaEidLogin, not even an explicit nil
-func (o *ProviderOutput) UnsetAFrejaEidLogin() {
-	o.AFrejaEidLogin.Unset()
 }
 
 // GetAItsmeLogin returns the AItsmeLogin field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -512,90 +324,6 @@ func (o *ProviderOutput) UnsetAItsmeLogin() {
 	o.AItsmeLogin.Unset()
 }
 
-// GetALtIdLogin returns the ALtIdLogin field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ProviderOutput) GetALtIdLogin() LithuaniaIdCardProviderOutput {
-	if o == nil || IsNil(o.ALtIdLogin.Get()) {
-		var ret LithuaniaIdCardProviderOutput
-		return ret
-	}
-	return *o.ALtIdLogin.Get()
-}
-
-// GetALtIdLoginOk returns a tuple with the ALtIdLogin field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ProviderOutput) GetALtIdLoginOk() (*LithuaniaIdCardProviderOutput, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return o.ALtIdLogin.Get(), o.ALtIdLogin.IsSet()
-}
-
-// HasALtIdLogin returns a boolean if a field has been set.
-func (o *ProviderOutput) HasALtIdLogin() bool {
-	if o != nil && o.ALtIdLogin.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetALtIdLogin gets a reference to the given NullableLithuaniaIdCardProviderOutput and assigns it to the ALtIdLogin field.
-func (o *ProviderOutput) SetALtIdLogin(v LithuaniaIdCardProviderOutput) {
-	o.ALtIdLogin.Set(&v)
-}
-// SetALtIdLoginNil sets the value for ALtIdLogin to be an explicit nil
-func (o *ProviderOutput) SetALtIdLoginNil() {
-	o.ALtIdLogin.Set(nil)
-}
-
-// UnsetALtIdLogin ensures that no value is present for ALtIdLogin, not even an explicit nil
-func (o *ProviderOutput) UnsetALtIdLogin() {
-	o.ALtIdLogin.Unset()
-}
-
-// GetALvEparakstsIdLogin returns the ALvEparakstsIdLogin field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ProviderOutput) GetALvEparakstsIdLogin() LatviaEparakstsProviderOutput {
-	if o == nil || IsNil(o.ALvEparakstsIdLogin.Get()) {
-		var ret LatviaEparakstsProviderOutput
-		return ret
-	}
-	return *o.ALvEparakstsIdLogin.Get()
-}
-
-// GetALvEparakstsIdLoginOk returns a tuple with the ALvEparakstsIdLogin field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ProviderOutput) GetALvEparakstsIdLoginOk() (*LatviaEparakstsProviderOutput, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return o.ALvEparakstsIdLogin.Get(), o.ALvEparakstsIdLogin.IsSet()
-}
-
-// HasALvEparakstsIdLogin returns a boolean if a field has been set.
-func (o *ProviderOutput) HasALvEparakstsIdLogin() bool {
-	if o != nil && o.ALvEparakstsIdLogin.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetALvEparakstsIdLogin gets a reference to the given NullableLatviaEparakstsProviderOutput and assigns it to the ALvEparakstsIdLogin field.
-func (o *ProviderOutput) SetALvEparakstsIdLogin(v LatviaEparakstsProviderOutput) {
-	o.ALvEparakstsIdLogin.Set(&v)
-}
-// SetALvEparakstsIdLoginNil sets the value for ALvEparakstsIdLogin to be an explicit nil
-func (o *ProviderOutput) SetALvEparakstsIdLoginNil() {
-	o.ALvEparakstsIdLogin.Set(nil)
-}
-
-// UnsetALvEparakstsIdLogin ensures that no value is present for ALvEparakstsIdLogin, not even an explicit nil
-func (o *ProviderOutput) UnsetALvEparakstsIdLogin() {
-	o.ALvEparakstsIdLogin.Unset()
-}
-
 // GetALvEparakstsMobileLogin returns the ALvEparakstsMobileLogin field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *ProviderOutput) GetALvEparakstsMobileLogin() LatviaEparakstsMobileProviderOutput {
 	if o == nil || IsNil(o.ALvEparakstsMobileLogin.Get()) {
@@ -638,48 +366,6 @@ func (o *ProviderOutput) UnsetALvEparakstsMobileLogin() {
 	o.ALvEparakstsMobileLogin.Unset()
 }
 
-// GetAMojeid returns the AMojeid field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ProviderOutput) GetAMojeid() CzechiaMojeIdProviderOutput {
-	if o == nil || IsNil(o.AMojeid.Get()) {
-		var ret CzechiaMojeIdProviderOutput
-		return ret
-	}
-	return *o.AMojeid.Get()
-}
-
-// GetAMojeidOk returns a tuple with the AMojeid field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ProviderOutput) GetAMojeidOk() (*CzechiaMojeIdProviderOutput, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return o.AMojeid.Get(), o.AMojeid.IsSet()
-}
-
-// HasAMojeid returns a boolean if a field has been set.
-func (o *ProviderOutput) HasAMojeid() bool {
-	if o != nil && o.AMojeid.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetAMojeid gets a reference to the given NullableCzechiaMojeIdProviderOutput and assigns it to the AMojeid field.
-func (o *ProviderOutput) SetAMojeid(v CzechiaMojeIdProviderOutput) {
-	o.AMojeid.Set(&v)
-}
-// SetAMojeidNil sets the value for AMojeid to be an explicit nil
-func (o *ProviderOutput) SetAMojeidNil() {
-	o.AMojeid.Set(nil)
-}
-
-// UnsetAMojeid ensures that no value is present for AMojeid, not even an explicit nil
-func (o *ProviderOutput) UnsetAMojeid() {
-	o.AMojeid.Unset()
-}
-
 // GetAPlMojeidLogin returns the APlMojeidLogin field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *ProviderOutput) GetAPlMojeidLogin() PolandMojeIdProviderOutput {
 	if o == nil || IsNil(o.APlMojeidLogin.Get()) {
@@ -720,90 +406,6 @@ func (o *ProviderOutput) SetAPlMojeidLoginNil() {
 // UnsetAPlMojeidLogin ensures that no value is present for APlMojeidLogin, not even an explicit nil
 func (o *ProviderOutput) UnsetAPlMojeidLogin() {
 	o.APlMojeidLogin.Unset()
-}
-
-// GetAPtIdLogin returns the APtIdLogin field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ProviderOutput) GetAPtIdLogin() PortugalIdCardProviderOutput {
-	if o == nil || IsNil(o.APtIdLogin.Get()) {
-		var ret PortugalIdCardProviderOutput
-		return ret
-	}
-	return *o.APtIdLogin.Get()
-}
-
-// GetAPtIdLoginOk returns a tuple with the APtIdLogin field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ProviderOutput) GetAPtIdLoginOk() (*PortugalIdCardProviderOutput, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return o.APtIdLogin.Get(), o.APtIdLogin.IsSet()
-}
-
-// HasAPtIdLogin returns a boolean if a field has been set.
-func (o *ProviderOutput) HasAPtIdLogin() bool {
-	if o != nil && o.APtIdLogin.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetAPtIdLogin gets a reference to the given NullablePortugalIdCardProviderOutput and assigns it to the APtIdLogin field.
-func (o *ProviderOutput) SetAPtIdLogin(v PortugalIdCardProviderOutput) {
-	o.APtIdLogin.Set(&v)
-}
-// SetAPtIdLoginNil sets the value for APtIdLogin to be an explicit nil
-func (o *ProviderOutput) SetAPtIdLoginNil() {
-	o.APtIdLogin.Set(nil)
-}
-
-// UnsetAPtIdLogin ensures that no value is present for APtIdLogin, not even an explicit nil
-func (o *ProviderOutput) UnsetAPtIdLogin() {
-	o.APtIdLogin.Unset()
-}
-
-// GetARsIdLogin returns the ARsIdLogin field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ProviderOutput) GetARsIdLogin() SerbiaIdCardProviderOutput {
-	if o == nil || IsNil(o.ARsIdLogin.Get()) {
-		var ret SerbiaIdCardProviderOutput
-		return ret
-	}
-	return *o.ARsIdLogin.Get()
-}
-
-// GetARsIdLoginOk returns a tuple with the ARsIdLogin field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ProviderOutput) GetARsIdLoginOk() (*SerbiaIdCardProviderOutput, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return o.ARsIdLogin.Get(), o.ARsIdLogin.IsSet()
-}
-
-// HasARsIdLogin returns a boolean if a field has been set.
-func (o *ProviderOutput) HasARsIdLogin() bool {
-	if o != nil && o.ARsIdLogin.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetARsIdLogin gets a reference to the given NullableSerbiaIdCardProviderOutput and assigns it to the ARsIdLogin field.
-func (o *ProviderOutput) SetARsIdLogin(v SerbiaIdCardProviderOutput) {
-	o.ARsIdLogin.Set(&v)
-}
-// SetARsIdLoginNil sets the value for ARsIdLogin to be an explicit nil
-func (o *ProviderOutput) SetARsIdLoginNil() {
-	o.ARsIdLogin.Set(nil)
-}
-
-// UnsetARsIdLogin ensures that no value is present for ARsIdLogin, not even an explicit nil
-func (o *ProviderOutput) UnsetARsIdLogin() {
-	o.ARsIdLogin.Unset()
 }
 
 // GetAppleWallet returns the AppleWallet field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -1308,6 +910,48 @@ func (o *ProviderOutput) SetDenmarkAltidNil() {
 // UnsetDenmarkAltid ensures that no value is present for DenmarkAltid, not even an explicit nil
 func (o *ProviderOutput) UnsetDenmarkAltid() {
 	o.DenmarkAltid.Unset()
+}
+
+// GetDigidentity returns the Digidentity field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ProviderOutput) GetDigidentity() DigidentityProviderOutput {
+	if o == nil || IsNil(o.Digidentity.Get()) {
+		var ret DigidentityProviderOutput
+		return ret
+	}
+	return *o.Digidentity.Get()
+}
+
+// GetDigidentityOk returns a tuple with the Digidentity field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ProviderOutput) GetDigidentityOk() (*DigidentityProviderOutput, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Digidentity.Get(), o.Digidentity.IsSet()
+}
+
+// HasDigidentity returns a boolean if a field has been set.
+func (o *ProviderOutput) HasDigidentity() bool {
+	if o != nil && o.Digidentity.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetDigidentity gets a reference to the given NullableDigidentityProviderOutput and assigns it to the Digidentity field.
+func (o *ProviderOutput) SetDigidentity(v DigidentityProviderOutput) {
+	o.Digidentity.Set(&v)
+}
+// SetDigidentityNil sets the value for Digidentity to be an explicit nil
+func (o *ProviderOutput) SetDigidentityNil() {
+	o.Digidentity.Set(nil)
+}
+
+// UnsetDigidentity ensures that no value is present for Digidentity, not even an explicit nil
+func (o *ProviderOutput) UnsetDigidentity() {
+	o.Digidentity.Unset()
 }
 
 // GetElSalvadorDuiLookup returns the ElSalvadorDuiLookup field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -1983,9 +1627,9 @@ func (o *ProviderOutput) UnsetIndiaDigilockerAadhaar() {
 }
 
 // GetIndiaDigilockerAadhaarFetch returns the IndiaDigilockerAadhaarFetch field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ProviderOutput) GetIndiaDigilockerAadhaarFetch() SignzyIndiaAadhaarFetchProviderOutput {
+func (o *ProviderOutput) GetIndiaDigilockerAadhaarFetch() IndiaDigilockerAadhaarFetchProviderOutput {
 	if o == nil || IsNil(o.IndiaDigilockerAadhaarFetch.Get()) {
-		var ret SignzyIndiaAadhaarFetchProviderOutput
+		var ret IndiaDigilockerAadhaarFetchProviderOutput
 		return ret
 	}
 	return *o.IndiaDigilockerAadhaarFetch.Get()
@@ -1994,7 +1638,7 @@ func (o *ProviderOutput) GetIndiaDigilockerAadhaarFetch() SignzyIndiaAadhaarFetc
 // GetIndiaDigilockerAadhaarFetchOk returns a tuple with the IndiaDigilockerAadhaarFetch field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ProviderOutput) GetIndiaDigilockerAadhaarFetchOk() (*SignzyIndiaAadhaarFetchProviderOutput, bool) {
+func (o *ProviderOutput) GetIndiaDigilockerAadhaarFetchOk() (*IndiaDigilockerAadhaarFetchProviderOutput, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -2010,8 +1654,8 @@ func (o *ProviderOutput) HasIndiaDigilockerAadhaarFetch() bool {
 	return false
 }
 
-// SetIndiaDigilockerAadhaarFetch gets a reference to the given NullableSignzyIndiaAadhaarFetchProviderOutput and assigns it to the IndiaDigilockerAadhaarFetch field.
-func (o *ProviderOutput) SetIndiaDigilockerAadhaarFetch(v SignzyIndiaAadhaarFetchProviderOutput) {
+// SetIndiaDigilockerAadhaarFetch gets a reference to the given NullableIndiaDigilockerAadhaarFetchProviderOutput and assigns it to the IndiaDigilockerAadhaarFetch field.
+func (o *ProviderOutput) SetIndiaDigilockerAadhaarFetch(v IndiaDigilockerAadhaarFetchProviderOutput) {
 	o.IndiaDigilockerAadhaarFetch.Set(&v)
 }
 // SetIndiaDigilockerAadhaarFetchNil sets the value for IndiaDigilockerAadhaarFetch to be an explicit nil
@@ -2486,48 +2130,6 @@ func (o *ProviderOutput) UnsetKenyaNidLookup3() {
 	o.KenyaNidLookup3.Unset()
 }
 
-// GetKenyaNidMatch2 returns the KenyaNidMatch2 field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ProviderOutput) GetKenyaNidMatch2() KenyaNidMatch2ProviderOutput {
-	if o == nil || IsNil(o.KenyaNidMatch2.Get()) {
-		var ret KenyaNidMatch2ProviderOutput
-		return ret
-	}
-	return *o.KenyaNidMatch2.Get()
-}
-
-// GetKenyaNidMatch2Ok returns a tuple with the KenyaNidMatch2 field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ProviderOutput) GetKenyaNidMatch2Ok() (*KenyaNidMatch2ProviderOutput, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return o.KenyaNidMatch2.Get(), o.KenyaNidMatch2.IsSet()
-}
-
-// HasKenyaNidMatch2 returns a boolean if a field has been set.
-func (o *ProviderOutput) HasKenyaNidMatch2() bool {
-	if o != nil && o.KenyaNidMatch2.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetKenyaNidMatch2 gets a reference to the given NullableKenyaNidMatch2ProviderOutput and assigns it to the KenyaNidMatch2 field.
-func (o *ProviderOutput) SetKenyaNidMatch2(v KenyaNidMatch2ProviderOutput) {
-	o.KenyaNidMatch2.Set(&v)
-}
-// SetKenyaNidMatch2Nil sets the value for KenyaNidMatch2 to be an explicit nil
-func (o *ProviderOutput) SetKenyaNidMatch2Nil() {
-	o.KenyaNidMatch2.Set(nil)
-}
-
-// UnsetKenyaNidMatch2 ensures that no value is present for KenyaNidMatch2, not even an explicit nil
-func (o *ProviderOutput) UnsetKenyaNidMatch2() {
-	o.KenyaNidMatch2.Unset()
-}
-
 // GetKoreaTelcoMatch returns the KoreaTelcoMatch field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *ProviderOutput) GetKoreaTelcoMatch() KoreaTelcoMatchProviderOutput {
 	if o == nil || IsNil(o.KoreaTelcoMatch.Get()) {
@@ -2568,48 +2170,6 @@ func (o *ProviderOutput) SetKoreaTelcoMatchNil() {
 // UnsetKoreaTelcoMatch ensures that no value is present for KoreaTelcoMatch, not even an explicit nil
 func (o *ProviderOutput) UnsetKoreaTelcoMatch() {
 	o.KoreaTelcoMatch.Unset()
-}
-
-// GetLloydsSmartId returns the LloydsSmartId field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ProviderOutput) GetLloydsSmartId() LloydsSmartIdProviderOutput {
-	if o == nil || IsNil(o.LloydsSmartId.Get()) {
-		var ret LloydsSmartIdProviderOutput
-		return ret
-	}
-	return *o.LloydsSmartId.Get()
-}
-
-// GetLloydsSmartIdOk returns a tuple with the LloydsSmartId field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ProviderOutput) GetLloydsSmartIdOk() (*LloydsSmartIdProviderOutput, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return o.LloydsSmartId.Get(), o.LloydsSmartId.IsSet()
-}
-
-// HasLloydsSmartId returns a boolean if a field has been set.
-func (o *ProviderOutput) HasLloydsSmartId() bool {
-	if o != nil && o.LloydsSmartId.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetLloydsSmartId gets a reference to the given NullableLloydsSmartIdProviderOutput and assigns it to the LloydsSmartId field.
-func (o *ProviderOutput) SetLloydsSmartId(v LloydsSmartIdProviderOutput) {
-	o.LloydsSmartId.Set(&v)
-}
-// SetLloydsSmartIdNil sets the value for LloydsSmartId to be an explicit nil
-func (o *ProviderOutput) SetLloydsSmartIdNil() {
-	o.LloydsSmartId.Set(nil)
-}
-
-// UnsetLloydsSmartId ensures that no value is present for LloydsSmartId, not even an explicit nil
-func (o *ProviderOutput) UnsetLloydsSmartId() {
-	o.LloydsSmartId.Unset()
 }
 
 // GetMexicoCurpLookup returns the MexicoCurpLookup field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -2862,48 +2422,6 @@ func (o *ProviderOutput) SetNigeriaNinLookup3Nil() {
 // UnsetNigeriaNinLookup3 ensures that no value is present for NigeriaNinLookup3, not even an explicit nil
 func (o *ProviderOutput) UnsetNigeriaNinLookup3() {
 	o.NigeriaNinLookup3.Unset()
-}
-
-// GetNigeriaNinMatch2 returns the NigeriaNinMatch2 field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ProviderOutput) GetNigeriaNinMatch2() NigeriaNinMatch2ProviderOutput {
-	if o == nil || IsNil(o.NigeriaNinMatch2.Get()) {
-		var ret NigeriaNinMatch2ProviderOutput
-		return ret
-	}
-	return *o.NigeriaNinMatch2.Get()
-}
-
-// GetNigeriaNinMatch2Ok returns a tuple with the NigeriaNinMatch2 field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ProviderOutput) GetNigeriaNinMatch2Ok() (*NigeriaNinMatch2ProviderOutput, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return o.NigeriaNinMatch2.Get(), o.NigeriaNinMatch2.IsSet()
-}
-
-// HasNigeriaNinMatch2 returns a boolean if a field has been set.
-func (o *ProviderOutput) HasNigeriaNinMatch2() bool {
-	if o != nil && o.NigeriaNinMatch2.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetNigeriaNinMatch2 gets a reference to the given NullableNigeriaNinMatch2ProviderOutput and assigns it to the NigeriaNinMatch2 field.
-func (o *ProviderOutput) SetNigeriaNinMatch2(v NigeriaNinMatch2ProviderOutput) {
-	o.NigeriaNinMatch2.Set(&v)
-}
-// SetNigeriaNinMatch2Nil sets the value for NigeriaNinMatch2 to be an explicit nil
-func (o *ProviderOutput) SetNigeriaNinMatch2Nil() {
-	o.NigeriaNinMatch2.Set(nil)
-}
-
-// UnsetNigeriaNinMatch2 ensures that no value is present for NigeriaNinMatch2, not even an explicit nil
-func (o *ProviderOutput) UnsetNigeriaNinMatch2() {
-	o.NigeriaNinMatch2.Unset()
 }
 
 // GetOneid returns the Oneid field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -3536,48 +3054,6 @@ func (o *ProviderOutput) UnsetSouthAfricaNidLookup2() {
 	o.SouthAfricaNidLookup2.Unset()
 }
 
-// GetSouthAfricaNidMatch2 returns the SouthAfricaNidMatch2 field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ProviderOutput) GetSouthAfricaNidMatch2() SouthAfricaNidMatch2ProviderOutput {
-	if o == nil || IsNil(o.SouthAfricaNidMatch2.Get()) {
-		var ret SouthAfricaNidMatch2ProviderOutput
-		return ret
-	}
-	return *o.SouthAfricaNidMatch2.Get()
-}
-
-// GetSouthAfricaNidMatch2Ok returns a tuple with the SouthAfricaNidMatch2 field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ProviderOutput) GetSouthAfricaNidMatch2Ok() (*SouthAfricaNidMatch2ProviderOutput, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return o.SouthAfricaNidMatch2.Get(), o.SouthAfricaNidMatch2.IsSet()
-}
-
-// HasSouthAfricaNidMatch2 returns a boolean if a field has been set.
-func (o *ProviderOutput) HasSouthAfricaNidMatch2() bool {
-	if o != nil && o.SouthAfricaNidMatch2.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetSouthAfricaNidMatch2 gets a reference to the given NullableSouthAfricaNidMatch2ProviderOutput and assigns it to the SouthAfricaNidMatch2 field.
-func (o *ProviderOutput) SetSouthAfricaNidMatch2(v SouthAfricaNidMatch2ProviderOutput) {
-	o.SouthAfricaNidMatch2.Set(&v)
-}
-// SetSouthAfricaNidMatch2Nil sets the value for SouthAfricaNidMatch2 to be an explicit nil
-func (o *ProviderOutput) SetSouthAfricaNidMatch2Nil() {
-	o.SouthAfricaNidMatch2.Set(nil)
-}
-
-// UnsetSouthAfricaNidMatch2 ensures that no value is present for SouthAfricaNidMatch2, not even an explicit nil
-func (o *ProviderOutput) UnsetSouthAfricaNidMatch2() {
-	o.SouthAfricaNidMatch2.Unset()
-}
-
 // GetUaePass returns the UaePass field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *ProviderOutput) GetUaePass() UAEPassProviderOutput {
 	if o == nil || IsNil(o.UaePass.Get()) {
@@ -3830,6 +3306,90 @@ func (o *ProviderOutput) UnsetUsaAlaskaMobileId() {
 	o.UsaAlaskaMobileId.Unset()
 }
 
+// GetUsaArkansasMobileId returns the UsaArkansasMobileId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ProviderOutput) GetUsaArkansasMobileId() IdemiaMobileIdProviderOutput {
+	if o == nil || IsNil(o.UsaArkansasMobileId.Get()) {
+		var ret IdemiaMobileIdProviderOutput
+		return ret
+	}
+	return *o.UsaArkansasMobileId.Get()
+}
+
+// GetUsaArkansasMobileIdOk returns a tuple with the UsaArkansasMobileId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ProviderOutput) GetUsaArkansasMobileIdOk() (*IdemiaMobileIdProviderOutput, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.UsaArkansasMobileId.Get(), o.UsaArkansasMobileId.IsSet()
+}
+
+// HasUsaArkansasMobileId returns a boolean if a field has been set.
+func (o *ProviderOutput) HasUsaArkansasMobileId() bool {
+	if o != nil && o.UsaArkansasMobileId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetUsaArkansasMobileId gets a reference to the given NullableIdemiaMobileIdProviderOutput and assigns it to the UsaArkansasMobileId field.
+func (o *ProviderOutput) SetUsaArkansasMobileId(v IdemiaMobileIdProviderOutput) {
+	o.UsaArkansasMobileId.Set(&v)
+}
+// SetUsaArkansasMobileIdNil sets the value for UsaArkansasMobileId to be an explicit nil
+func (o *ProviderOutput) SetUsaArkansasMobileIdNil() {
+	o.UsaArkansasMobileId.Set(nil)
+}
+
+// UnsetUsaArkansasMobileId ensures that no value is present for UsaArkansasMobileId, not even an explicit nil
+func (o *ProviderOutput) UnsetUsaArkansasMobileId() {
+	o.UsaArkansasMobileId.Unset()
+}
+
+// GetUsaKentuckyMobileId returns the UsaKentuckyMobileId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ProviderOutput) GetUsaKentuckyMobileId() IdemiaMobileIdProviderOutput {
+	if o == nil || IsNil(o.UsaKentuckyMobileId.Get()) {
+		var ret IdemiaMobileIdProviderOutput
+		return ret
+	}
+	return *o.UsaKentuckyMobileId.Get()
+}
+
+// GetUsaKentuckyMobileIdOk returns a tuple with the UsaKentuckyMobileId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ProviderOutput) GetUsaKentuckyMobileIdOk() (*IdemiaMobileIdProviderOutput, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.UsaKentuckyMobileId.Get(), o.UsaKentuckyMobileId.IsSet()
+}
+
+// HasUsaKentuckyMobileId returns a boolean if a field has been set.
+func (o *ProviderOutput) HasUsaKentuckyMobileId() bool {
+	if o != nil && o.UsaKentuckyMobileId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetUsaKentuckyMobileId gets a reference to the given NullableIdemiaMobileIdProviderOutput and assigns it to the UsaKentuckyMobileId field.
+func (o *ProviderOutput) SetUsaKentuckyMobileId(v IdemiaMobileIdProviderOutput) {
+	o.UsaKentuckyMobileId.Set(&v)
+}
+// SetUsaKentuckyMobileIdNil sets the value for UsaKentuckyMobileId to be an explicit nil
+func (o *ProviderOutput) SetUsaKentuckyMobileIdNil() {
+	o.UsaKentuckyMobileId.Set(nil)
+}
+
+// UnsetUsaKentuckyMobileId ensures that no value is present for UsaKentuckyMobileId, not even an explicit nil
+func (o *ProviderOutput) UnsetUsaKentuckyMobileId() {
+	o.UsaKentuckyMobileId.Unset()
+}
+
 // GetUsaLouisianaWallet returns the UsaLouisianaWallet field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *ProviderOutput) GetUsaLouisianaWallet() LaWalletProviderOutput {
 	if o == nil || IsNil(o.UsaLouisianaWallet.Get()) {
@@ -3912,6 +3472,48 @@ func (o *ProviderOutput) SetUsaNewYorkMobileIdNil() {
 // UnsetUsaNewYorkMobileId ensures that no value is present for UsaNewYorkMobileId, not even an explicit nil
 func (o *ProviderOutput) UnsetUsaNewYorkMobileId() {
 	o.UsaNewYorkMobileId.Unset()
+}
+
+// GetUsaWestVirginiaMobileId returns the UsaWestVirginiaMobileId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ProviderOutput) GetUsaWestVirginiaMobileId() IdemiaMobileIdProviderOutput {
+	if o == nil || IsNil(o.UsaWestVirginiaMobileId.Get()) {
+		var ret IdemiaMobileIdProviderOutput
+		return ret
+	}
+	return *o.UsaWestVirginiaMobileId.Get()
+}
+
+// GetUsaWestVirginiaMobileIdOk returns a tuple with the UsaWestVirginiaMobileId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ProviderOutput) GetUsaWestVirginiaMobileIdOk() (*IdemiaMobileIdProviderOutput, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.UsaWestVirginiaMobileId.Get(), o.UsaWestVirginiaMobileId.IsSet()
+}
+
+// HasUsaWestVirginiaMobileId returns a boolean if a field has been set.
+func (o *ProviderOutput) HasUsaWestVirginiaMobileId() bool {
+	if o != nil && o.UsaWestVirginiaMobileId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetUsaWestVirginiaMobileId gets a reference to the given NullableIdemiaMobileIdProviderOutput and assigns it to the UsaWestVirginiaMobileId field.
+func (o *ProviderOutput) SetUsaWestVirginiaMobileId(v IdemiaMobileIdProviderOutput) {
+	o.UsaWestVirginiaMobileId.Set(&v)
+}
+// SetUsaWestVirginiaMobileIdNil sets the value for UsaWestVirginiaMobileId to be an explicit nil
+func (o *ProviderOutput) SetUsaWestVirginiaMobileIdNil() {
+	o.UsaWestVirginiaMobileId.Set(nil)
+}
+
+// UnsetUsaWestVirginiaMobileId ensures that no value is present for UsaWestVirginiaMobileId, not even an explicit nil
+func (o *ProviderOutput) UnsetUsaWestVirginiaMobileId() {
+	o.UsaWestVirginiaMobileId.Unset()
 }
 
 // GetNetherlandsIdin returns the NetherlandsIdin field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -3998,48 +3600,6 @@ func (o *ProviderOutput) UnsetYoti() {
 	o.Yoti.Unset()
 }
 
-// GetYotiDeeplink returns the YotiDeeplink field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ProviderOutput) GetYotiDeeplink() YotiDeeplinkProviderOutput {
-	if o == nil || IsNil(o.YotiDeeplink.Get()) {
-		var ret YotiDeeplinkProviderOutput
-		return ret
-	}
-	return *o.YotiDeeplink.Get()
-}
-
-// GetYotiDeeplinkOk returns a tuple with the YotiDeeplink field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ProviderOutput) GetYotiDeeplinkOk() (*YotiDeeplinkProviderOutput, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return o.YotiDeeplink.Get(), o.YotiDeeplink.IsSet()
-}
-
-// HasYotiDeeplink returns a boolean if a field has been set.
-func (o *ProviderOutput) HasYotiDeeplink() bool {
-	if o != nil && o.YotiDeeplink.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetYotiDeeplink gets a reference to the given NullableYotiDeeplinkProviderOutput and assigns it to the YotiDeeplink field.
-func (o *ProviderOutput) SetYotiDeeplink(v YotiDeeplinkProviderOutput) {
-	o.YotiDeeplink.Set(&v)
-}
-// SetYotiDeeplinkNil sets the value for YotiDeeplink to be an explicit nil
-func (o *ProviderOutput) SetYotiDeeplinkNil() {
-	o.YotiDeeplink.Set(nil)
-}
-
-// UnsetYotiDeeplink ensures that no value is present for YotiDeeplink, not even an explicit nil
-func (o *ProviderOutput) UnsetYotiDeeplink() {
-	o.YotiDeeplink.Unset()
-}
-
 // GetZimbabweNidLookup2 returns the ZimbabweNidLookup2 field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *ProviderOutput) GetZimbabweNidLookup2() ZimbabweNidLookup2ProviderOutput {
 	if o == nil || IsNil(o.ZimbabweNidLookup2.Get()) {
@@ -4095,44 +3655,17 @@ func (o ProviderOutput) ToMap() (map[string]interface{}, error) {
 	if o.AAtHandySignaturLogin.IsSet() {
 		toSerialize["a-at-handy-signatur-login"] = o.AAtHandySignaturLogin.Get()
 	}
-	if o.ABeIdLogin.IsSet() {
-		toSerialize["a-be-id-login"] = o.ABeIdLogin.Get()
-	}
 	if o.AEdoappEidLogin.IsSet() {
 		toSerialize["a-edoapp-eid-login"] = o.AEdoappEidLogin.Get()
-	}
-	if o.AEeWebEidLogin.IsSet() {
-		toSerialize["a-ee-web-eid-login"] = o.AEeWebEidLogin.Get()
-	}
-	if o.AFiIdLogin.IsSet() {
-		toSerialize["a-fi-id-login"] = o.AFiIdLogin.Get()
-	}
-	if o.AFrejaEidLogin.IsSet() {
-		toSerialize["a-freja-eid-login"] = o.AFrejaEidLogin.Get()
 	}
 	if o.AItsmeLogin.IsSet() {
 		toSerialize["a-itsme-login"] = o.AItsmeLogin.Get()
 	}
-	if o.ALtIdLogin.IsSet() {
-		toSerialize["a-lt-id-login"] = o.ALtIdLogin.Get()
-	}
-	if o.ALvEparakstsIdLogin.IsSet() {
-		toSerialize["a-lv-eparaksts-id-login"] = o.ALvEparakstsIdLogin.Get()
-	}
 	if o.ALvEparakstsMobileLogin.IsSet() {
 		toSerialize["a-lv-eparaksts-mobile-login"] = o.ALvEparakstsMobileLogin.Get()
 	}
-	if o.AMojeid.IsSet() {
-		toSerialize["a-mojeid"] = o.AMojeid.Get()
-	}
 	if o.APlMojeidLogin.IsSet() {
 		toSerialize["a-pl-mojeid-login"] = o.APlMojeidLogin.Get()
-	}
-	if o.APtIdLogin.IsSet() {
-		toSerialize["a-pt-id-login"] = o.APtIdLogin.Get()
-	}
-	if o.ARsIdLogin.IsSet() {
-		toSerialize["a-rs-id-login"] = o.ARsIdLogin.Get()
 	}
 	if o.AppleWallet.IsSet() {
 		toSerialize["apple-wallet"] = o.AppleWallet.Get()
@@ -4169,6 +3702,9 @@ func (o ProviderOutput) ToMap() (map[string]interface{}, error) {
 	}
 	if o.DenmarkAltid.IsSet() {
 		toSerialize["denmark-altid"] = o.DenmarkAltid.Get()
+	}
+	if o.Digidentity.IsSet() {
+		toSerialize["digidentity"] = o.Digidentity.Get()
 	}
 	if o.ElSalvadorDuiLookup.IsSet() {
 		toSerialize["el-salvador-dui-lookup"] = o.ElSalvadorDuiLookup.Get()
@@ -4254,14 +3790,8 @@ func (o ProviderOutput) ToMap() (map[string]interface{}, error) {
 	if o.KenyaNidLookup3.IsSet() {
 		toSerialize["kenya-nid-lookup-3"] = o.KenyaNidLookup3.Get()
 	}
-	if o.KenyaNidMatch2.IsSet() {
-		toSerialize["kenya-nid-match-2"] = o.KenyaNidMatch2.Get()
-	}
 	if o.KoreaTelcoMatch.IsSet() {
 		toSerialize["korea-telco-match"] = o.KoreaTelcoMatch.Get()
-	}
-	if o.LloydsSmartId.IsSet() {
-		toSerialize["lloyds-smart-id"] = o.LloydsSmartId.Get()
 	}
 	if o.MexicoCurpLookup.IsSet() {
 		toSerialize["mexico-curp-lookup"] = o.MexicoCurpLookup.Get()
@@ -4280,9 +3810,6 @@ func (o ProviderOutput) ToMap() (map[string]interface{}, error) {
 	}
 	if o.NigeriaNinLookup3.IsSet() {
 		toSerialize["nigeria-nin-lookup-3"] = o.NigeriaNinLookup3.Get()
-	}
-	if o.NigeriaNinMatch2.IsSet() {
-		toSerialize["nigeria-nin-match-2"] = o.NigeriaNinMatch2.Get()
 	}
 	if o.Oneid.IsSet() {
 		toSerialize["oneid"] = o.Oneid.Get()
@@ -4329,9 +3856,6 @@ func (o ProviderOutput) ToMap() (map[string]interface{}, error) {
 	if o.SouthAfricaNidLookup2.IsSet() {
 		toSerialize["south-africa-nid-lookup-2"] = o.SouthAfricaNidLookup2.Get()
 	}
-	if o.SouthAfricaNidMatch2.IsSet() {
-		toSerialize["south-africa-nid-match-2"] = o.SouthAfricaNidMatch2.Get()
-	}
 	if o.UaePass.IsSet() {
 		toSerialize["uae-pass"] = o.UaePass.Get()
 	}
@@ -4350,20 +3874,26 @@ func (o ProviderOutput) ToMap() (map[string]interface{}, error) {
 	if o.UsaAlaskaMobileId.IsSet() {
 		toSerialize["usa-alaska-mobile-id"] = o.UsaAlaskaMobileId.Get()
 	}
+	if o.UsaArkansasMobileId.IsSet() {
+		toSerialize["usa-arkansas-mobile-id"] = o.UsaArkansasMobileId.Get()
+	}
+	if o.UsaKentuckyMobileId.IsSet() {
+		toSerialize["usa-kentucky-mobile-id"] = o.UsaKentuckyMobileId.Get()
+	}
 	if o.UsaLouisianaWallet.IsSet() {
 		toSerialize["usa-louisiana-wallet"] = o.UsaLouisianaWallet.Get()
 	}
 	if o.UsaNewYorkMobileId.IsSet() {
 		toSerialize["usa-new-york-mobile-id"] = o.UsaNewYorkMobileId.Get()
 	}
+	if o.UsaWestVirginiaMobileId.IsSet() {
+		toSerialize["usa-west-virginia-mobile-id"] = o.UsaWestVirginiaMobileId.Get()
+	}
 	if o.NetherlandsIdin.IsSet() {
 		toSerialize["netherlands-idin"] = o.NetherlandsIdin.Get()
 	}
 	if o.Yoti.IsSet() {
 		toSerialize["yoti"] = o.Yoti.Get()
-	}
-	if o.YotiDeeplink.IsSet() {
-		toSerialize["yoti-deeplink"] = o.YotiDeeplink.Get()
 	}
 	if o.ZimbabweNidLookup2.IsSet() {
 		toSerialize["zimbabwe-nid-lookup-2"] = o.ZimbabweNidLookup2.Get()
@@ -4391,19 +3921,10 @@ func (o *ProviderOutput) UnmarshalJSON(data []byte) (err error) {
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "a-at-handy-signatur-login")
-		delete(additionalProperties, "a-be-id-login")
 		delete(additionalProperties, "a-edoapp-eid-login")
-		delete(additionalProperties, "a-ee-web-eid-login")
-		delete(additionalProperties, "a-fi-id-login")
-		delete(additionalProperties, "a-freja-eid-login")
 		delete(additionalProperties, "a-itsme-login")
-		delete(additionalProperties, "a-lt-id-login")
-		delete(additionalProperties, "a-lv-eparaksts-id-login")
 		delete(additionalProperties, "a-lv-eparaksts-mobile-login")
-		delete(additionalProperties, "a-mojeid")
 		delete(additionalProperties, "a-pl-mojeid-login")
-		delete(additionalProperties, "a-pt-id-login")
-		delete(additionalProperties, "a-rs-id-login")
 		delete(additionalProperties, "apple-wallet")
 		delete(additionalProperties, "audkenni")
 		delete(additionalProperties, "australia-connect-id")
@@ -4416,6 +3937,7 @@ func (o *ProviderOutput) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "colombia-cc-lookup")
 		delete(additionalProperties, "cote-divoire-nid-lookup-2")
 		delete(additionalProperties, "denmark-altid")
+		delete(additionalProperties, "digidentity")
 		delete(additionalProperties, "el-salvador-dui-lookup")
 		delete(additionalProperties, "czech-bank-id")
 		delete(additionalProperties, "czech-republic-mojeid")
@@ -4444,16 +3966,13 @@ func (o *ProviderOutput) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "jordan-sanad")
 		delete(additionalProperties, "kenya-nid-lookup-2")
 		delete(additionalProperties, "kenya-nid-lookup-3")
-		delete(additionalProperties, "kenya-nid-match-2")
 		delete(additionalProperties, "korea-telco-match")
-		delete(additionalProperties, "lloyds-smart-id")
 		delete(additionalProperties, "mexico-curp-lookup")
 		delete(additionalProperties, "mobile-id")
 		delete(additionalProperties, "moldova-evo-wallet")
 		delete(additionalProperties, "netherlands-eudi-sandbox")
 		delete(additionalProperties, "nigeria-nin-lookup-2")
 		delete(additionalProperties, "nigeria-nin-lookup-3")
-		delete(additionalProperties, "nigeria-nin-match-2")
 		delete(additionalProperties, "oneid")
 		delete(additionalProperties, "revolut")
 		delete(additionalProperties, "peru-dni-lookup")
@@ -4469,18 +3988,19 @@ func (o *ProviderOutput) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "singpass-myinfo")
 		delete(additionalProperties, "smart-id")
 		delete(additionalProperties, "south-africa-nid-lookup-2")
-		delete(additionalProperties, "south-africa-nid-match-2")
 		delete(additionalProperties, "uae-pass")
 		delete(additionalProperties, "uganda-nid-match-2")
 		delete(additionalProperties, "uk-evisa-lookup")
 		delete(additionalProperties, "sweden-bankid")
 		delete(additionalProperties, "ukraine-diia")
 		delete(additionalProperties, "usa-alaska-mobile-id")
+		delete(additionalProperties, "usa-arkansas-mobile-id")
+		delete(additionalProperties, "usa-kentucky-mobile-id")
 		delete(additionalProperties, "usa-louisiana-wallet")
 		delete(additionalProperties, "usa-new-york-mobile-id")
+		delete(additionalProperties, "usa-west-virginia-mobile-id")
 		delete(additionalProperties, "netherlands-idin")
 		delete(additionalProperties, "yoti")
-		delete(additionalProperties, "yoti-deeplink")
 		delete(additionalProperties, "zimbabwe-nid-lookup-2")
 		o.AdditionalProperties = additionalProperties
 	}

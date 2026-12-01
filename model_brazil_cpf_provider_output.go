@@ -37,9 +37,6 @@ type BrazilCpfProviderOutput struct {
 	SocialName NullableString `json:"socialName,omitempty"`
 	// The date of birth of the individual.
 	DateOfBirth NullableString `json:"dateOfBirth,omitempty"`
-	// Deprecated as of September 19, 2026.              The year of death of the individual, if applicable.
-	// Deprecated
-	YearOfDeath NullableString `json:"yearOfDeath,omitempty"`
 	// The date of registration of the individual with the Federal Revenue Service.
 	DateOfRegistration NullableString `json:"dateOfRegistration,omitempty"`
 	// The biometric verification results.              This is an optional configurable check.
@@ -384,51 +381,6 @@ func (o *BrazilCpfProviderOutput) UnsetDateOfBirth() {
 	o.DateOfBirth.Unset()
 }
 
-// GetYearOfDeath returns the YearOfDeath field value if set, zero value otherwise (both if not set or set to explicit null).
-// Deprecated
-func (o *BrazilCpfProviderOutput) GetYearOfDeath() string {
-	if o == nil || IsNil(o.YearOfDeath.Get()) {
-		var ret string
-		return ret
-	}
-	return *o.YearOfDeath.Get()
-}
-
-// GetYearOfDeathOk returns a tuple with the YearOfDeath field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-// Deprecated
-func (o *BrazilCpfProviderOutput) GetYearOfDeathOk() (*string, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return o.YearOfDeath.Get(), o.YearOfDeath.IsSet()
-}
-
-// HasYearOfDeath returns a boolean if a field has been set.
-func (o *BrazilCpfProviderOutput) HasYearOfDeath() bool {
-	if o != nil && o.YearOfDeath.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetYearOfDeath gets a reference to the given NullableString and assigns it to the YearOfDeath field.
-// Deprecated
-func (o *BrazilCpfProviderOutput) SetYearOfDeath(v string) {
-	o.YearOfDeath.Set(&v)
-}
-// SetYearOfDeathNil sets the value for YearOfDeath to be an explicit nil
-func (o *BrazilCpfProviderOutput) SetYearOfDeathNil() {
-	o.YearOfDeath.Set(nil)
-}
-
-// UnsetYearOfDeath ensures that no value is present for YearOfDeath, not even an explicit nil
-func (o *BrazilCpfProviderOutput) UnsetYearOfDeath() {
-	o.YearOfDeath.Unset()
-}
-
 // GetDateOfRegistration returns the DateOfRegistration field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *BrazilCpfProviderOutput) GetDateOfRegistration() string {
 	if o == nil || IsNil(o.DateOfRegistration.Get()) {
@@ -547,9 +499,6 @@ func (o BrazilCpfProviderOutput) ToMap() (map[string]interface{}, error) {
 	if o.DateOfBirth.IsSet() {
 		toSerialize["dateOfBirth"] = o.DateOfBirth.Get()
 	}
-	if o.YearOfDeath.IsSet() {
-		toSerialize["yearOfDeath"] = o.YearOfDeath.Get()
-	}
 	if o.DateOfRegistration.IsSet() {
 		toSerialize["dateOfRegistration"] = o.DateOfRegistration.Get()
 	}
@@ -586,7 +535,6 @@ func (o *BrazilCpfProviderOutput) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "name")
 		delete(additionalProperties, "socialName")
 		delete(additionalProperties, "dateOfBirth")
-		delete(additionalProperties, "yearOfDeath")
 		delete(additionalProperties, "dateOfRegistration")
 		delete(additionalProperties, "biometricVerification")
 		o.AdditionalProperties = additionalProperties

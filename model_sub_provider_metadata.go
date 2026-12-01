@@ -28,10 +28,12 @@ type SubProviderMetadata struct {
 	Name string `json:"name"`
 	// The Provider's subtext recommended to be shown next to the name.              This is flavor text, not a full, human-readable description of the provider.
 	Subtext string `json:"subtext"`
-	// A URL pointing to the logo on Trinsic's CDN.              It may be a PNG, JPG, or SVG image.
-	LogoUrl string `json:"logoUrl"`
-	// An optional URL pointing to a dark mode logo on Trinsic's CDN.              It may be a PNG, JPG, or SVG image. If omitted, use LogoUrl in dark mode.
-	DarkModeLogoUrl NullableString `json:"darkModeLogoUrl,omitempty"`
+	// The URL of the sub-provider's app logo. The filename extension identifies the image format.
+	AppLogoUrl string `json:"appLogoUrl"`
+	// The URL of the sub-provider's logo for light surfaces. The filename extension identifies the image format.
+	LightLogoUrl string `json:"lightLogoUrl"`
+	// The URL of the sub-provider's logo for dark surfaces. The filename extension identifies the image format.
+	DarkLogoUrl string `json:"darkLogoUrl"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -117,70 +119,76 @@ func (o *SubProviderMetadata) SetSubtext(v string) {
 	o.Subtext = v
 }
 
-// GetLogoUrl returns the LogoUrl field value
-func (o *SubProviderMetadata) GetLogoUrl() string {
+// GetAppLogoUrl returns the AppLogoUrl field value
+func (o *SubProviderMetadata) GetAppLogoUrl() string {
 	if o == nil {
 		var ret string
 		return ret
 	}
 
-	return o.LogoUrl
+	return o.AppLogoUrl
 }
 
-// GetLogoUrlOk returns a tuple with the LogoUrl field value
+// GetAppLogoUrlOk returns a tuple with the AppLogoUrl field value
 // and a boolean to check if the value has been set.
-func (o *SubProviderMetadata) GetLogoUrlOk() (*string, bool) {
+func (o *SubProviderMetadata) GetAppLogoUrlOk() (*string, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.LogoUrl, true
+	return &o.AppLogoUrl, true
 }
 
-// SetLogoUrl sets field value
-func (o *SubProviderMetadata) SetLogoUrl(v string) {
-	o.LogoUrl = v
+// SetAppLogoUrl sets field value
+func (o *SubProviderMetadata) SetAppLogoUrl(v string) {
+	o.AppLogoUrl = v
 }
 
-// GetDarkModeLogoUrl returns the DarkModeLogoUrl field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *SubProviderMetadata) GetDarkModeLogoUrl() string {
-	if o == nil || IsNil(o.DarkModeLogoUrl.Get()) {
+// GetLightLogoUrl returns the LightLogoUrl field value
+func (o *SubProviderMetadata) GetLightLogoUrl() string {
+	if o == nil {
 		var ret string
 		return ret
 	}
-	return *o.DarkModeLogoUrl.Get()
+
+	return o.LightLogoUrl
 }
 
-// GetDarkModeLogoUrlOk returns a tuple with the DarkModeLogoUrl field value if set, nil otherwise
+// GetLightLogoUrlOk returns a tuple with the LightLogoUrl field value
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *SubProviderMetadata) GetDarkModeLogoUrlOk() (*string, bool) {
+func (o *SubProviderMetadata) GetLightLogoUrlOk() (*string, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return o.DarkModeLogoUrl.Get(), o.DarkModeLogoUrl.IsSet()
+	return &o.LightLogoUrl, true
 }
 
-// HasDarkModeLogoUrl returns a boolean if a field has been set.
-func (o *SubProviderMetadata) HasDarkModeLogoUrl() bool {
-	if o != nil && o.DarkModeLogoUrl.IsSet() {
-		return true
+// SetLightLogoUrl sets field value
+func (o *SubProviderMetadata) SetLightLogoUrl(v string) {
+	o.LightLogoUrl = v
+}
+
+// GetDarkLogoUrl returns the DarkLogoUrl field value
+func (o *SubProviderMetadata) GetDarkLogoUrl() string {
+	if o == nil {
+		var ret string
+		return ret
 	}
 
-	return false
+	return o.DarkLogoUrl
 }
 
-// SetDarkModeLogoUrl gets a reference to the given NullableString and assigns it to the DarkModeLogoUrl field.
-func (o *SubProviderMetadata) SetDarkModeLogoUrl(v string) {
-	o.DarkModeLogoUrl.Set(&v)
-}
-// SetDarkModeLogoUrlNil sets the value for DarkModeLogoUrl to be an explicit nil
-func (o *SubProviderMetadata) SetDarkModeLogoUrlNil() {
-	o.DarkModeLogoUrl.Set(nil)
+// GetDarkLogoUrlOk returns a tuple with the DarkLogoUrl field value
+// and a boolean to check if the value has been set.
+func (o *SubProviderMetadata) GetDarkLogoUrlOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.DarkLogoUrl, true
 }
 
-// UnsetDarkModeLogoUrl ensures that no value is present for DarkModeLogoUrl, not even an explicit nil
-func (o *SubProviderMetadata) UnsetDarkModeLogoUrl() {
-	o.DarkModeLogoUrl.Unset()
+// SetDarkLogoUrl sets field value
+func (o *SubProviderMetadata) SetDarkLogoUrl(v string) {
+	o.DarkLogoUrl = v
 }
 
 func (o SubProviderMetadata) MarshalJSON() ([]byte, error) {
@@ -196,10 +204,9 @@ func (o SubProviderMetadata) ToMap() (map[string]interface{}, error) {
 	toSerialize["id"] = o.Id
 	toSerialize["name"] = o.Name
 	toSerialize["subtext"] = o.Subtext
-	toSerialize["logoUrl"] = o.LogoUrl
-	if o.DarkModeLogoUrl.IsSet() {
-		toSerialize["darkModeLogoUrl"] = o.DarkModeLogoUrl.Get()
-	}
+	toSerialize["appLogoUrl"] = o.AppLogoUrl
+	toSerialize["lightLogoUrl"] = o.LightLogoUrl
+	toSerialize["darkLogoUrl"] = o.DarkLogoUrl
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -216,7 +223,9 @@ func (o *SubProviderMetadata) UnmarshalJSON(data []byte) (err error) {
 		"id",
 		"name",
 		"subtext",
-		"logoUrl",
+		"appLogoUrl",
+		"lightLogoUrl",
+		"darkLogoUrl",
 	}
 
 	allProperties := make(map[string]interface{})
@@ -249,8 +258,9 @@ func (o *SubProviderMetadata) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "id")
 		delete(additionalProperties, "name")
 		delete(additionalProperties, "subtext")
-		delete(additionalProperties, "logoUrl")
-		delete(additionalProperties, "darkModeLogoUrl")
+		delete(additionalProperties, "appLogoUrl")
+		delete(additionalProperties, "lightLogoUrl")
+		delete(additionalProperties, "darkLogoUrl")
 		o.AdditionalProperties = additionalProperties
 	}
 

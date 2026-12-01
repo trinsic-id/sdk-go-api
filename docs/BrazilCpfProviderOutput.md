@@ -12,7 +12,6 @@ Name | Type | Description | Notes
 **Name** | Pointer to **NullableString** | The full legal name of the individual. | [optional] 
 **SocialName** | Pointer to **NullableString** | The social name of the individual in case the individual would like to use a different name than their full legal name. | [optional] 
 **DateOfBirth** | Pointer to **NullableString** | The date of birth of the individual. | [optional] 
-**YearOfDeath** | Pointer to **NullableString** | Deprecated as of September 19, 2026.              The year of death of the individual, if applicable. | [optional] 
 **DateOfRegistration** | Pointer to **NullableString** | The date of registration of the individual with the Federal Revenue Service. | [optional] 
 **BiometricVerification** | Pointer to [**NullableBrazilBiometricVerificationOutput**](BrazilBiometricVerificationOutput.md) | The biometric verification results.              This is an optional configurable check. | [optional] 
 
@@ -312,41 +311,6 @@ HasDateOfBirth returns a boolean if a field has been set.
 `func (o *BrazilCpfProviderOutput) UnsetDateOfBirth()`
 
 UnsetDateOfBirth ensures that no value is present for DateOfBirth, not even an explicit nil
-### GetYearOfDeath
-
-`func (o *BrazilCpfProviderOutput) GetYearOfDeath() string`
-
-GetYearOfDeath returns the YearOfDeath field if non-nil, zero value otherwise.
-
-### GetYearOfDeathOk
-
-`func (o *BrazilCpfProviderOutput) GetYearOfDeathOk() (*string, bool)`
-
-GetYearOfDeathOk returns a tuple with the YearOfDeath field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetYearOfDeath
-
-`func (o *BrazilCpfProviderOutput) SetYearOfDeath(v string)`
-
-SetYearOfDeath sets YearOfDeath field to given value.
-
-### HasYearOfDeath
-
-`func (o *BrazilCpfProviderOutput) HasYearOfDeath() bool`
-
-HasYearOfDeath returns a boolean if a field has been set.
-
-### SetYearOfDeathNil
-
-`func (o *BrazilCpfProviderOutput) SetYearOfDeathNil(b bool)`
-
- SetYearOfDeathNil sets the value for YearOfDeath to be an explicit nil
-
-### UnsetYearOfDeath
-`func (o *BrazilCpfProviderOutput) UnsetYearOfDeath()`
-
-UnsetYearOfDeath ensures that no value is present for YearOfDeath, not even an explicit nil
 ### GetDateOfRegistration
 
 `func (o *BrazilCpfProviderOutput) GetDateOfRegistration() string`

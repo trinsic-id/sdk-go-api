@@ -7,7 +7,9 @@ Name | Type | Description | Notes
 **Id** | **string** | The unique identifier of the provider | 
 **Name** | **string** | The display name of the provider | 
 **LocalizedDisplayNames** | Pointer to **map[string]string** | Localized display names for the Provider, if any, keyed by lowercase BCP 47 language codes (eg \&quot;fr\&quot;).              If a particular language code is not present, fall back to &#x60;name&#x60;.              This should not be confused for the list of languages the Provider officially supports. | [optional] 
-**LogoUrl** | **string** | The URL of the provider&#39;s logo | 
+**AppLogoUrl** | **string** | The URL of the provider&#39;s app logo. The filename extension identifies the image format. | 
+**LightLogoUrl** | **string** | The URL of the provider&#39;s logo for light surfaces. The filename extension identifies the image format. | 
+**DarkLogoUrl** | **string** | The URL of the provider&#39;s logo for dark surfaces. The filename extension identifies the image format. | 
 **Subtext** | **string** | The Provider&#39;s subtext recommended to be shown next to the name.              This is flavor text, not a full, human-readable description of the provider. | 
 **Regions** | **[]string** | Specific regions supported by this provider | 
 **Countries** | **[]string** | The countries where this Provider is available (as alpha-2 ISO codes). | 
@@ -118,24 +120,64 @@ HasLocalizedDisplayNames returns a boolean if a field has been set.
 `func (o *Provider) UnsetLocalizedDisplayNames()`
 
 UnsetLocalizedDisplayNames ensures that no value is present for LocalizedDisplayNames, not even an explicit nil
-### GetLogoUrl
+### GetAppLogoUrl
 
-`func (o *Provider) GetLogoUrl() string`
+`func (o *Provider) GetAppLogoUrl() string`
 
-GetLogoUrl returns the LogoUrl field if non-nil, zero value otherwise.
+GetAppLogoUrl returns the AppLogoUrl field if non-nil, zero value otherwise.
 
-### GetLogoUrlOk
+### GetAppLogoUrlOk
 
-`func (o *Provider) GetLogoUrlOk() (*string, bool)`
+`func (o *Provider) GetAppLogoUrlOk() (*string, bool)`
 
-GetLogoUrlOk returns a tuple with the LogoUrl field if it's non-nil, zero value otherwise
+GetAppLogoUrlOk returns a tuple with the AppLogoUrl field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetLogoUrl
+### SetAppLogoUrl
 
-`func (o *Provider) SetLogoUrl(v string)`
+`func (o *Provider) SetAppLogoUrl(v string)`
 
-SetLogoUrl sets LogoUrl field to given value.
+SetAppLogoUrl sets AppLogoUrl field to given value.
+
+
+### GetLightLogoUrl
+
+`func (o *Provider) GetLightLogoUrl() string`
+
+GetLightLogoUrl returns the LightLogoUrl field if non-nil, zero value otherwise.
+
+### GetLightLogoUrlOk
+
+`func (o *Provider) GetLightLogoUrlOk() (*string, bool)`
+
+GetLightLogoUrlOk returns a tuple with the LightLogoUrl field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetLightLogoUrl
+
+`func (o *Provider) SetLightLogoUrl(v string)`
+
+SetLightLogoUrl sets LightLogoUrl field to given value.
+
+
+### GetDarkLogoUrl
+
+`func (o *Provider) GetDarkLogoUrl() string`
+
+GetDarkLogoUrl returns the DarkLogoUrl field if non-nil, zero value otherwise.
+
+### GetDarkLogoUrlOk
+
+`func (o *Provider) GetDarkLogoUrlOk() (*string, bool)`
+
+GetDarkLogoUrlOk returns a tuple with the DarkLogoUrl field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetDarkLogoUrl
+
+`func (o *Provider) SetDarkLogoUrl(v string)`
+
+SetDarkLogoUrl sets DarkLogoUrl field to given value.
 
 
 ### GetSubtext

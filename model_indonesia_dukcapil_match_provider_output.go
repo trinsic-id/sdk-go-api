@@ -22,6 +22,12 @@ var _ MappedNullable = &IndonesiaDukcapilMatchProviderOutput{}
 type IndonesiaDukcapilMatchProviderOutput struct {
 	// Require field names in literals created outside this package.
 	_ struct{}
+	// Liveness probability, from 0 to 1; omitted when biometrics were not performed.
+	Liveness NullableFloat64 `json:"liveness,omitempty"`
+	// Face match probability, from 0 to 1; omitted when biometrics were not performed.
+	FaceMatch NullableFloat64 `json:"faceMatch,omitempty"`
+	// Image authenticity probability, from 0 to 1; omitted when biometrics were not performed.
+	ImageAuthenticity NullableFloat64 `json:"imageAuthenticity,omitempty"`
 	// NIK submitted for this Dukcapil match and the assessment result returned for that value.
 	NationalIdNumber NullableIndonesiaDukcapilMatchNationalIdNumberField `json:"nationalIdNumber,omitempty"`
 	// Full name submitted for this Dukcapil match and the assessment result returned for that value.
@@ -55,6 +61,132 @@ type _IndonesiaDukcapilMatchProviderOutput IndonesiaDukcapilMatchProviderOutput
 func NewIndonesiaDukcapilMatchProviderOutputWithDefaults() *IndonesiaDukcapilMatchProviderOutput {
 	this := IndonesiaDukcapilMatchProviderOutput{}
 	return &this
+}
+
+// GetLiveness returns the Liveness field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *IndonesiaDukcapilMatchProviderOutput) GetLiveness() float64 {
+	if o == nil || IsNil(o.Liveness.Get()) {
+		var ret float64
+		return ret
+	}
+	return *o.Liveness.Get()
+}
+
+// GetLivenessOk returns a tuple with the Liveness field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *IndonesiaDukcapilMatchProviderOutput) GetLivenessOk() (*float64, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Liveness.Get(), o.Liveness.IsSet()
+}
+
+// HasLiveness returns a boolean if a field has been set.
+func (o *IndonesiaDukcapilMatchProviderOutput) HasLiveness() bool {
+	if o != nil && o.Liveness.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetLiveness gets a reference to the given NullableFloat64 and assigns it to the Liveness field.
+func (o *IndonesiaDukcapilMatchProviderOutput) SetLiveness(v float64) {
+	o.Liveness.Set(&v)
+}
+// SetLivenessNil sets the value for Liveness to be an explicit nil
+func (o *IndonesiaDukcapilMatchProviderOutput) SetLivenessNil() {
+	o.Liveness.Set(nil)
+}
+
+// UnsetLiveness ensures that no value is present for Liveness, not even an explicit nil
+func (o *IndonesiaDukcapilMatchProviderOutput) UnsetLiveness() {
+	o.Liveness.Unset()
+}
+
+// GetFaceMatch returns the FaceMatch field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *IndonesiaDukcapilMatchProviderOutput) GetFaceMatch() float64 {
+	if o == nil || IsNil(o.FaceMatch.Get()) {
+		var ret float64
+		return ret
+	}
+	return *o.FaceMatch.Get()
+}
+
+// GetFaceMatchOk returns a tuple with the FaceMatch field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *IndonesiaDukcapilMatchProviderOutput) GetFaceMatchOk() (*float64, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.FaceMatch.Get(), o.FaceMatch.IsSet()
+}
+
+// HasFaceMatch returns a boolean if a field has been set.
+func (o *IndonesiaDukcapilMatchProviderOutput) HasFaceMatch() bool {
+	if o != nil && o.FaceMatch.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetFaceMatch gets a reference to the given NullableFloat64 and assigns it to the FaceMatch field.
+func (o *IndonesiaDukcapilMatchProviderOutput) SetFaceMatch(v float64) {
+	o.FaceMatch.Set(&v)
+}
+// SetFaceMatchNil sets the value for FaceMatch to be an explicit nil
+func (o *IndonesiaDukcapilMatchProviderOutput) SetFaceMatchNil() {
+	o.FaceMatch.Set(nil)
+}
+
+// UnsetFaceMatch ensures that no value is present for FaceMatch, not even an explicit nil
+func (o *IndonesiaDukcapilMatchProviderOutput) UnsetFaceMatch() {
+	o.FaceMatch.Unset()
+}
+
+// GetImageAuthenticity returns the ImageAuthenticity field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *IndonesiaDukcapilMatchProviderOutput) GetImageAuthenticity() float64 {
+	if o == nil || IsNil(o.ImageAuthenticity.Get()) {
+		var ret float64
+		return ret
+	}
+	return *o.ImageAuthenticity.Get()
+}
+
+// GetImageAuthenticityOk returns a tuple with the ImageAuthenticity field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *IndonesiaDukcapilMatchProviderOutput) GetImageAuthenticityOk() (*float64, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.ImageAuthenticity.Get(), o.ImageAuthenticity.IsSet()
+}
+
+// HasImageAuthenticity returns a boolean if a field has been set.
+func (o *IndonesiaDukcapilMatchProviderOutput) HasImageAuthenticity() bool {
+	if o != nil && o.ImageAuthenticity.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetImageAuthenticity gets a reference to the given NullableFloat64 and assigns it to the ImageAuthenticity field.
+func (o *IndonesiaDukcapilMatchProviderOutput) SetImageAuthenticity(v float64) {
+	o.ImageAuthenticity.Set(&v)
+}
+// SetImageAuthenticityNil sets the value for ImageAuthenticity to be an explicit nil
+func (o *IndonesiaDukcapilMatchProviderOutput) SetImageAuthenticityNil() {
+	o.ImageAuthenticity.Set(nil)
+}
+
+// UnsetImageAuthenticity ensures that no value is present for ImageAuthenticity, not even an explicit nil
+func (o *IndonesiaDukcapilMatchProviderOutput) UnsetImageAuthenticity() {
+	o.ImageAuthenticity.Unset()
 }
 
 // GetNationalIdNumber returns the NationalIdNumber field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -529,6 +661,15 @@ func (o IndonesiaDukcapilMatchProviderOutput) MarshalJSON() ([]byte, error) {
 
 func (o IndonesiaDukcapilMatchProviderOutput) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if o.Liveness.IsSet() {
+		toSerialize["liveness"] = o.Liveness.Get()
+	}
+	if o.FaceMatch.IsSet() {
+		toSerialize["faceMatch"] = o.FaceMatch.Get()
+	}
+	if o.ImageAuthenticity.IsSet() {
+		toSerialize["imageAuthenticity"] = o.ImageAuthenticity.Get()
+	}
 	if o.NationalIdNumber.IsSet() {
 		toSerialize["nationalIdNumber"] = o.NationalIdNumber.Get()
 	}
@@ -584,6 +725,9 @@ func (o *IndonesiaDukcapilMatchProviderOutput) UnmarshalJSON(data []byte) (err e
 	additionalProperties := make(map[string]interface{})
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "liveness")
+		delete(additionalProperties, "faceMatch")
+		delete(additionalProperties, "imageAuthenticity")
 		delete(additionalProperties, "nationalIdNumber")
 		delete(additionalProperties, "fullName")
 		delete(additionalProperties, "dateOfBirth")

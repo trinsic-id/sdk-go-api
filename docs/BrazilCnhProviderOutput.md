@@ -4,6 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**LastIssueDate** | Pointer to **NullableString** | The most recent issue date decoded from the CNH QR code, in YYYY-MM-DD format. | [optional] 
+**ExpirationDate** | Pointer to **NullableString** | The expiration date decoded from the CNH QR code, in YYYY-MM-DD format. | [optional] 
 **CpfNumber** | Pointer to **NullableString** | The individual&#39;s CPF number.              A CPF (Cadastro de Pessoas Físicas) is the Brazilian individual taxpayer identification number for residents and foreigners. It is an 11-digit number managed by the Federal Revenue Service, the last 2 digits are check digits, calculated based on the first 9 digits. The 9th digit indicates the fiscal region responsible for the registration, | [optional] 
 **FullName** | Pointer to [**NullableBrazilCnhMatchFieldString**](BrazilCnhMatchFieldString.md) | Full name decoded from the CNH QR Code and whether it matched the government database. | [optional] 
 **FullNameSimilarity** | Pointer to **NullableFloat64** | Similarity score for the decoded full name from the CNH QR Code.              Ranges from 0.0 to 1.0, where 1.0 is an exact match. | [optional] 
@@ -38,6 +40,76 @@ NewBrazilCnhProviderOutputWithDefaults instantiates a new BrazilCnhProviderOutpu
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
 
+### GetLastIssueDate
+
+`func (o *BrazilCnhProviderOutput) GetLastIssueDate() string`
+
+GetLastIssueDate returns the LastIssueDate field if non-nil, zero value otherwise.
+
+### GetLastIssueDateOk
+
+`func (o *BrazilCnhProviderOutput) GetLastIssueDateOk() (*string, bool)`
+
+GetLastIssueDateOk returns a tuple with the LastIssueDate field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetLastIssueDate
+
+`func (o *BrazilCnhProviderOutput) SetLastIssueDate(v string)`
+
+SetLastIssueDate sets LastIssueDate field to given value.
+
+### HasLastIssueDate
+
+`func (o *BrazilCnhProviderOutput) HasLastIssueDate() bool`
+
+HasLastIssueDate returns a boolean if a field has been set.
+
+### SetLastIssueDateNil
+
+`func (o *BrazilCnhProviderOutput) SetLastIssueDateNil(b bool)`
+
+ SetLastIssueDateNil sets the value for LastIssueDate to be an explicit nil
+
+### UnsetLastIssueDate
+`func (o *BrazilCnhProviderOutput) UnsetLastIssueDate()`
+
+UnsetLastIssueDate ensures that no value is present for LastIssueDate, not even an explicit nil
+### GetExpirationDate
+
+`func (o *BrazilCnhProviderOutput) GetExpirationDate() string`
+
+GetExpirationDate returns the ExpirationDate field if non-nil, zero value otherwise.
+
+### GetExpirationDateOk
+
+`func (o *BrazilCnhProviderOutput) GetExpirationDateOk() (*string, bool)`
+
+GetExpirationDateOk returns a tuple with the ExpirationDate field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetExpirationDate
+
+`func (o *BrazilCnhProviderOutput) SetExpirationDate(v string)`
+
+SetExpirationDate sets ExpirationDate field to given value.
+
+### HasExpirationDate
+
+`func (o *BrazilCnhProviderOutput) HasExpirationDate() bool`
+
+HasExpirationDate returns a boolean if a field has been set.
+
+### SetExpirationDateNil
+
+`func (o *BrazilCnhProviderOutput) SetExpirationDateNil(b bool)`
+
+ SetExpirationDateNil sets the value for ExpirationDate to be an explicit nil
+
+### UnsetExpirationDate
+`func (o *BrazilCnhProviderOutput) UnsetExpirationDate()`
+
+UnsetExpirationDate ensures that no value is present for ExpirationDate, not even an explicit nil
 ### GetCpfNumber
 
 `func (o *BrazilCnhProviderOutput) GetCpfNumber() string`

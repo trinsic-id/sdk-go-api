@@ -21,6 +21,10 @@ var _ MappedNullable = &PolandMobywatelMatchProviderOutput{}
 type PolandMobywatelMatchProviderOutput struct {
 	// Require field names in literals created outside this package.
 	_ struct{}
+	// Whether the uploaded selfie matches the wallet portrait.
+	IsMatchForUploadedSelfie NullableBool `json:"isMatchForUploadedSelfie,omitempty"`
+	// Combined result of the portrait similarity, forbidden-face, and single-face checks.
+	ImageAuthenticity NullableBool `json:"imageAuthenticity,omitempty"`
 	// Given name as provided by the individual.
 	GivenName NullableString `json:"givenName,omitempty"`
 	// Current legal family name (nazwisko) as provided by the individual.              In Poland the current legal family name (nazwisko) is a separate concept from your birth family name (nazwisko rodowe). They often match, but they can differ after marriage, adoption, or a court-ordered change.
@@ -72,6 +76,90 @@ type _PolandMobywatelMatchProviderOutput PolandMobywatelMatchProviderOutput
 func NewPolandMobywatelMatchProviderOutputWithDefaults() *PolandMobywatelMatchProviderOutput {
 	this := PolandMobywatelMatchProviderOutput{}
 	return &this
+}
+
+// GetIsMatchForUploadedSelfie returns the IsMatchForUploadedSelfie field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *PolandMobywatelMatchProviderOutput) GetIsMatchForUploadedSelfie() bool {
+	if o == nil || IsNil(o.IsMatchForUploadedSelfie.Get()) {
+		var ret bool
+		return ret
+	}
+	return *o.IsMatchForUploadedSelfie.Get()
+}
+
+// GetIsMatchForUploadedSelfieOk returns a tuple with the IsMatchForUploadedSelfie field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *PolandMobywatelMatchProviderOutput) GetIsMatchForUploadedSelfieOk() (*bool, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.IsMatchForUploadedSelfie.Get(), o.IsMatchForUploadedSelfie.IsSet()
+}
+
+// HasIsMatchForUploadedSelfie returns a boolean if a field has been set.
+func (o *PolandMobywatelMatchProviderOutput) HasIsMatchForUploadedSelfie() bool {
+	if o != nil && o.IsMatchForUploadedSelfie.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetIsMatchForUploadedSelfie gets a reference to the given NullableBool and assigns it to the IsMatchForUploadedSelfie field.
+func (o *PolandMobywatelMatchProviderOutput) SetIsMatchForUploadedSelfie(v bool) {
+	o.IsMatchForUploadedSelfie.Set(&v)
+}
+// SetIsMatchForUploadedSelfieNil sets the value for IsMatchForUploadedSelfie to be an explicit nil
+func (o *PolandMobywatelMatchProviderOutput) SetIsMatchForUploadedSelfieNil() {
+	o.IsMatchForUploadedSelfie.Set(nil)
+}
+
+// UnsetIsMatchForUploadedSelfie ensures that no value is present for IsMatchForUploadedSelfie, not even an explicit nil
+func (o *PolandMobywatelMatchProviderOutput) UnsetIsMatchForUploadedSelfie() {
+	o.IsMatchForUploadedSelfie.Unset()
+}
+
+// GetImageAuthenticity returns the ImageAuthenticity field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *PolandMobywatelMatchProviderOutput) GetImageAuthenticity() bool {
+	if o == nil || IsNil(o.ImageAuthenticity.Get()) {
+		var ret bool
+		return ret
+	}
+	return *o.ImageAuthenticity.Get()
+}
+
+// GetImageAuthenticityOk returns a tuple with the ImageAuthenticity field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *PolandMobywatelMatchProviderOutput) GetImageAuthenticityOk() (*bool, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.ImageAuthenticity.Get(), o.ImageAuthenticity.IsSet()
+}
+
+// HasImageAuthenticity returns a boolean if a field has been set.
+func (o *PolandMobywatelMatchProviderOutput) HasImageAuthenticity() bool {
+	if o != nil && o.ImageAuthenticity.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetImageAuthenticity gets a reference to the given NullableBool and assigns it to the ImageAuthenticity field.
+func (o *PolandMobywatelMatchProviderOutput) SetImageAuthenticity(v bool) {
+	o.ImageAuthenticity.Set(&v)
+}
+// SetImageAuthenticityNil sets the value for ImageAuthenticity to be an explicit nil
+func (o *PolandMobywatelMatchProviderOutput) SetImageAuthenticityNil() {
+	o.ImageAuthenticity.Set(nil)
+}
+
+// UnsetImageAuthenticity ensures that no value is present for ImageAuthenticity, not even an explicit nil
+func (o *PolandMobywatelMatchProviderOutput) UnsetImageAuthenticity() {
+	o.ImageAuthenticity.Unset()
 }
 
 // GetGivenName returns the GivenName field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -924,6 +1012,12 @@ func (o PolandMobywatelMatchProviderOutput) MarshalJSON() ([]byte, error) {
 
 func (o PolandMobywatelMatchProviderOutput) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if o.IsMatchForUploadedSelfie.IsSet() {
+		toSerialize["isMatchForUploadedSelfie"] = o.IsMatchForUploadedSelfie.Get()
+	}
+	if o.ImageAuthenticity.IsSet() {
+		toSerialize["imageAuthenticity"] = o.ImageAuthenticity.Get()
+	}
 	if o.GivenName.IsSet() {
 		toSerialize["givenName"] = o.GivenName.Get()
 	}
@@ -1006,6 +1100,8 @@ func (o *PolandMobywatelMatchProviderOutput) UnmarshalJSON(data []byte) (err err
 	additionalProperties := make(map[string]interface{})
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "isMatchForUploadedSelfie")
+		delete(additionalProperties, "imageAuthenticity")
 		delete(additionalProperties, "givenName")
 		delete(additionalProperties, "familyName")
 		delete(additionalProperties, "nationality")

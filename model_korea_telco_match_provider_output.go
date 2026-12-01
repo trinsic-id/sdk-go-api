@@ -21,6 +21,12 @@ var _ MappedNullable = &KoreaTelcoMatchProviderOutput{}
 type KoreaTelcoMatchProviderOutput struct {
 	// Require field names in literals created outside this package.
 	_ struct{}
+	// The full legal name submitted for the successful carrier match.
+	FullName NullableString `json:"fullName,omitempty"`
+	// The date of birth submitted for the successful carrier match, in YYYY-MM-DD format.
+	DateOfBirth NullableString `json:"dateOfBirth,omitempty"`
+	// The sex submitted for the successful carrier match.              Known values: Male, Female.
+	Sex NullableString `json:"sex,omitempty"`
 	// The phone number submitted for the carrier match.
 	PhoneNumber NullableString `json:"phoneNumber,omitempty"`
 	// The mobile carrier used for the match.              Supported values: Lgu, Skt, Kt.
@@ -38,6 +44,132 @@ type _KoreaTelcoMatchProviderOutput KoreaTelcoMatchProviderOutput
 func NewKoreaTelcoMatchProviderOutputWithDefaults() *KoreaTelcoMatchProviderOutput {
 	this := KoreaTelcoMatchProviderOutput{}
 	return &this
+}
+
+// GetFullName returns the FullName field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *KoreaTelcoMatchProviderOutput) GetFullName() string {
+	if o == nil || IsNil(o.FullName.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.FullName.Get()
+}
+
+// GetFullNameOk returns a tuple with the FullName field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *KoreaTelcoMatchProviderOutput) GetFullNameOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.FullName.Get(), o.FullName.IsSet()
+}
+
+// HasFullName returns a boolean if a field has been set.
+func (o *KoreaTelcoMatchProviderOutput) HasFullName() bool {
+	if o != nil && o.FullName.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetFullName gets a reference to the given NullableString and assigns it to the FullName field.
+func (o *KoreaTelcoMatchProviderOutput) SetFullName(v string) {
+	o.FullName.Set(&v)
+}
+// SetFullNameNil sets the value for FullName to be an explicit nil
+func (o *KoreaTelcoMatchProviderOutput) SetFullNameNil() {
+	o.FullName.Set(nil)
+}
+
+// UnsetFullName ensures that no value is present for FullName, not even an explicit nil
+func (o *KoreaTelcoMatchProviderOutput) UnsetFullName() {
+	o.FullName.Unset()
+}
+
+// GetDateOfBirth returns the DateOfBirth field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *KoreaTelcoMatchProviderOutput) GetDateOfBirth() string {
+	if o == nil || IsNil(o.DateOfBirth.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.DateOfBirth.Get()
+}
+
+// GetDateOfBirthOk returns a tuple with the DateOfBirth field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *KoreaTelcoMatchProviderOutput) GetDateOfBirthOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.DateOfBirth.Get(), o.DateOfBirth.IsSet()
+}
+
+// HasDateOfBirth returns a boolean if a field has been set.
+func (o *KoreaTelcoMatchProviderOutput) HasDateOfBirth() bool {
+	if o != nil && o.DateOfBirth.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetDateOfBirth gets a reference to the given NullableString and assigns it to the DateOfBirth field.
+func (o *KoreaTelcoMatchProviderOutput) SetDateOfBirth(v string) {
+	o.DateOfBirth.Set(&v)
+}
+// SetDateOfBirthNil sets the value for DateOfBirth to be an explicit nil
+func (o *KoreaTelcoMatchProviderOutput) SetDateOfBirthNil() {
+	o.DateOfBirth.Set(nil)
+}
+
+// UnsetDateOfBirth ensures that no value is present for DateOfBirth, not even an explicit nil
+func (o *KoreaTelcoMatchProviderOutput) UnsetDateOfBirth() {
+	o.DateOfBirth.Unset()
+}
+
+// GetSex returns the Sex field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *KoreaTelcoMatchProviderOutput) GetSex() string {
+	if o == nil || IsNil(o.Sex.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.Sex.Get()
+}
+
+// GetSexOk returns a tuple with the Sex field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *KoreaTelcoMatchProviderOutput) GetSexOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Sex.Get(), o.Sex.IsSet()
+}
+
+// HasSex returns a boolean if a field has been set.
+func (o *KoreaTelcoMatchProviderOutput) HasSex() bool {
+	if o != nil && o.Sex.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetSex gets a reference to the given NullableString and assigns it to the Sex field.
+func (o *KoreaTelcoMatchProviderOutput) SetSex(v string) {
+	o.Sex.Set(&v)
+}
+// SetSexNil sets the value for Sex to be an explicit nil
+func (o *KoreaTelcoMatchProviderOutput) SetSexNil() {
+	o.Sex.Set(nil)
+}
+
+// UnsetSex ensures that no value is present for Sex, not even an explicit nil
+func (o *KoreaTelcoMatchProviderOutput) UnsetSex() {
+	o.Sex.Unset()
 }
 
 // GetPhoneNumber returns the PhoneNumber field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -176,6 +308,15 @@ func (o KoreaTelcoMatchProviderOutput) MarshalJSON() ([]byte, error) {
 
 func (o KoreaTelcoMatchProviderOutput) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if o.FullName.IsSet() {
+		toSerialize["fullName"] = o.FullName.Get()
+	}
+	if o.DateOfBirth.IsSet() {
+		toSerialize["dateOfBirth"] = o.DateOfBirth.Get()
+	}
+	if o.Sex.IsSet() {
+		toSerialize["sex"] = o.Sex.Get()
+	}
 	if o.PhoneNumber.IsSet() {
 		toSerialize["phoneNumber"] = o.PhoneNumber.Get()
 	}
@@ -207,6 +348,9 @@ func (o *KoreaTelcoMatchProviderOutput) UnmarshalJSON(data []byte) (err error) {
 	additionalProperties := make(map[string]interface{})
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "fullName")
+		delete(additionalProperties, "dateOfBirth")
+		delete(additionalProperties, "sex")
 		delete(additionalProperties, "phoneNumber")
 		delete(additionalProperties, "teleType")
 		delete(additionalProperties, "resultCode")

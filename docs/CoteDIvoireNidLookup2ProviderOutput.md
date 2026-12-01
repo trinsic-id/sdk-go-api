@@ -4,6 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**IssuingCountry** | Pointer to **NullableString** | Country of the identity registry, as an ISO 3166-1 alpha-2 code. | [optional] 
+**LookupIdNumber** | Pointer to **NullableString** | Primary identifier returned for the lookup; may identify the person or the document. | [optional] 
 **FullName** | Pointer to **NullableString** | Full name as returned by ONECI (National Civil Registry and Identification Office). | [optional] 
 **GivenName** | Pointer to **NullableString** | Given name of the ID holder as returned by ONECI (National Civil Registry and Identification Office). | [optional] 
 **FamilyName** | Pointer to **NullableString** | Family name of the ID holder as returned by ONECI (National Civil Registry and Identification Office). | [optional] 
@@ -30,6 +32,76 @@ NewCoteDIvoireNidLookup2ProviderOutputWithDefaults instantiates a new CoteDIvoir
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
 
+### GetIssuingCountry
+
+`func (o *CoteDIvoireNidLookup2ProviderOutput) GetIssuingCountry() string`
+
+GetIssuingCountry returns the IssuingCountry field if non-nil, zero value otherwise.
+
+### GetIssuingCountryOk
+
+`func (o *CoteDIvoireNidLookup2ProviderOutput) GetIssuingCountryOk() (*string, bool)`
+
+GetIssuingCountryOk returns a tuple with the IssuingCountry field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetIssuingCountry
+
+`func (o *CoteDIvoireNidLookup2ProviderOutput) SetIssuingCountry(v string)`
+
+SetIssuingCountry sets IssuingCountry field to given value.
+
+### HasIssuingCountry
+
+`func (o *CoteDIvoireNidLookup2ProviderOutput) HasIssuingCountry() bool`
+
+HasIssuingCountry returns a boolean if a field has been set.
+
+### SetIssuingCountryNil
+
+`func (o *CoteDIvoireNidLookup2ProviderOutput) SetIssuingCountryNil(b bool)`
+
+ SetIssuingCountryNil sets the value for IssuingCountry to be an explicit nil
+
+### UnsetIssuingCountry
+`func (o *CoteDIvoireNidLookup2ProviderOutput) UnsetIssuingCountry()`
+
+UnsetIssuingCountry ensures that no value is present for IssuingCountry, not even an explicit nil
+### GetLookupIdNumber
+
+`func (o *CoteDIvoireNidLookup2ProviderOutput) GetLookupIdNumber() string`
+
+GetLookupIdNumber returns the LookupIdNumber field if non-nil, zero value otherwise.
+
+### GetLookupIdNumberOk
+
+`func (o *CoteDIvoireNidLookup2ProviderOutput) GetLookupIdNumberOk() (*string, bool)`
+
+GetLookupIdNumberOk returns a tuple with the LookupIdNumber field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetLookupIdNumber
+
+`func (o *CoteDIvoireNidLookup2ProviderOutput) SetLookupIdNumber(v string)`
+
+SetLookupIdNumber sets LookupIdNumber field to given value.
+
+### HasLookupIdNumber
+
+`func (o *CoteDIvoireNidLookup2ProviderOutput) HasLookupIdNumber() bool`
+
+HasLookupIdNumber returns a boolean if a field has been set.
+
+### SetLookupIdNumberNil
+
+`func (o *CoteDIvoireNidLookup2ProviderOutput) SetLookupIdNumberNil(b bool)`
+
+ SetLookupIdNumberNil sets the value for LookupIdNumber to be an explicit nil
+
+### UnsetLookupIdNumber
+`func (o *CoteDIvoireNidLookup2ProviderOutput) UnsetLookupIdNumber()`
+
+UnsetLookupIdNumber ensures that no value is present for LookupIdNumber, not even an explicit nil
 ### GetFullName
 
 `func (o *CoteDIvoireNidLookup2ProviderOutput) GetFullName() string`

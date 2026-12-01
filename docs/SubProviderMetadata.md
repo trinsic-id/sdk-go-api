@@ -7,8 +7,9 @@ Name | Type | Description | Notes
 **Id** | **string** | The ID of the sub-provider.              This cannot be used as a standalone Provider ID when creating a Session. It must be passed in via the Provider-specific input. | 
 **Name** | **string** | The name of the sub-provider | 
 **Subtext** | **string** | The Provider&#39;s subtext recommended to be shown next to the name.              This is flavor text, not a full, human-readable description of the provider. | 
-**LogoUrl** | **string** | A URL pointing to the logo on Trinsic&#39;s CDN.              It may be a PNG, JPG, or SVG image. | 
-**DarkModeLogoUrl** | Pointer to **NullableString** | An optional URL pointing to a dark mode logo on Trinsic&#39;s CDN.              It may be a PNG, JPG, or SVG image. If omitted, use LogoUrl in dark mode. | [optional] 
+**AppLogoUrl** | **string** | The URL of the sub-provider&#39;s app logo. The filename extension identifies the image format. | [readonly] 
+**LightLogoUrl** | **string** | The URL of the sub-provider&#39;s logo for light surfaces. The filename extension identifies the image format. | [readonly] 
+**DarkLogoUrl** | **string** | The URL of the sub-provider&#39;s logo for dark surfaces. The filename extension identifies the image format. | [readonly] 
 
 ## Methods
 
@@ -86,61 +87,66 @@ and a boolean to check if the value has been set.
 SetSubtext sets Subtext field to given value.
 
 
-### GetLogoUrl
+### GetAppLogoUrl
 
-`func (o *SubProviderMetadata) GetLogoUrl() string`
+`func (o *SubProviderMetadata) GetAppLogoUrl() string`
 
-GetLogoUrl returns the LogoUrl field if non-nil, zero value otherwise.
+GetAppLogoUrl returns the AppLogoUrl field if non-nil, zero value otherwise.
 
-### GetLogoUrlOk
+### GetAppLogoUrlOk
 
-`func (o *SubProviderMetadata) GetLogoUrlOk() (*string, bool)`
+`func (o *SubProviderMetadata) GetAppLogoUrlOk() (*string, bool)`
 
-GetLogoUrlOk returns a tuple with the LogoUrl field if it's non-nil, zero value otherwise
+GetAppLogoUrlOk returns a tuple with the AppLogoUrl field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetLogoUrl
+### SetAppLogoUrl
 
-`func (o *SubProviderMetadata) SetLogoUrl(v string)`
+`func (o *SubProviderMetadata) SetAppLogoUrl(v string)`
 
-SetLogoUrl sets LogoUrl field to given value.
+SetAppLogoUrl sets AppLogoUrl field to given value.
 
 
-### GetDarkModeLogoUrl
+### GetLightLogoUrl
 
-`func (o *SubProviderMetadata) GetDarkModeLogoUrl() string`
+`func (o *SubProviderMetadata) GetLightLogoUrl() string`
 
-GetDarkModeLogoUrl returns the DarkModeLogoUrl field if non-nil, zero value otherwise.
+GetLightLogoUrl returns the LightLogoUrl field if non-nil, zero value otherwise.
 
-### GetDarkModeLogoUrlOk
+### GetLightLogoUrlOk
 
-`func (o *SubProviderMetadata) GetDarkModeLogoUrlOk() (*string, bool)`
+`func (o *SubProviderMetadata) GetLightLogoUrlOk() (*string, bool)`
 
-GetDarkModeLogoUrlOk returns a tuple with the DarkModeLogoUrl field if it's non-nil, zero value otherwise
+GetLightLogoUrlOk returns a tuple with the LightLogoUrl field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetDarkModeLogoUrl
+### SetLightLogoUrl
 
-`func (o *SubProviderMetadata) SetDarkModeLogoUrl(v string)`
+`func (o *SubProviderMetadata) SetLightLogoUrl(v string)`
 
-SetDarkModeLogoUrl sets DarkModeLogoUrl field to given value.
+SetLightLogoUrl sets LightLogoUrl field to given value.
 
-### HasDarkModeLogoUrl
 
-`func (o *SubProviderMetadata) HasDarkModeLogoUrl() bool`
+### GetDarkLogoUrl
 
-HasDarkModeLogoUrl returns a boolean if a field has been set.
+`func (o *SubProviderMetadata) GetDarkLogoUrl() string`
 
-### SetDarkModeLogoUrlNil
+GetDarkLogoUrl returns the DarkLogoUrl field if non-nil, zero value otherwise.
 
-`func (o *SubProviderMetadata) SetDarkModeLogoUrlNil(b bool)`
+### GetDarkLogoUrlOk
 
- SetDarkModeLogoUrlNil sets the value for DarkModeLogoUrl to be an explicit nil
+`func (o *SubProviderMetadata) GetDarkLogoUrlOk() (*string, bool)`
 
-### UnsetDarkModeLogoUrl
-`func (o *SubProviderMetadata) UnsetDarkModeLogoUrl()`
+GetDarkLogoUrlOk returns a tuple with the DarkLogoUrl field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
 
-UnsetDarkModeLogoUrl ensures that no value is present for DarkModeLogoUrl, not even an explicit nil
+### SetDarkLogoUrl
+
+`func (o *SubProviderMetadata) SetDarkLogoUrl(v string)`
+
+SetDarkLogoUrl sets DarkLogoUrl field to given value.
+
+
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

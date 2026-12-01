@@ -21,6 +21,8 @@ var _ MappedNullable = &SouthAfricaNidLookup2ProviderOutput{}
 type SouthAfricaNidLookup2ProviderOutput struct {
 	// Require field names in literals created outside this package.
 	_ struct{}
+	// Country of the identity registry, as an ISO 3166-1 alpha-2 code.
+	IssuingCountry NullableString `json:"issuingCountry,omitempty"`
 	// The South African National Identity Number (13 digits).              Issued for life by the Department of Home Affairs (DHA) and stored in the HANIS (Home Affairs National Identification System) database. The same number is mandatory for banking, employment, taxation, and voting, and is printed on both the legacy green ID book and the Smart ID Card (rolled out from 2013 onward).              Format: - YYMMDD G(4) C A Z - YYMMDD is the date of birth - G(4) is the gender code (below 5000 female, 5000 or above male) - C is the citizenship indicator (0 citizen, 1 permanent resident) - A is reserved (it had a politically sensitive meaning in the past, but is currently   semantically meaningless) - Z is a Luhn check digit
 	NationalIdNumber NullableString `json:"nationalIdNumber,omitempty"`
 	// Citizenship status of the individual.              Possible values: - Citizen - PermanentResident - Refugee
@@ -52,6 +54,48 @@ type _SouthAfricaNidLookup2ProviderOutput SouthAfricaNidLookup2ProviderOutput
 func NewSouthAfricaNidLookup2ProviderOutputWithDefaults() *SouthAfricaNidLookup2ProviderOutput {
 	this := SouthAfricaNidLookup2ProviderOutput{}
 	return &this
+}
+
+// GetIssuingCountry returns the IssuingCountry field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *SouthAfricaNidLookup2ProviderOutput) GetIssuingCountry() string {
+	if o == nil || IsNil(o.IssuingCountry.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.IssuingCountry.Get()
+}
+
+// GetIssuingCountryOk returns a tuple with the IssuingCountry field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *SouthAfricaNidLookup2ProviderOutput) GetIssuingCountryOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.IssuingCountry.Get(), o.IssuingCountry.IsSet()
+}
+
+// HasIssuingCountry returns a boolean if a field has been set.
+func (o *SouthAfricaNidLookup2ProviderOutput) HasIssuingCountry() bool {
+	if o != nil && o.IssuingCountry.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetIssuingCountry gets a reference to the given NullableString and assigns it to the IssuingCountry field.
+func (o *SouthAfricaNidLookup2ProviderOutput) SetIssuingCountry(v string) {
+	o.IssuingCountry.Set(&v)
+}
+// SetIssuingCountryNil sets the value for IssuingCountry to be an explicit nil
+func (o *SouthAfricaNidLookup2ProviderOutput) SetIssuingCountryNil() {
+	o.IssuingCountry.Set(nil)
+}
+
+// UnsetIssuingCountry ensures that no value is present for IssuingCountry, not even an explicit nil
+func (o *SouthAfricaNidLookup2ProviderOutput) UnsetIssuingCountry() {
+	o.IssuingCountry.Unset()
 }
 
 // GetNationalIdNumber returns the NationalIdNumber field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -484,6 +528,9 @@ func (o SouthAfricaNidLookup2ProviderOutput) MarshalJSON() ([]byte, error) {
 
 func (o SouthAfricaNidLookup2ProviderOutput) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if o.IssuingCountry.IsSet() {
+		toSerialize["issuingCountry"] = o.IssuingCountry.Get()
+	}
 	if o.NationalIdNumber.IsSet() {
 		toSerialize["nationalIdNumber"] = o.NationalIdNumber.Get()
 	}
@@ -536,6 +583,7 @@ func (o *SouthAfricaNidLookup2ProviderOutput) UnmarshalJSON(data []byte) (err er
 	additionalProperties := make(map[string]interface{})
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "issuingCountry")
 		delete(additionalProperties, "nationalIdNumber")
 		delete(additionalProperties, "citizenshipStatus")
 		delete(additionalProperties, "firstName")

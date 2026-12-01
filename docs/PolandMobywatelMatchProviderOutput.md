@@ -4,6 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**IsMatchForUploadedSelfie** | Pointer to **NullableBool** | Whether the uploaded selfie matches the wallet portrait. | [optional] 
+**ImageAuthenticity** | Pointer to **NullableBool** | Combined result of the portrait similarity, forbidden-face, and single-face checks. | [optional] 
 **GivenName** | Pointer to **NullableString** | Given name as provided by the individual. | [optional] 
 **FamilyName** | Pointer to **NullableString** | Current legal family name (nazwisko) as provided by the individual.              In Poland the current legal family name (nazwisko) is a separate concept from your birth family name (nazwisko rodowe). They often match, but they can differ after marriage, adoption, or a court-ordered change. | [optional] 
 **Nationality** | Pointer to **NullableString** | Nationality as provided by the individual.              This is not necessarily the same as the raw input that was provided. This is the normalized value, which was used to match against the individual&#39;s mObywatel wallet.              Format: - 3-letter ISO 3166-1 alpha-3 code (e.g. POL) | [optional] 
@@ -41,6 +43,76 @@ NewPolandMobywatelMatchProviderOutputWithDefaults instantiates a new PolandMobyw
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
 
+### GetIsMatchForUploadedSelfie
+
+`func (o *PolandMobywatelMatchProviderOutput) GetIsMatchForUploadedSelfie() bool`
+
+GetIsMatchForUploadedSelfie returns the IsMatchForUploadedSelfie field if non-nil, zero value otherwise.
+
+### GetIsMatchForUploadedSelfieOk
+
+`func (o *PolandMobywatelMatchProviderOutput) GetIsMatchForUploadedSelfieOk() (*bool, bool)`
+
+GetIsMatchForUploadedSelfieOk returns a tuple with the IsMatchForUploadedSelfie field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetIsMatchForUploadedSelfie
+
+`func (o *PolandMobywatelMatchProviderOutput) SetIsMatchForUploadedSelfie(v bool)`
+
+SetIsMatchForUploadedSelfie sets IsMatchForUploadedSelfie field to given value.
+
+### HasIsMatchForUploadedSelfie
+
+`func (o *PolandMobywatelMatchProviderOutput) HasIsMatchForUploadedSelfie() bool`
+
+HasIsMatchForUploadedSelfie returns a boolean if a field has been set.
+
+### SetIsMatchForUploadedSelfieNil
+
+`func (o *PolandMobywatelMatchProviderOutput) SetIsMatchForUploadedSelfieNil(b bool)`
+
+ SetIsMatchForUploadedSelfieNil sets the value for IsMatchForUploadedSelfie to be an explicit nil
+
+### UnsetIsMatchForUploadedSelfie
+`func (o *PolandMobywatelMatchProviderOutput) UnsetIsMatchForUploadedSelfie()`
+
+UnsetIsMatchForUploadedSelfie ensures that no value is present for IsMatchForUploadedSelfie, not even an explicit nil
+### GetImageAuthenticity
+
+`func (o *PolandMobywatelMatchProviderOutput) GetImageAuthenticity() bool`
+
+GetImageAuthenticity returns the ImageAuthenticity field if non-nil, zero value otherwise.
+
+### GetImageAuthenticityOk
+
+`func (o *PolandMobywatelMatchProviderOutput) GetImageAuthenticityOk() (*bool, bool)`
+
+GetImageAuthenticityOk returns a tuple with the ImageAuthenticity field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetImageAuthenticity
+
+`func (o *PolandMobywatelMatchProviderOutput) SetImageAuthenticity(v bool)`
+
+SetImageAuthenticity sets ImageAuthenticity field to given value.
+
+### HasImageAuthenticity
+
+`func (o *PolandMobywatelMatchProviderOutput) HasImageAuthenticity() bool`
+
+HasImageAuthenticity returns a boolean if a field has been set.
+
+### SetImageAuthenticityNil
+
+`func (o *PolandMobywatelMatchProviderOutput) SetImageAuthenticityNil(b bool)`
+
+ SetImageAuthenticityNil sets the value for ImageAuthenticity to be an explicit nil
+
+### UnsetImageAuthenticity
+`func (o *PolandMobywatelMatchProviderOutput) UnsetImageAuthenticity()`
+
+UnsetImageAuthenticity ensures that no value is present for ImageAuthenticity, not even an explicit nil
 ### GetGivenName
 
 `func (o *PolandMobywatelMatchProviderOutput) GetGivenName() string`

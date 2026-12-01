@@ -7,7 +7,9 @@ Name | Type | Description | Notes
 **Id** | **string** | The ID of the provider | [readonly] 
 **Name** | **string** | The friendly, human-readable name of the provider | [readonly] 
 **LocalizedDisplayNames** | Pointer to **map[string]string** | Localized display names for the Provider, if any, keyed by lowercase BCP 47 language codes (eg \&quot;fr\&quot;).              If a particular language code is not present, fall back to &#x60;name&#x60;.              This should not be confused for the list of languages the Provider officially supports. | [optional] [readonly] 
-**LogoUrl** | **string** | A URL pointing to the provider&#39;s logo | [readonly] 
+**AppLogoUrl** | **string** | The URL of the provider&#39;s app logo. The filename extension identifies the image format. | 
+**LightLogoUrl** | **string** | The URL of the provider&#39;s logo for light surfaces. The filename extension identifies the image format. | 
+**DarkLogoUrl** | **string** | The URL of the provider&#39;s logo for dark surfaces. The filename extension identifies the image format. | 
 **Subtext** | **string** | The Provider&#39;s subtext recommended to be shown next to the name.              This is flavor text, not a full, human-readable description of the provider. | [readonly] 
 **Health** | **string** | The current health status of the provider | [readonly] 
 **SubProviders** | Pointer to [**[]SubProviderMetadata**](SubProviderMetadata.md) | Metadata about the sub-providers which are available for this Provider.              For example, Italy&#39;s SPID is a Provider which aggregates access to multiple sub-providers. | [optional] 
@@ -106,24 +108,64 @@ HasLocalizedDisplayNames returns a boolean if a field has been set.
 `func (o *RecommendProviderInformation) UnsetLocalizedDisplayNames()`
 
 UnsetLocalizedDisplayNames ensures that no value is present for LocalizedDisplayNames, not even an explicit nil
-### GetLogoUrl
+### GetAppLogoUrl
 
-`func (o *RecommendProviderInformation) GetLogoUrl() string`
+`func (o *RecommendProviderInformation) GetAppLogoUrl() string`
 
-GetLogoUrl returns the LogoUrl field if non-nil, zero value otherwise.
+GetAppLogoUrl returns the AppLogoUrl field if non-nil, zero value otherwise.
 
-### GetLogoUrlOk
+### GetAppLogoUrlOk
 
-`func (o *RecommendProviderInformation) GetLogoUrlOk() (*string, bool)`
+`func (o *RecommendProviderInformation) GetAppLogoUrlOk() (*string, bool)`
 
-GetLogoUrlOk returns a tuple with the LogoUrl field if it's non-nil, zero value otherwise
+GetAppLogoUrlOk returns a tuple with the AppLogoUrl field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetLogoUrl
+### SetAppLogoUrl
 
-`func (o *RecommendProviderInformation) SetLogoUrl(v string)`
+`func (o *RecommendProviderInformation) SetAppLogoUrl(v string)`
 
-SetLogoUrl sets LogoUrl field to given value.
+SetAppLogoUrl sets AppLogoUrl field to given value.
+
+
+### GetLightLogoUrl
+
+`func (o *RecommendProviderInformation) GetLightLogoUrl() string`
+
+GetLightLogoUrl returns the LightLogoUrl field if non-nil, zero value otherwise.
+
+### GetLightLogoUrlOk
+
+`func (o *RecommendProviderInformation) GetLightLogoUrlOk() (*string, bool)`
+
+GetLightLogoUrlOk returns a tuple with the LightLogoUrl field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetLightLogoUrl
+
+`func (o *RecommendProviderInformation) SetLightLogoUrl(v string)`
+
+SetLightLogoUrl sets LightLogoUrl field to given value.
+
+
+### GetDarkLogoUrl
+
+`func (o *RecommendProviderInformation) GetDarkLogoUrl() string`
+
+GetDarkLogoUrl returns the DarkLogoUrl field if non-nil, zero value otherwise.
+
+### GetDarkLogoUrlOk
+
+`func (o *RecommendProviderInformation) GetDarkLogoUrlOk() (*string, bool)`
+
+GetDarkLogoUrlOk returns a tuple with the DarkLogoUrl field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetDarkLogoUrl
+
+`func (o *RecommendProviderInformation) SetDarkLogoUrl(v string)`
+
+SetDarkLogoUrl sets DarkLogoUrl field to given value.
 
 
 ### GetSubtext

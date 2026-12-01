@@ -10,20 +10,14 @@ Name | Type | Description | Notes
 **Evrotrust** | Pointer to [**NullableEvrotrustInput**](EvrotrustInput.md) | Input for the &#x60;evrotrust&#x60; provider | [optional] 
 **IndonesiaDukcapilMatch** | Pointer to [**NullableIndonesiaDukcapilMatchInput**](IndonesiaDukcapilMatchInput.md) | Input for the &#x60;indonesia-dukcapil-match&#x60; provider | [optional] 
 **MexicoCurpLookup** | Pointer to [**NullableMexicoCurpInput**](MexicoCurpInput.md) | Input for the &#x60;mexico-curp-lookup&#x60; provider | [optional] 
-**SouthAfricaNidLookup** | Pointer to [**NullableSouthAfricaNidInput**](SouthAfricaNidInput.md) | Input for the &#x60;south-africa-nid-lookup&#x60; provider | [optional] 
-**KenyaNidLookup** | Pointer to [**NullableKenyaNidInput**](KenyaNidInput.md) | Input for the &#x60;kenya-nid-lookup&#x60; provider | [optional] 
-**KenyaNidMatch2** | Pointer to [**NullableKenyaNidMatch2Input**](KenyaNidMatch2Input.md) | Input for the &#x60;kenya-nid-match-2&#x60; provider | [optional] 
 **KenyaNidLookup2** | Pointer to [**NullableKenyaNidLookup2Input**](KenyaNidLookup2Input.md) | Input for the &#x60;kenya-nid-lookup-2&#x60; provider | [optional] 
 **SouthAfricaNidLookup2** | Pointer to [**NullableSouthAfricaNidLookup2Input**](SouthAfricaNidLookup2Input.md) | Input for the &#x60;south-africa-nid-lookup-2&#x60; provider | [optional] 
-**SouthAfricaNidMatch2** | Pointer to [**NullableSouthAfricaNidMatch2Input**](SouthAfricaNidMatch2Input.md) | Input for the &#x60;south-africa-nid-match-2&#x60; provider | [optional] 
 **NigeriaNinLookup2** | Pointer to [**NullableNigeriaNinLookup2Input**](NigeriaNinLookup2Input.md) | Input for the &#x60;nigeria-nin-lookup-2&#x60; provider | [optional] 
 **NigeriaNinLookup3** | Pointer to [**NullableNigeriaNinLookup3Input**](NigeriaNinLookup3Input.md) | Input for the &#x60;nigeria-nin-lookup-3&#x60; provider | [optional] 
 **KenyaNidLookup3** | Pointer to [**NullableKenyaNidLookup3Input**](KenyaNidLookup3Input.md) | Input for the &#x60;kenya-nid-lookup-3&#x60; provider | [optional] 
 **CoteDivoireNidLookup2** | Pointer to [**NullableCoteDIvoireNidLookup2Input**](CoteDIvoireNidLookup2Input.md) | Input for the &#x60;cote-divoire-nid-lookup-2&#x60; provider | [optional] 
 **ZimbabweNidLookup2** | Pointer to [**NullableZimbabweNidLookup2Input**](ZimbabweNidLookup2Input.md) | Input for the &#x60;zimbabwe-nid-lookup-2&#x60; provider | [optional] 
-**NigeriaNinMatch2** | Pointer to [**NullableNigeriaNinMatch2Input**](NigeriaNinMatch2Input.md) | Input for the &#x60;nigeria-nin-match-2&#x60; provider | [optional] 
 **UgandaNidMatch2** | Pointer to [**NullableUgandaNidMatch2Input**](UgandaNidMatch2Input.md) | Input for the &#x60;uganda-nid-match-2&#x60; provider | [optional] 
-**NigeriaNinLookup** | Pointer to [**NullableNigeriaNinInput**](NigeriaNinInput.md) | Input for the &#x60;nigeria-nin-lookup&#x60; provider | [optional] 
 **IndiaDigilockerAadhaarMatch** | Pointer to [**NullableAadhaarInput**](AadhaarInput.md) | Input for the &#x60;india-digilocker-aadhaar-match&#x60; provider | [optional] 
 **IndiaPanLookup** | Pointer to [**NullableIndiaPanLookupInput**](IndiaPanLookupInput.md) | Input for the &#x60;india-pan-lookup&#x60; provider | [optional] 
 **KoreaTelcoMatch** | Pointer to [**NullableKoreaTelcoMatchInput**](KoreaTelcoMatchInput.md) | Input for the &#x60;korea-telco-match&#x60; provider | [optional] 
@@ -288,111 +282,6 @@ HasMexicoCurpLookup returns a boolean if a field has been set.
 `func (o *ProviderInput) UnsetMexicoCurpLookup()`
 
 UnsetMexicoCurpLookup ensures that no value is present for MexicoCurpLookup, not even an explicit nil
-### GetSouthAfricaNidLookup
-
-`func (o *ProviderInput) GetSouthAfricaNidLookup() SouthAfricaNidInput`
-
-GetSouthAfricaNidLookup returns the SouthAfricaNidLookup field if non-nil, zero value otherwise.
-
-### GetSouthAfricaNidLookupOk
-
-`func (o *ProviderInput) GetSouthAfricaNidLookupOk() (*SouthAfricaNidInput, bool)`
-
-GetSouthAfricaNidLookupOk returns a tuple with the SouthAfricaNidLookup field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetSouthAfricaNidLookup
-
-`func (o *ProviderInput) SetSouthAfricaNidLookup(v SouthAfricaNidInput)`
-
-SetSouthAfricaNidLookup sets SouthAfricaNidLookup field to given value.
-
-### HasSouthAfricaNidLookup
-
-`func (o *ProviderInput) HasSouthAfricaNidLookup() bool`
-
-HasSouthAfricaNidLookup returns a boolean if a field has been set.
-
-### SetSouthAfricaNidLookupNil
-
-`func (o *ProviderInput) SetSouthAfricaNidLookupNil(b bool)`
-
- SetSouthAfricaNidLookupNil sets the value for SouthAfricaNidLookup to be an explicit nil
-
-### UnsetSouthAfricaNidLookup
-`func (o *ProviderInput) UnsetSouthAfricaNidLookup()`
-
-UnsetSouthAfricaNidLookup ensures that no value is present for SouthAfricaNidLookup, not even an explicit nil
-### GetKenyaNidLookup
-
-`func (o *ProviderInput) GetKenyaNidLookup() KenyaNidInput`
-
-GetKenyaNidLookup returns the KenyaNidLookup field if non-nil, zero value otherwise.
-
-### GetKenyaNidLookupOk
-
-`func (o *ProviderInput) GetKenyaNidLookupOk() (*KenyaNidInput, bool)`
-
-GetKenyaNidLookupOk returns a tuple with the KenyaNidLookup field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetKenyaNidLookup
-
-`func (o *ProviderInput) SetKenyaNidLookup(v KenyaNidInput)`
-
-SetKenyaNidLookup sets KenyaNidLookup field to given value.
-
-### HasKenyaNidLookup
-
-`func (o *ProviderInput) HasKenyaNidLookup() bool`
-
-HasKenyaNidLookup returns a boolean if a field has been set.
-
-### SetKenyaNidLookupNil
-
-`func (o *ProviderInput) SetKenyaNidLookupNil(b bool)`
-
- SetKenyaNidLookupNil sets the value for KenyaNidLookup to be an explicit nil
-
-### UnsetKenyaNidLookup
-`func (o *ProviderInput) UnsetKenyaNidLookup()`
-
-UnsetKenyaNidLookup ensures that no value is present for KenyaNidLookup, not even an explicit nil
-### GetKenyaNidMatch2
-
-`func (o *ProviderInput) GetKenyaNidMatch2() KenyaNidMatch2Input`
-
-GetKenyaNidMatch2 returns the KenyaNidMatch2 field if non-nil, zero value otherwise.
-
-### GetKenyaNidMatch2Ok
-
-`func (o *ProviderInput) GetKenyaNidMatch2Ok() (*KenyaNidMatch2Input, bool)`
-
-GetKenyaNidMatch2Ok returns a tuple with the KenyaNidMatch2 field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetKenyaNidMatch2
-
-`func (o *ProviderInput) SetKenyaNidMatch2(v KenyaNidMatch2Input)`
-
-SetKenyaNidMatch2 sets KenyaNidMatch2 field to given value.
-
-### HasKenyaNidMatch2
-
-`func (o *ProviderInput) HasKenyaNidMatch2() bool`
-
-HasKenyaNidMatch2 returns a boolean if a field has been set.
-
-### SetKenyaNidMatch2Nil
-
-`func (o *ProviderInput) SetKenyaNidMatch2Nil(b bool)`
-
- SetKenyaNidMatch2Nil sets the value for KenyaNidMatch2 to be an explicit nil
-
-### UnsetKenyaNidMatch2
-`func (o *ProviderInput) UnsetKenyaNidMatch2()`
-
-UnsetKenyaNidMatch2 ensures that no value is present for KenyaNidMatch2, not even an explicit nil
 ### GetKenyaNidLookup2
 
 `func (o *ProviderInput) GetKenyaNidLookup2() KenyaNidLookup2Input`
@@ -463,41 +352,6 @@ HasSouthAfricaNidLookup2 returns a boolean if a field has been set.
 `func (o *ProviderInput) UnsetSouthAfricaNidLookup2()`
 
 UnsetSouthAfricaNidLookup2 ensures that no value is present for SouthAfricaNidLookup2, not even an explicit nil
-### GetSouthAfricaNidMatch2
-
-`func (o *ProviderInput) GetSouthAfricaNidMatch2() SouthAfricaNidMatch2Input`
-
-GetSouthAfricaNidMatch2 returns the SouthAfricaNidMatch2 field if non-nil, zero value otherwise.
-
-### GetSouthAfricaNidMatch2Ok
-
-`func (o *ProviderInput) GetSouthAfricaNidMatch2Ok() (*SouthAfricaNidMatch2Input, bool)`
-
-GetSouthAfricaNidMatch2Ok returns a tuple with the SouthAfricaNidMatch2 field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetSouthAfricaNidMatch2
-
-`func (o *ProviderInput) SetSouthAfricaNidMatch2(v SouthAfricaNidMatch2Input)`
-
-SetSouthAfricaNidMatch2 sets SouthAfricaNidMatch2 field to given value.
-
-### HasSouthAfricaNidMatch2
-
-`func (o *ProviderInput) HasSouthAfricaNidMatch2() bool`
-
-HasSouthAfricaNidMatch2 returns a boolean if a field has been set.
-
-### SetSouthAfricaNidMatch2Nil
-
-`func (o *ProviderInput) SetSouthAfricaNidMatch2Nil(b bool)`
-
- SetSouthAfricaNidMatch2Nil sets the value for SouthAfricaNidMatch2 to be an explicit nil
-
-### UnsetSouthAfricaNidMatch2
-`func (o *ProviderInput) UnsetSouthAfricaNidMatch2()`
-
-UnsetSouthAfricaNidMatch2 ensures that no value is present for SouthAfricaNidMatch2, not even an explicit nil
 ### GetNigeriaNinLookup2
 
 `func (o *ProviderInput) GetNigeriaNinLookup2() NigeriaNinLookup2Input`
@@ -673,41 +527,6 @@ HasZimbabweNidLookup2 returns a boolean if a field has been set.
 `func (o *ProviderInput) UnsetZimbabweNidLookup2()`
 
 UnsetZimbabweNidLookup2 ensures that no value is present for ZimbabweNidLookup2, not even an explicit nil
-### GetNigeriaNinMatch2
-
-`func (o *ProviderInput) GetNigeriaNinMatch2() NigeriaNinMatch2Input`
-
-GetNigeriaNinMatch2 returns the NigeriaNinMatch2 field if non-nil, zero value otherwise.
-
-### GetNigeriaNinMatch2Ok
-
-`func (o *ProviderInput) GetNigeriaNinMatch2Ok() (*NigeriaNinMatch2Input, bool)`
-
-GetNigeriaNinMatch2Ok returns a tuple with the NigeriaNinMatch2 field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetNigeriaNinMatch2
-
-`func (o *ProviderInput) SetNigeriaNinMatch2(v NigeriaNinMatch2Input)`
-
-SetNigeriaNinMatch2 sets NigeriaNinMatch2 field to given value.
-
-### HasNigeriaNinMatch2
-
-`func (o *ProviderInput) HasNigeriaNinMatch2() bool`
-
-HasNigeriaNinMatch2 returns a boolean if a field has been set.
-
-### SetNigeriaNinMatch2Nil
-
-`func (o *ProviderInput) SetNigeriaNinMatch2Nil(b bool)`
-
- SetNigeriaNinMatch2Nil sets the value for NigeriaNinMatch2 to be an explicit nil
-
-### UnsetNigeriaNinMatch2
-`func (o *ProviderInput) UnsetNigeriaNinMatch2()`
-
-UnsetNigeriaNinMatch2 ensures that no value is present for NigeriaNinMatch2, not even an explicit nil
 ### GetUgandaNidMatch2
 
 `func (o *ProviderInput) GetUgandaNidMatch2() UgandaNidMatch2Input`
@@ -743,41 +562,6 @@ HasUgandaNidMatch2 returns a boolean if a field has been set.
 `func (o *ProviderInput) UnsetUgandaNidMatch2()`
 
 UnsetUgandaNidMatch2 ensures that no value is present for UgandaNidMatch2, not even an explicit nil
-### GetNigeriaNinLookup
-
-`func (o *ProviderInput) GetNigeriaNinLookup() NigeriaNinInput`
-
-GetNigeriaNinLookup returns the NigeriaNinLookup field if non-nil, zero value otherwise.
-
-### GetNigeriaNinLookupOk
-
-`func (o *ProviderInput) GetNigeriaNinLookupOk() (*NigeriaNinInput, bool)`
-
-GetNigeriaNinLookupOk returns a tuple with the NigeriaNinLookup field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetNigeriaNinLookup
-
-`func (o *ProviderInput) SetNigeriaNinLookup(v NigeriaNinInput)`
-
-SetNigeriaNinLookup sets NigeriaNinLookup field to given value.
-
-### HasNigeriaNinLookup
-
-`func (o *ProviderInput) HasNigeriaNinLookup() bool`
-
-HasNigeriaNinLookup returns a boolean if a field has been set.
-
-### SetNigeriaNinLookupNil
-
-`func (o *ProviderInput) SetNigeriaNinLookupNil(b bool)`
-
- SetNigeriaNinLookupNil sets the value for NigeriaNinLookup to be an explicit nil
-
-### UnsetNigeriaNinLookup
-`func (o *ProviderInput) UnsetNigeriaNinLookup()`
-
-UnsetNigeriaNinLookup ensures that no value is present for NigeriaNinLookup, not even an explicit nil
 ### GetIndiaDigilockerAadhaarMatch
 
 `func (o *ProviderInput) GetIndiaDigilockerAadhaarMatch() AadhaarInput`

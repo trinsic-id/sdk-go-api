@@ -21,6 +21,10 @@ var _ MappedNullable = &BrazilCnhProviderOutput{}
 type BrazilCnhProviderOutput struct {
 	// Require field names in literals created outside this package.
 	_ struct{}
+	// The most recent issue date decoded from the CNH QR code, in YYYY-MM-DD format.
+	LastIssueDate NullableString `json:"lastIssueDate,omitempty"`
+	// The expiration date decoded from the CNH QR code, in YYYY-MM-DD format.
+	ExpirationDate NullableString `json:"expirationDate,omitempty"`
 	// The individual's CPF number.              A CPF (Cadastro de Pessoas Físicas) is the Brazilian individual taxpayer identification number for residents and foreigners. It is an 11-digit number managed by the Federal Revenue Service, the last 2 digits are check digits, calculated based on the first 9 digits. The 9th digit indicates the fiscal region responsible for the registration,
 	CpfNumber NullableString `json:"cpfNumber,omitempty"`
 	// Full name decoded from the CNH QR Code and whether it matched the government database.
@@ -66,6 +70,90 @@ type _BrazilCnhProviderOutput BrazilCnhProviderOutput
 func NewBrazilCnhProviderOutputWithDefaults() *BrazilCnhProviderOutput {
 	this := BrazilCnhProviderOutput{}
 	return &this
+}
+
+// GetLastIssueDate returns the LastIssueDate field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *BrazilCnhProviderOutput) GetLastIssueDate() string {
+	if o == nil || IsNil(o.LastIssueDate.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.LastIssueDate.Get()
+}
+
+// GetLastIssueDateOk returns a tuple with the LastIssueDate field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *BrazilCnhProviderOutput) GetLastIssueDateOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.LastIssueDate.Get(), o.LastIssueDate.IsSet()
+}
+
+// HasLastIssueDate returns a boolean if a field has been set.
+func (o *BrazilCnhProviderOutput) HasLastIssueDate() bool {
+	if o != nil && o.LastIssueDate.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetLastIssueDate gets a reference to the given NullableString and assigns it to the LastIssueDate field.
+func (o *BrazilCnhProviderOutput) SetLastIssueDate(v string) {
+	o.LastIssueDate.Set(&v)
+}
+// SetLastIssueDateNil sets the value for LastIssueDate to be an explicit nil
+func (o *BrazilCnhProviderOutput) SetLastIssueDateNil() {
+	o.LastIssueDate.Set(nil)
+}
+
+// UnsetLastIssueDate ensures that no value is present for LastIssueDate, not even an explicit nil
+func (o *BrazilCnhProviderOutput) UnsetLastIssueDate() {
+	o.LastIssueDate.Unset()
+}
+
+// GetExpirationDate returns the ExpirationDate field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *BrazilCnhProviderOutput) GetExpirationDate() string {
+	if o == nil || IsNil(o.ExpirationDate.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.ExpirationDate.Get()
+}
+
+// GetExpirationDateOk returns a tuple with the ExpirationDate field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *BrazilCnhProviderOutput) GetExpirationDateOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.ExpirationDate.Get(), o.ExpirationDate.IsSet()
+}
+
+// HasExpirationDate returns a boolean if a field has been set.
+func (o *BrazilCnhProviderOutput) HasExpirationDate() bool {
+	if o != nil && o.ExpirationDate.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetExpirationDate gets a reference to the given NullableString and assigns it to the ExpirationDate field.
+func (o *BrazilCnhProviderOutput) SetExpirationDate(v string) {
+	o.ExpirationDate.Set(&v)
+}
+// SetExpirationDateNil sets the value for ExpirationDate to be an explicit nil
+func (o *BrazilCnhProviderOutput) SetExpirationDateNil() {
+	o.ExpirationDate.Set(nil)
+}
+
+// UnsetExpirationDate ensures that no value is present for ExpirationDate, not even an explicit nil
+func (o *BrazilCnhProviderOutput) UnsetExpirationDate() {
+	o.ExpirationDate.Unset()
 }
 
 // GetCpfNumber returns the CpfNumber field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -792,6 +880,12 @@ func (o BrazilCnhProviderOutput) MarshalJSON() ([]byte, error) {
 
 func (o BrazilCnhProviderOutput) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if o.LastIssueDate.IsSet() {
+		toSerialize["lastIssueDate"] = o.LastIssueDate.Get()
+	}
+	if o.ExpirationDate.IsSet() {
+		toSerialize["expirationDate"] = o.ExpirationDate.Get()
+	}
 	if o.CpfNumber.IsSet() {
 		toSerialize["cpfNumber"] = o.CpfNumber.Get()
 	}
@@ -865,6 +959,8 @@ func (o *BrazilCnhProviderOutput) UnmarshalJSON(data []byte) (err error) {
 	additionalProperties := make(map[string]interface{})
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "lastIssueDate")
+		delete(additionalProperties, "expirationDate")
 		delete(additionalProperties, "cpfNumber")
 		delete(additionalProperties, "fullName")
 		delete(additionalProperties, "fullNameSimilarity")

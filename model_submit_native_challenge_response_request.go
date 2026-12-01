@@ -24,7 +24,7 @@ type SubmitNativeChallengeResponseRequest struct {
 	_ struct{}
 	// The Results Access Key for the Session in question
 	ResultsAccessKey string `json:"resultsAccessKey"`
-	// The response token retrieved from a Trinsic UI SDK's performMdlExchange() call.
+	// The response token retrieved from a Trinsic UI SDK's performNativeChallenge() call.
 	ResponseToken string `json:"responseToken"`
 	AdditionalProperties map[string]interface{}
 }

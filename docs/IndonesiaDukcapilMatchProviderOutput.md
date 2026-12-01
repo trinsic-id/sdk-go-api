@@ -4,6 +4,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**Liveness** | Pointer to **NullableFloat64** | Liveness probability, from 0 to 1; omitted when biometrics were not performed. | [optional] 
+**FaceMatch** | Pointer to **NullableFloat64** | Face match probability, from 0 to 1; omitted when biometrics were not performed. | [optional] 
+**ImageAuthenticity** | Pointer to **NullableFloat64** | Image authenticity probability, from 0 to 1; omitted when biometrics were not performed. | [optional] 
 **NationalIdNumber** | Pointer to [**NullableIndonesiaDukcapilMatchNationalIdNumberField**](IndonesiaDukcapilMatchNationalIdNumberField.md) | NIK submitted for this Dukcapil match and the assessment result returned for that value. | [optional] 
 **FullName** | Pointer to [**NullableIndonesiaDukcapilMatchFullNameField**](IndonesiaDukcapilMatchFullNameField.md) | Full name submitted for this Dukcapil match and the assessment result returned for that value. | [optional] 
 **DateOfBirth** | Pointer to [**NullableIndonesiaDukcapilMatchDateOfBirthField**](IndonesiaDukcapilMatchDateOfBirthField.md) | Date of birth submitted for this Dukcapil match and the assessment result returned for that value. | [optional] 
@@ -32,6 +35,111 @@ NewIndonesiaDukcapilMatchProviderOutputWithDefaults instantiates a new Indonesia
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
 
+### GetLiveness
+
+`func (o *IndonesiaDukcapilMatchProviderOutput) GetLiveness() float64`
+
+GetLiveness returns the Liveness field if non-nil, zero value otherwise.
+
+### GetLivenessOk
+
+`func (o *IndonesiaDukcapilMatchProviderOutput) GetLivenessOk() (*float64, bool)`
+
+GetLivenessOk returns a tuple with the Liveness field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetLiveness
+
+`func (o *IndonesiaDukcapilMatchProviderOutput) SetLiveness(v float64)`
+
+SetLiveness sets Liveness field to given value.
+
+### HasLiveness
+
+`func (o *IndonesiaDukcapilMatchProviderOutput) HasLiveness() bool`
+
+HasLiveness returns a boolean if a field has been set.
+
+### SetLivenessNil
+
+`func (o *IndonesiaDukcapilMatchProviderOutput) SetLivenessNil(b bool)`
+
+ SetLivenessNil sets the value for Liveness to be an explicit nil
+
+### UnsetLiveness
+`func (o *IndonesiaDukcapilMatchProviderOutput) UnsetLiveness()`
+
+UnsetLiveness ensures that no value is present for Liveness, not even an explicit nil
+### GetFaceMatch
+
+`func (o *IndonesiaDukcapilMatchProviderOutput) GetFaceMatch() float64`
+
+GetFaceMatch returns the FaceMatch field if non-nil, zero value otherwise.
+
+### GetFaceMatchOk
+
+`func (o *IndonesiaDukcapilMatchProviderOutput) GetFaceMatchOk() (*float64, bool)`
+
+GetFaceMatchOk returns a tuple with the FaceMatch field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetFaceMatch
+
+`func (o *IndonesiaDukcapilMatchProviderOutput) SetFaceMatch(v float64)`
+
+SetFaceMatch sets FaceMatch field to given value.
+
+### HasFaceMatch
+
+`func (o *IndonesiaDukcapilMatchProviderOutput) HasFaceMatch() bool`
+
+HasFaceMatch returns a boolean if a field has been set.
+
+### SetFaceMatchNil
+
+`func (o *IndonesiaDukcapilMatchProviderOutput) SetFaceMatchNil(b bool)`
+
+ SetFaceMatchNil sets the value for FaceMatch to be an explicit nil
+
+### UnsetFaceMatch
+`func (o *IndonesiaDukcapilMatchProviderOutput) UnsetFaceMatch()`
+
+UnsetFaceMatch ensures that no value is present for FaceMatch, not even an explicit nil
+### GetImageAuthenticity
+
+`func (o *IndonesiaDukcapilMatchProviderOutput) GetImageAuthenticity() float64`
+
+GetImageAuthenticity returns the ImageAuthenticity field if non-nil, zero value otherwise.
+
+### GetImageAuthenticityOk
+
+`func (o *IndonesiaDukcapilMatchProviderOutput) GetImageAuthenticityOk() (*float64, bool)`
+
+GetImageAuthenticityOk returns a tuple with the ImageAuthenticity field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetImageAuthenticity
+
+`func (o *IndonesiaDukcapilMatchProviderOutput) SetImageAuthenticity(v float64)`
+
+SetImageAuthenticity sets ImageAuthenticity field to given value.
+
+### HasImageAuthenticity
+
+`func (o *IndonesiaDukcapilMatchProviderOutput) HasImageAuthenticity() bool`
+
+HasImageAuthenticity returns a boolean if a field has been set.
+
+### SetImageAuthenticityNil
+
+`func (o *IndonesiaDukcapilMatchProviderOutput) SetImageAuthenticityNil(b bool)`
+
+ SetImageAuthenticityNil sets the value for ImageAuthenticity to be an explicit nil
+
+### UnsetImageAuthenticity
+`func (o *IndonesiaDukcapilMatchProviderOutput) UnsetImageAuthenticity()`
+
+UnsetImageAuthenticity ensures that no value is present for ImageAuthenticity, not even an explicit nil
 ### GetNationalIdNumber
 
 `func (o *IndonesiaDukcapilMatchProviderOutput) GetNationalIdNumber() IndonesiaDukcapilMatchNationalIdNumberField`

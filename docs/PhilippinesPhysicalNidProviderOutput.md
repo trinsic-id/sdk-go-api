@@ -13,6 +13,8 @@ Name | Type | Description | Notes
 **Sex** | Pointer to **NullableString** | The sex of the individual.              Possible values: - Male - Female | [optional] 
 **PlaceOfBirth** | Pointer to **NullableString** | The place of birth of the individual as recorded on the PhilSys credential. | [optional] 
 **DocumentIssueDate** | Pointer to **NullableString** | The date the document was issued. | [optional] 
+**DocumentNumber** | Pointer to **NullableString** | The document number of the digital National ID. | [optional] 
+**IssuingAuthority** | Pointer to **NullableString** | The issuing authority of the document. | [optional] 
 
 ## Methods
 
@@ -345,6 +347,76 @@ HasDocumentIssueDate returns a boolean if a field has been set.
 `func (o *PhilippinesPhysicalNidProviderOutput) UnsetDocumentIssueDate()`
 
 UnsetDocumentIssueDate ensures that no value is present for DocumentIssueDate, not even an explicit nil
+### GetDocumentNumber
+
+`func (o *PhilippinesPhysicalNidProviderOutput) GetDocumentNumber() string`
+
+GetDocumentNumber returns the DocumentNumber field if non-nil, zero value otherwise.
+
+### GetDocumentNumberOk
+
+`func (o *PhilippinesPhysicalNidProviderOutput) GetDocumentNumberOk() (*string, bool)`
+
+GetDocumentNumberOk returns a tuple with the DocumentNumber field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetDocumentNumber
+
+`func (o *PhilippinesPhysicalNidProviderOutput) SetDocumentNumber(v string)`
+
+SetDocumentNumber sets DocumentNumber field to given value.
+
+### HasDocumentNumber
+
+`func (o *PhilippinesPhysicalNidProviderOutput) HasDocumentNumber() bool`
+
+HasDocumentNumber returns a boolean if a field has been set.
+
+### SetDocumentNumberNil
+
+`func (o *PhilippinesPhysicalNidProviderOutput) SetDocumentNumberNil(b bool)`
+
+ SetDocumentNumberNil sets the value for DocumentNumber to be an explicit nil
+
+### UnsetDocumentNumber
+`func (o *PhilippinesPhysicalNidProviderOutput) UnsetDocumentNumber()`
+
+UnsetDocumentNumber ensures that no value is present for DocumentNumber, not even an explicit nil
+### GetIssuingAuthority
+
+`func (o *PhilippinesPhysicalNidProviderOutput) GetIssuingAuthority() string`
+
+GetIssuingAuthority returns the IssuingAuthority field if non-nil, zero value otherwise.
+
+### GetIssuingAuthorityOk
+
+`func (o *PhilippinesPhysicalNidProviderOutput) GetIssuingAuthorityOk() (*string, bool)`
+
+GetIssuingAuthorityOk returns a tuple with the IssuingAuthority field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetIssuingAuthority
+
+`func (o *PhilippinesPhysicalNidProviderOutput) SetIssuingAuthority(v string)`
+
+SetIssuingAuthority sets IssuingAuthority field to given value.
+
+### HasIssuingAuthority
+
+`func (o *PhilippinesPhysicalNidProviderOutput) HasIssuingAuthority() bool`
+
+HasIssuingAuthority returns a boolean if a field has been set.
+
+### SetIssuingAuthorityNil
+
+`func (o *PhilippinesPhysicalNidProviderOutput) SetIssuingAuthorityNil(b bool)`
+
+ SetIssuingAuthorityNil sets the value for IssuingAuthority to be an explicit nil
+
+### UnsetIssuingAuthority
+`func (o *PhilippinesPhysicalNidProviderOutput) UnsetIssuingAuthority()`
+
+UnsetIssuingAuthority ensures that no value is present for IssuingAuthority, not even an explicit nil
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

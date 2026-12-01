@@ -21,6 +21,10 @@ var _ MappedNullable = &KenyaNidLookup2ProviderOutput{}
 type KenyaNidLookup2ProviderOutput struct {
 	// Require field names in literals created outside this package.
 	_ struct{}
+	// Country of the identity registry, as an ISO 3166-1 alpha-2 code.
+	IssuingCountry NullableString `json:"issuingCountry,omitempty"`
+	// Full name returned by the identity registry.
+	FullName NullableString `json:"fullName,omitempty"`
 	// The first name (given name) of the ID holder as recorded in IPRS.
 	FirstName NullableString `json:"firstName,omitempty"`
 	// The surname (family name) of the ID holder as recorded in IPRS.
@@ -54,6 +58,90 @@ type _KenyaNidLookup2ProviderOutput KenyaNidLookup2ProviderOutput
 func NewKenyaNidLookup2ProviderOutputWithDefaults() *KenyaNidLookup2ProviderOutput {
 	this := KenyaNidLookup2ProviderOutput{}
 	return &this
+}
+
+// GetIssuingCountry returns the IssuingCountry field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *KenyaNidLookup2ProviderOutput) GetIssuingCountry() string {
+	if o == nil || IsNil(o.IssuingCountry.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.IssuingCountry.Get()
+}
+
+// GetIssuingCountryOk returns a tuple with the IssuingCountry field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *KenyaNidLookup2ProviderOutput) GetIssuingCountryOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.IssuingCountry.Get(), o.IssuingCountry.IsSet()
+}
+
+// HasIssuingCountry returns a boolean if a field has been set.
+func (o *KenyaNidLookup2ProviderOutput) HasIssuingCountry() bool {
+	if o != nil && o.IssuingCountry.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetIssuingCountry gets a reference to the given NullableString and assigns it to the IssuingCountry field.
+func (o *KenyaNidLookup2ProviderOutput) SetIssuingCountry(v string) {
+	o.IssuingCountry.Set(&v)
+}
+// SetIssuingCountryNil sets the value for IssuingCountry to be an explicit nil
+func (o *KenyaNidLookup2ProviderOutput) SetIssuingCountryNil() {
+	o.IssuingCountry.Set(nil)
+}
+
+// UnsetIssuingCountry ensures that no value is present for IssuingCountry, not even an explicit nil
+func (o *KenyaNidLookup2ProviderOutput) UnsetIssuingCountry() {
+	o.IssuingCountry.Unset()
+}
+
+// GetFullName returns the FullName field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *KenyaNidLookup2ProviderOutput) GetFullName() string {
+	if o == nil || IsNil(o.FullName.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.FullName.Get()
+}
+
+// GetFullNameOk returns a tuple with the FullName field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *KenyaNidLookup2ProviderOutput) GetFullNameOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.FullName.Get(), o.FullName.IsSet()
+}
+
+// HasFullName returns a boolean if a field has been set.
+func (o *KenyaNidLookup2ProviderOutput) HasFullName() bool {
+	if o != nil && o.FullName.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetFullName gets a reference to the given NullableString and assigns it to the FullName field.
+func (o *KenyaNidLookup2ProviderOutput) SetFullName(v string) {
+	o.FullName.Set(&v)
+}
+// SetFullNameNil sets the value for FullName to be an explicit nil
+func (o *KenyaNidLookup2ProviderOutput) SetFullNameNil() {
+	o.FullName.Set(nil)
+}
+
+// UnsetFullName ensures that no value is present for FullName, not even an explicit nil
+func (o *KenyaNidLookup2ProviderOutput) UnsetFullName() {
+	o.FullName.Unset()
 }
 
 // GetFirstName returns the FirstName field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -528,6 +616,12 @@ func (o KenyaNidLookup2ProviderOutput) MarshalJSON() ([]byte, error) {
 
 func (o KenyaNidLookup2ProviderOutput) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if o.IssuingCountry.IsSet() {
+		toSerialize["issuingCountry"] = o.IssuingCountry.Get()
+	}
+	if o.FullName.IsSet() {
+		toSerialize["fullName"] = o.FullName.Get()
+	}
 	if o.FirstName.IsSet() {
 		toSerialize["firstName"] = o.FirstName.Get()
 	}
@@ -583,6 +677,8 @@ func (o *KenyaNidLookup2ProviderOutput) UnmarshalJSON(data []byte) (err error) {
 	additionalProperties := make(map[string]interface{})
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "issuingCountry")
+		delete(additionalProperties, "fullName")
 		delete(additionalProperties, "firstName")
 		delete(additionalProperties, "surname")
 		delete(additionalProperties, "otherName")

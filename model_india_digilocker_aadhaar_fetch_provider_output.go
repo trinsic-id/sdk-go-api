@@ -15,13 +15,15 @@ import (
 	"time"
 )
 
-// checks if the SignzyIndiaAadhaarFetchProviderOutput type satisfies the MappedNullable interface at compile time
-var _ MappedNullable = &SignzyIndiaAadhaarFetchProviderOutput{}
+// checks if the IndiaDigilockerAadhaarFetchProviderOutput type satisfies the MappedNullable interface at compile time
+var _ MappedNullable = &IndiaDigilockerAadhaarFetchProviderOutput{}
 
-// SignzyIndiaAadhaarFetchProviderOutput Exposed properties for the `india-digilocker-aadhaar-fetch` Provider which do not directly map to the normalized IdentityData model.
-type SignzyIndiaAadhaarFetchProviderOutput struct {
+// IndiaDigilockerAadhaarFetchProviderOutput Exposed properties for the `india-digilocker-aadhaar-fetch` Provider which do not directly map to the normalized IdentityData model.
+type IndiaDigilockerAadhaarFetchProviderOutput struct {
 	// Require field names in literals created outside this package.
 	_ struct{}
+	// The identity details extracted from the Aadhaar document.
+	Document NullableAadhaarDocumentOutput `json:"document,omitempty"`
 	// The document type from which the identity data was retrieved.
 	DocumentType NullableString `json:"documentType,omitempty"`
 	// The timestamp when the signed document was generated and verified.
@@ -36,6 +38,8 @@ type SignzyIndiaAadhaarFetchProviderOutput struct {
 	LocalizedClaims NullableAadhaarLocalizedClaims `json:"localizedClaims,omitempty"`
 	// Whether our own validation of the Aadhaar document signature and certificate chain succeeded.              When the signed document (e.g. Digilocker XML) is available, we validate it using the standard CCA/SafeScrypt chain. When the document is not returned, the signature cannot be validated and this is false. Some providers also supply a separate DSC validation indicator in the webhook payload; that is independent of this flag, which reflects only our validation.
 	DocumentSignatureValidated NullableBool `json:"documentSignatureValidated,omitempty"`
+	// The complete address and original gender returned with the Aadhaar details.
+	Details NullableAadhaarDocumentOutput `json:"details,omitempty"`
 	// DigiLocker's 36-character stable account identifier.              This identifier is deemed safe to use to reference the individual. *Note, the format is not guaranteed to be a UUID.
 	DigilockerId NullableString `json:"digilockerId,omitempty"`
 	// The identifier for the issuer of the DigiLocker document.
@@ -49,18 +53,60 @@ type SignzyIndiaAadhaarFetchProviderOutput struct {
 	AdditionalProperties map[string]interface{}
 }
 
-type _SignzyIndiaAadhaarFetchProviderOutput SignzyIndiaAadhaarFetchProviderOutput
+type _IndiaDigilockerAadhaarFetchProviderOutput IndiaDigilockerAadhaarFetchProviderOutput
 
-// NewSignzyIndiaAadhaarFetchProviderOutputWithDefaults instantiates a new SignzyIndiaAadhaarFetchProviderOutput object
+// NewIndiaDigilockerAadhaarFetchProviderOutputWithDefaults instantiates a new IndiaDigilockerAadhaarFetchProviderOutput object
 // This constructor will only assign default values to properties that have it defined,
 // but it doesn't guarantee that properties required by API are set
-func NewSignzyIndiaAadhaarFetchProviderOutputWithDefaults() *SignzyIndiaAadhaarFetchProviderOutput {
-	this := SignzyIndiaAadhaarFetchProviderOutput{}
+func NewIndiaDigilockerAadhaarFetchProviderOutputWithDefaults() *IndiaDigilockerAadhaarFetchProviderOutput {
+	this := IndiaDigilockerAadhaarFetchProviderOutput{}
 	return &this
 }
 
+// GetDocument returns the Document field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *IndiaDigilockerAadhaarFetchProviderOutput) GetDocument() AadhaarDocumentOutput {
+	if o == nil || IsNil(o.Document.Get()) {
+		var ret AadhaarDocumentOutput
+		return ret
+	}
+	return *o.Document.Get()
+}
+
+// GetDocumentOk returns a tuple with the Document field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *IndiaDigilockerAadhaarFetchProviderOutput) GetDocumentOk() (*AadhaarDocumentOutput, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Document.Get(), o.Document.IsSet()
+}
+
+// HasDocument returns a boolean if a field has been set.
+func (o *IndiaDigilockerAadhaarFetchProviderOutput) HasDocument() bool {
+	if o != nil && o.Document.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetDocument gets a reference to the given NullableAadhaarDocumentOutput and assigns it to the Document field.
+func (o *IndiaDigilockerAadhaarFetchProviderOutput) SetDocument(v AadhaarDocumentOutput) {
+	o.Document.Set(&v)
+}
+// SetDocumentNil sets the value for Document to be an explicit nil
+func (o *IndiaDigilockerAadhaarFetchProviderOutput) SetDocumentNil() {
+	o.Document.Set(nil)
+}
+
+// UnsetDocument ensures that no value is present for Document, not even an explicit nil
+func (o *IndiaDigilockerAadhaarFetchProviderOutput) UnsetDocument() {
+	o.Document.Unset()
+}
+
 // GetDocumentType returns the DocumentType field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *SignzyIndiaAadhaarFetchProviderOutput) GetDocumentType() string {
+func (o *IndiaDigilockerAadhaarFetchProviderOutput) GetDocumentType() string {
 	if o == nil || IsNil(o.DocumentType.Get()) {
 		var ret string
 		return ret
@@ -71,7 +117,7 @@ func (o *SignzyIndiaAadhaarFetchProviderOutput) GetDocumentType() string {
 // GetDocumentTypeOk returns a tuple with the DocumentType field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *SignzyIndiaAadhaarFetchProviderOutput) GetDocumentTypeOk() (*string, bool) {
+func (o *IndiaDigilockerAadhaarFetchProviderOutput) GetDocumentTypeOk() (*string, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -79,7 +125,7 @@ func (o *SignzyIndiaAadhaarFetchProviderOutput) GetDocumentTypeOk() (*string, bo
 }
 
 // HasDocumentType returns a boolean if a field has been set.
-func (o *SignzyIndiaAadhaarFetchProviderOutput) HasDocumentType() bool {
+func (o *IndiaDigilockerAadhaarFetchProviderOutput) HasDocumentType() bool {
 	if o != nil && o.DocumentType.IsSet() {
 		return true
 	}
@@ -88,21 +134,21 @@ func (o *SignzyIndiaAadhaarFetchProviderOutput) HasDocumentType() bool {
 }
 
 // SetDocumentType gets a reference to the given NullableString and assigns it to the DocumentType field.
-func (o *SignzyIndiaAadhaarFetchProviderOutput) SetDocumentType(v string) {
+func (o *IndiaDigilockerAadhaarFetchProviderOutput) SetDocumentType(v string) {
 	o.DocumentType.Set(&v)
 }
 // SetDocumentTypeNil sets the value for DocumentType to be an explicit nil
-func (o *SignzyIndiaAadhaarFetchProviderOutput) SetDocumentTypeNil() {
+func (o *IndiaDigilockerAadhaarFetchProviderOutput) SetDocumentTypeNil() {
 	o.DocumentType.Set(nil)
 }
 
 // UnsetDocumentType ensures that no value is present for DocumentType, not even an explicit nil
-func (o *SignzyIndiaAadhaarFetchProviderOutput) UnsetDocumentType() {
+func (o *IndiaDigilockerAadhaarFetchProviderOutput) UnsetDocumentType() {
 	o.DocumentType.Unset()
 }
 
 // GetTimestamp returns the Timestamp field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *SignzyIndiaAadhaarFetchProviderOutput) GetTimestamp() time.Time {
+func (o *IndiaDigilockerAadhaarFetchProviderOutput) GetTimestamp() time.Time {
 	if o == nil || IsNil(o.Timestamp.Get()) {
 		var ret time.Time
 		return ret
@@ -113,7 +159,7 @@ func (o *SignzyIndiaAadhaarFetchProviderOutput) GetTimestamp() time.Time {
 // GetTimestampOk returns a tuple with the Timestamp field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *SignzyIndiaAadhaarFetchProviderOutput) GetTimestampOk() (*time.Time, bool) {
+func (o *IndiaDigilockerAadhaarFetchProviderOutput) GetTimestampOk() (*time.Time, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -121,7 +167,7 @@ func (o *SignzyIndiaAadhaarFetchProviderOutput) GetTimestampOk() (*time.Time, bo
 }
 
 // HasTimestamp returns a boolean if a field has been set.
-func (o *SignzyIndiaAadhaarFetchProviderOutput) HasTimestamp() bool {
+func (o *IndiaDigilockerAadhaarFetchProviderOutput) HasTimestamp() bool {
 	if o != nil && o.Timestamp.IsSet() {
 		return true
 	}
@@ -130,21 +176,21 @@ func (o *SignzyIndiaAadhaarFetchProviderOutput) HasTimestamp() bool {
 }
 
 // SetTimestamp gets a reference to the given NullableTime and assigns it to the Timestamp field.
-func (o *SignzyIndiaAadhaarFetchProviderOutput) SetTimestamp(v time.Time) {
+func (o *IndiaDigilockerAadhaarFetchProviderOutput) SetTimestamp(v time.Time) {
 	o.Timestamp.Set(&v)
 }
 // SetTimestampNil sets the value for Timestamp to be an explicit nil
-func (o *SignzyIndiaAadhaarFetchProviderOutput) SetTimestampNil() {
+func (o *IndiaDigilockerAadhaarFetchProviderOutput) SetTimestampNil() {
 	o.Timestamp.Set(nil)
 }
 
 // UnsetTimestamp ensures that no value is present for Timestamp, not even an explicit nil
-func (o *SignzyIndiaAadhaarFetchProviderOutput) UnsetTimestamp() {
+func (o *IndiaDigilockerAadhaarFetchProviderOutput) UnsetTimestamp() {
 	o.Timestamp.Unset()
 }
 
 // GetTimeToLive returns the TimeToLive field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *SignzyIndiaAadhaarFetchProviderOutput) GetTimeToLive() time.Time {
+func (o *IndiaDigilockerAadhaarFetchProviderOutput) GetTimeToLive() time.Time {
 	if o == nil || IsNil(o.TimeToLive.Get()) {
 		var ret time.Time
 		return ret
@@ -155,7 +201,7 @@ func (o *SignzyIndiaAadhaarFetchProviderOutput) GetTimeToLive() time.Time {
 // GetTimeToLiveOk returns a tuple with the TimeToLive field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *SignzyIndiaAadhaarFetchProviderOutput) GetTimeToLiveOk() (*time.Time, bool) {
+func (o *IndiaDigilockerAadhaarFetchProviderOutput) GetTimeToLiveOk() (*time.Time, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -163,7 +209,7 @@ func (o *SignzyIndiaAadhaarFetchProviderOutput) GetTimeToLiveOk() (*time.Time, b
 }
 
 // HasTimeToLive returns a boolean if a field has been set.
-func (o *SignzyIndiaAadhaarFetchProviderOutput) HasTimeToLive() bool {
+func (o *IndiaDigilockerAadhaarFetchProviderOutput) HasTimeToLive() bool {
 	if o != nil && o.TimeToLive.IsSet() {
 		return true
 	}
@@ -172,21 +218,21 @@ func (o *SignzyIndiaAadhaarFetchProviderOutput) HasTimeToLive() bool {
 }
 
 // SetTimeToLive gets a reference to the given NullableTime and assigns it to the TimeToLive field.
-func (o *SignzyIndiaAadhaarFetchProviderOutput) SetTimeToLive(v time.Time) {
+func (o *IndiaDigilockerAadhaarFetchProviderOutput) SetTimeToLive(v time.Time) {
 	o.TimeToLive.Set(&v)
 }
 // SetTimeToLiveNil sets the value for TimeToLive to be an explicit nil
-func (o *SignzyIndiaAadhaarFetchProviderOutput) SetTimeToLiveNil() {
+func (o *IndiaDigilockerAadhaarFetchProviderOutput) SetTimeToLiveNil() {
 	o.TimeToLive.Set(nil)
 }
 
 // UnsetTimeToLive ensures that no value is present for TimeToLive, not even an explicit nil
-func (o *SignzyIndiaAadhaarFetchProviderOutput) UnsetTimeToLive() {
+func (o *IndiaDigilockerAadhaarFetchProviderOutput) UnsetTimeToLive() {
 	o.TimeToLive.Unset()
 }
 
 // GetAadhaarNumberLastFour returns the AadhaarNumberLastFour field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *SignzyIndiaAadhaarFetchProviderOutput) GetAadhaarNumberLastFour() string {
+func (o *IndiaDigilockerAadhaarFetchProviderOutput) GetAadhaarNumberLastFour() string {
 	if o == nil || IsNil(o.AadhaarNumberLastFour.Get()) {
 		var ret string
 		return ret
@@ -197,7 +243,7 @@ func (o *SignzyIndiaAadhaarFetchProviderOutput) GetAadhaarNumberLastFour() strin
 // GetAadhaarNumberLastFourOk returns a tuple with the AadhaarNumberLastFour field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *SignzyIndiaAadhaarFetchProviderOutput) GetAadhaarNumberLastFourOk() (*string, bool) {
+func (o *IndiaDigilockerAadhaarFetchProviderOutput) GetAadhaarNumberLastFourOk() (*string, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -205,7 +251,7 @@ func (o *SignzyIndiaAadhaarFetchProviderOutput) GetAadhaarNumberLastFourOk() (*s
 }
 
 // HasAadhaarNumberLastFour returns a boolean if a field has been set.
-func (o *SignzyIndiaAadhaarFetchProviderOutput) HasAadhaarNumberLastFour() bool {
+func (o *IndiaDigilockerAadhaarFetchProviderOutput) HasAadhaarNumberLastFour() bool {
 	if o != nil && o.AadhaarNumberLastFour.IsSet() {
 		return true
 	}
@@ -214,21 +260,21 @@ func (o *SignzyIndiaAadhaarFetchProviderOutput) HasAadhaarNumberLastFour() bool 
 }
 
 // SetAadhaarNumberLastFour gets a reference to the given NullableString and assigns it to the AadhaarNumberLastFour field.
-func (o *SignzyIndiaAadhaarFetchProviderOutput) SetAadhaarNumberLastFour(v string) {
+func (o *IndiaDigilockerAadhaarFetchProviderOutput) SetAadhaarNumberLastFour(v string) {
 	o.AadhaarNumberLastFour.Set(&v)
 }
 // SetAadhaarNumberLastFourNil sets the value for AadhaarNumberLastFour to be an explicit nil
-func (o *SignzyIndiaAadhaarFetchProviderOutput) SetAadhaarNumberLastFourNil() {
+func (o *IndiaDigilockerAadhaarFetchProviderOutput) SetAadhaarNumberLastFourNil() {
 	o.AadhaarNumberLastFour.Set(nil)
 }
 
 // UnsetAadhaarNumberLastFour ensures that no value is present for AadhaarNumberLastFour, not even an explicit nil
-func (o *SignzyIndiaAadhaarFetchProviderOutput) UnsetAadhaarNumberLastFour() {
+func (o *IndiaDigilockerAadhaarFetchProviderOutput) UnsetAadhaarNumberLastFour() {
 	o.AadhaarNumberLastFour.Unset()
 }
 
 // GetClaims returns the Claims field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *SignzyIndiaAadhaarFetchProviderOutput) GetClaims() AadhaarClaims {
+func (o *IndiaDigilockerAadhaarFetchProviderOutput) GetClaims() AadhaarClaims {
 	if o == nil || IsNil(o.Claims.Get()) {
 		var ret AadhaarClaims
 		return ret
@@ -239,7 +285,7 @@ func (o *SignzyIndiaAadhaarFetchProviderOutput) GetClaims() AadhaarClaims {
 // GetClaimsOk returns a tuple with the Claims field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *SignzyIndiaAadhaarFetchProviderOutput) GetClaimsOk() (*AadhaarClaims, bool) {
+func (o *IndiaDigilockerAadhaarFetchProviderOutput) GetClaimsOk() (*AadhaarClaims, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -247,7 +293,7 @@ func (o *SignzyIndiaAadhaarFetchProviderOutput) GetClaimsOk() (*AadhaarClaims, b
 }
 
 // HasClaims returns a boolean if a field has been set.
-func (o *SignzyIndiaAadhaarFetchProviderOutput) HasClaims() bool {
+func (o *IndiaDigilockerAadhaarFetchProviderOutput) HasClaims() bool {
 	if o != nil && o.Claims.IsSet() {
 		return true
 	}
@@ -256,21 +302,21 @@ func (o *SignzyIndiaAadhaarFetchProviderOutput) HasClaims() bool {
 }
 
 // SetClaims gets a reference to the given NullableAadhaarClaims and assigns it to the Claims field.
-func (o *SignzyIndiaAadhaarFetchProviderOutput) SetClaims(v AadhaarClaims) {
+func (o *IndiaDigilockerAadhaarFetchProviderOutput) SetClaims(v AadhaarClaims) {
 	o.Claims.Set(&v)
 }
 // SetClaimsNil sets the value for Claims to be an explicit nil
-func (o *SignzyIndiaAadhaarFetchProviderOutput) SetClaimsNil() {
+func (o *IndiaDigilockerAadhaarFetchProviderOutput) SetClaimsNil() {
 	o.Claims.Set(nil)
 }
 
 // UnsetClaims ensures that no value is present for Claims, not even an explicit nil
-func (o *SignzyIndiaAadhaarFetchProviderOutput) UnsetClaims() {
+func (o *IndiaDigilockerAadhaarFetchProviderOutput) UnsetClaims() {
 	o.Claims.Unset()
 }
 
 // GetLocalizedClaims returns the LocalizedClaims field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *SignzyIndiaAadhaarFetchProviderOutput) GetLocalizedClaims() AadhaarLocalizedClaims {
+func (o *IndiaDigilockerAadhaarFetchProviderOutput) GetLocalizedClaims() AadhaarLocalizedClaims {
 	if o == nil || IsNil(o.LocalizedClaims.Get()) {
 		var ret AadhaarLocalizedClaims
 		return ret
@@ -281,7 +327,7 @@ func (o *SignzyIndiaAadhaarFetchProviderOutput) GetLocalizedClaims() AadhaarLoca
 // GetLocalizedClaimsOk returns a tuple with the LocalizedClaims field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *SignzyIndiaAadhaarFetchProviderOutput) GetLocalizedClaimsOk() (*AadhaarLocalizedClaims, bool) {
+func (o *IndiaDigilockerAadhaarFetchProviderOutput) GetLocalizedClaimsOk() (*AadhaarLocalizedClaims, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -289,7 +335,7 @@ func (o *SignzyIndiaAadhaarFetchProviderOutput) GetLocalizedClaimsOk() (*Aadhaar
 }
 
 // HasLocalizedClaims returns a boolean if a field has been set.
-func (o *SignzyIndiaAadhaarFetchProviderOutput) HasLocalizedClaims() bool {
+func (o *IndiaDigilockerAadhaarFetchProviderOutput) HasLocalizedClaims() bool {
 	if o != nil && o.LocalizedClaims.IsSet() {
 		return true
 	}
@@ -298,21 +344,21 @@ func (o *SignzyIndiaAadhaarFetchProviderOutput) HasLocalizedClaims() bool {
 }
 
 // SetLocalizedClaims gets a reference to the given NullableAadhaarLocalizedClaims and assigns it to the LocalizedClaims field.
-func (o *SignzyIndiaAadhaarFetchProviderOutput) SetLocalizedClaims(v AadhaarLocalizedClaims) {
+func (o *IndiaDigilockerAadhaarFetchProviderOutput) SetLocalizedClaims(v AadhaarLocalizedClaims) {
 	o.LocalizedClaims.Set(&v)
 }
 // SetLocalizedClaimsNil sets the value for LocalizedClaims to be an explicit nil
-func (o *SignzyIndiaAadhaarFetchProviderOutput) SetLocalizedClaimsNil() {
+func (o *IndiaDigilockerAadhaarFetchProviderOutput) SetLocalizedClaimsNil() {
 	o.LocalizedClaims.Set(nil)
 }
 
 // UnsetLocalizedClaims ensures that no value is present for LocalizedClaims, not even an explicit nil
-func (o *SignzyIndiaAadhaarFetchProviderOutput) UnsetLocalizedClaims() {
+func (o *IndiaDigilockerAadhaarFetchProviderOutput) UnsetLocalizedClaims() {
 	o.LocalizedClaims.Unset()
 }
 
 // GetDocumentSignatureValidated returns the DocumentSignatureValidated field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *SignzyIndiaAadhaarFetchProviderOutput) GetDocumentSignatureValidated() bool {
+func (o *IndiaDigilockerAadhaarFetchProviderOutput) GetDocumentSignatureValidated() bool {
 	if o == nil || IsNil(o.DocumentSignatureValidated.Get()) {
 		var ret bool
 		return ret
@@ -323,7 +369,7 @@ func (o *SignzyIndiaAadhaarFetchProviderOutput) GetDocumentSignatureValidated() 
 // GetDocumentSignatureValidatedOk returns a tuple with the DocumentSignatureValidated field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *SignzyIndiaAadhaarFetchProviderOutput) GetDocumentSignatureValidatedOk() (*bool, bool) {
+func (o *IndiaDigilockerAadhaarFetchProviderOutput) GetDocumentSignatureValidatedOk() (*bool, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -331,7 +377,7 @@ func (o *SignzyIndiaAadhaarFetchProviderOutput) GetDocumentSignatureValidatedOk(
 }
 
 // HasDocumentSignatureValidated returns a boolean if a field has been set.
-func (o *SignzyIndiaAadhaarFetchProviderOutput) HasDocumentSignatureValidated() bool {
+func (o *IndiaDigilockerAadhaarFetchProviderOutput) HasDocumentSignatureValidated() bool {
 	if o != nil && o.DocumentSignatureValidated.IsSet() {
 		return true
 	}
@@ -340,21 +386,63 @@ func (o *SignzyIndiaAadhaarFetchProviderOutput) HasDocumentSignatureValidated() 
 }
 
 // SetDocumentSignatureValidated gets a reference to the given NullableBool and assigns it to the DocumentSignatureValidated field.
-func (o *SignzyIndiaAadhaarFetchProviderOutput) SetDocumentSignatureValidated(v bool) {
+func (o *IndiaDigilockerAadhaarFetchProviderOutput) SetDocumentSignatureValidated(v bool) {
 	o.DocumentSignatureValidated.Set(&v)
 }
 // SetDocumentSignatureValidatedNil sets the value for DocumentSignatureValidated to be an explicit nil
-func (o *SignzyIndiaAadhaarFetchProviderOutput) SetDocumentSignatureValidatedNil() {
+func (o *IndiaDigilockerAadhaarFetchProviderOutput) SetDocumentSignatureValidatedNil() {
 	o.DocumentSignatureValidated.Set(nil)
 }
 
 // UnsetDocumentSignatureValidated ensures that no value is present for DocumentSignatureValidated, not even an explicit nil
-func (o *SignzyIndiaAadhaarFetchProviderOutput) UnsetDocumentSignatureValidated() {
+func (o *IndiaDigilockerAadhaarFetchProviderOutput) UnsetDocumentSignatureValidated() {
 	o.DocumentSignatureValidated.Unset()
 }
 
+// GetDetails returns the Details field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *IndiaDigilockerAadhaarFetchProviderOutput) GetDetails() AadhaarDocumentOutput {
+	if o == nil || IsNil(o.Details.Get()) {
+		var ret AadhaarDocumentOutput
+		return ret
+	}
+	return *o.Details.Get()
+}
+
+// GetDetailsOk returns a tuple with the Details field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *IndiaDigilockerAadhaarFetchProviderOutput) GetDetailsOk() (*AadhaarDocumentOutput, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Details.Get(), o.Details.IsSet()
+}
+
+// HasDetails returns a boolean if a field has been set.
+func (o *IndiaDigilockerAadhaarFetchProviderOutput) HasDetails() bool {
+	if o != nil && o.Details.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetDetails gets a reference to the given NullableAadhaarDocumentOutput and assigns it to the Details field.
+func (o *IndiaDigilockerAadhaarFetchProviderOutput) SetDetails(v AadhaarDocumentOutput) {
+	o.Details.Set(&v)
+}
+// SetDetailsNil sets the value for Details to be an explicit nil
+func (o *IndiaDigilockerAadhaarFetchProviderOutput) SetDetailsNil() {
+	o.Details.Set(nil)
+}
+
+// UnsetDetails ensures that no value is present for Details, not even an explicit nil
+func (o *IndiaDigilockerAadhaarFetchProviderOutput) UnsetDetails() {
+	o.Details.Unset()
+}
+
 // GetDigilockerId returns the DigilockerId field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *SignzyIndiaAadhaarFetchProviderOutput) GetDigilockerId() string {
+func (o *IndiaDigilockerAadhaarFetchProviderOutput) GetDigilockerId() string {
 	if o == nil || IsNil(o.DigilockerId.Get()) {
 		var ret string
 		return ret
@@ -365,7 +453,7 @@ func (o *SignzyIndiaAadhaarFetchProviderOutput) GetDigilockerId() string {
 // GetDigilockerIdOk returns a tuple with the DigilockerId field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *SignzyIndiaAadhaarFetchProviderOutput) GetDigilockerIdOk() (*string, bool) {
+func (o *IndiaDigilockerAadhaarFetchProviderOutput) GetDigilockerIdOk() (*string, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -373,7 +461,7 @@ func (o *SignzyIndiaAadhaarFetchProviderOutput) GetDigilockerIdOk() (*string, bo
 }
 
 // HasDigilockerId returns a boolean if a field has been set.
-func (o *SignzyIndiaAadhaarFetchProviderOutput) HasDigilockerId() bool {
+func (o *IndiaDigilockerAadhaarFetchProviderOutput) HasDigilockerId() bool {
 	if o != nil && o.DigilockerId.IsSet() {
 		return true
 	}
@@ -382,21 +470,21 @@ func (o *SignzyIndiaAadhaarFetchProviderOutput) HasDigilockerId() bool {
 }
 
 // SetDigilockerId gets a reference to the given NullableString and assigns it to the DigilockerId field.
-func (o *SignzyIndiaAadhaarFetchProviderOutput) SetDigilockerId(v string) {
+func (o *IndiaDigilockerAadhaarFetchProviderOutput) SetDigilockerId(v string) {
 	o.DigilockerId.Set(&v)
 }
 // SetDigilockerIdNil sets the value for DigilockerId to be an explicit nil
-func (o *SignzyIndiaAadhaarFetchProviderOutput) SetDigilockerIdNil() {
+func (o *IndiaDigilockerAadhaarFetchProviderOutput) SetDigilockerIdNil() {
 	o.DigilockerId.Set(nil)
 }
 
 // UnsetDigilockerId ensures that no value is present for DigilockerId, not even an explicit nil
-func (o *SignzyIndiaAadhaarFetchProviderOutput) UnsetDigilockerId() {
+func (o *IndiaDigilockerAadhaarFetchProviderOutput) UnsetDigilockerId() {
 	o.DigilockerId.Unset()
 }
 
 // GetIssuerId returns the IssuerId field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *SignzyIndiaAadhaarFetchProviderOutput) GetIssuerId() string {
+func (o *IndiaDigilockerAadhaarFetchProviderOutput) GetIssuerId() string {
 	if o == nil || IsNil(o.IssuerId.Get()) {
 		var ret string
 		return ret
@@ -407,7 +495,7 @@ func (o *SignzyIndiaAadhaarFetchProviderOutput) GetIssuerId() string {
 // GetIssuerIdOk returns a tuple with the IssuerId field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *SignzyIndiaAadhaarFetchProviderOutput) GetIssuerIdOk() (*string, bool) {
+func (o *IndiaDigilockerAadhaarFetchProviderOutput) GetIssuerIdOk() (*string, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -415,7 +503,7 @@ func (o *SignzyIndiaAadhaarFetchProviderOutput) GetIssuerIdOk() (*string, bool) 
 }
 
 // HasIssuerId returns a boolean if a field has been set.
-func (o *SignzyIndiaAadhaarFetchProviderOutput) HasIssuerId() bool {
+func (o *IndiaDigilockerAadhaarFetchProviderOutput) HasIssuerId() bool {
 	if o != nil && o.IssuerId.IsSet() {
 		return true
 	}
@@ -424,21 +512,21 @@ func (o *SignzyIndiaAadhaarFetchProviderOutput) HasIssuerId() bool {
 }
 
 // SetIssuerId gets a reference to the given NullableString and assigns it to the IssuerId field.
-func (o *SignzyIndiaAadhaarFetchProviderOutput) SetIssuerId(v string) {
+func (o *IndiaDigilockerAadhaarFetchProviderOutput) SetIssuerId(v string) {
 	o.IssuerId.Set(&v)
 }
 // SetIssuerIdNil sets the value for IssuerId to be an explicit nil
-func (o *SignzyIndiaAadhaarFetchProviderOutput) SetIssuerIdNil() {
+func (o *IndiaDigilockerAadhaarFetchProviderOutput) SetIssuerIdNil() {
 	o.IssuerId.Set(nil)
 }
 
 // UnsetIssuerId ensures that no value is present for IssuerId, not even an explicit nil
-func (o *SignzyIndiaAadhaarFetchProviderOutput) UnsetIssuerId() {
+func (o *IndiaDigilockerAadhaarFetchProviderOutput) UnsetIssuerId() {
 	o.IssuerId.Unset()
 }
 
 // GetIssuer returns the Issuer field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *SignzyIndiaAadhaarFetchProviderOutput) GetIssuer() string {
+func (o *IndiaDigilockerAadhaarFetchProviderOutput) GetIssuer() string {
 	if o == nil || IsNil(o.Issuer.Get()) {
 		var ret string
 		return ret
@@ -449,7 +537,7 @@ func (o *SignzyIndiaAadhaarFetchProviderOutput) GetIssuer() string {
 // GetIssuerOk returns a tuple with the Issuer field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *SignzyIndiaAadhaarFetchProviderOutput) GetIssuerOk() (*string, bool) {
+func (o *IndiaDigilockerAadhaarFetchProviderOutput) GetIssuerOk() (*string, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -457,7 +545,7 @@ func (o *SignzyIndiaAadhaarFetchProviderOutput) GetIssuerOk() (*string, bool) {
 }
 
 // HasIssuer returns a boolean if a field has been set.
-func (o *SignzyIndiaAadhaarFetchProviderOutput) HasIssuer() bool {
+func (o *IndiaDigilockerAadhaarFetchProviderOutput) HasIssuer() bool {
 	if o != nil && o.Issuer.IsSet() {
 		return true
 	}
@@ -466,21 +554,21 @@ func (o *SignzyIndiaAadhaarFetchProviderOutput) HasIssuer() bool {
 }
 
 // SetIssuer gets a reference to the given NullableString and assigns it to the Issuer field.
-func (o *SignzyIndiaAadhaarFetchProviderOutput) SetIssuer(v string) {
+func (o *IndiaDigilockerAadhaarFetchProviderOutput) SetIssuer(v string) {
 	o.Issuer.Set(&v)
 }
 // SetIssuerNil sets the value for Issuer to be an explicit nil
-func (o *SignzyIndiaAadhaarFetchProviderOutput) SetIssuerNil() {
+func (o *IndiaDigilockerAadhaarFetchProviderOutput) SetIssuerNil() {
 	o.Issuer.Set(nil)
 }
 
 // UnsetIssuer ensures that no value is present for Issuer, not even an explicit nil
-func (o *SignzyIndiaAadhaarFetchProviderOutput) UnsetIssuer() {
+func (o *IndiaDigilockerAadhaarFetchProviderOutput) UnsetIssuer() {
 	o.Issuer.Unset()
 }
 
 // GetMobilePhone returns the MobilePhone field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *SignzyIndiaAadhaarFetchProviderOutput) GetMobilePhone() string {
+func (o *IndiaDigilockerAadhaarFetchProviderOutput) GetMobilePhone() string {
 	if o == nil || IsNil(o.MobilePhone.Get()) {
 		var ret string
 		return ret
@@ -491,7 +579,7 @@ func (o *SignzyIndiaAadhaarFetchProviderOutput) GetMobilePhone() string {
 // GetMobilePhoneOk returns a tuple with the MobilePhone field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *SignzyIndiaAadhaarFetchProviderOutput) GetMobilePhoneOk() (*string, bool) {
+func (o *IndiaDigilockerAadhaarFetchProviderOutput) GetMobilePhoneOk() (*string, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -499,7 +587,7 @@ func (o *SignzyIndiaAadhaarFetchProviderOutput) GetMobilePhoneOk() (*string, boo
 }
 
 // HasMobilePhone returns a boolean if a field has been set.
-func (o *SignzyIndiaAadhaarFetchProviderOutput) HasMobilePhone() bool {
+func (o *IndiaDigilockerAadhaarFetchProviderOutput) HasMobilePhone() bool {
 	if o != nil && o.MobilePhone.IsSet() {
 		return true
 	}
@@ -508,21 +596,21 @@ func (o *SignzyIndiaAadhaarFetchProviderOutput) HasMobilePhone() bool {
 }
 
 // SetMobilePhone gets a reference to the given NullableString and assigns it to the MobilePhone field.
-func (o *SignzyIndiaAadhaarFetchProviderOutput) SetMobilePhone(v string) {
+func (o *IndiaDigilockerAadhaarFetchProviderOutput) SetMobilePhone(v string) {
 	o.MobilePhone.Set(&v)
 }
 // SetMobilePhoneNil sets the value for MobilePhone to be an explicit nil
-func (o *SignzyIndiaAadhaarFetchProviderOutput) SetMobilePhoneNil() {
+func (o *IndiaDigilockerAadhaarFetchProviderOutput) SetMobilePhoneNil() {
 	o.MobilePhone.Set(nil)
 }
 
 // UnsetMobilePhone ensures that no value is present for MobilePhone, not even an explicit nil
-func (o *SignzyIndiaAadhaarFetchProviderOutput) UnsetMobilePhone() {
+func (o *IndiaDigilockerAadhaarFetchProviderOutput) UnsetMobilePhone() {
 	o.MobilePhone.Unset()
 }
 
 // GetScope returns the Scope field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *SignzyIndiaAadhaarFetchProviderOutput) GetScope() []string {
+func (o *IndiaDigilockerAadhaarFetchProviderOutput) GetScope() []string {
 	if o == nil {
 		var ret []string
 		return ret
@@ -533,7 +621,7 @@ func (o *SignzyIndiaAadhaarFetchProviderOutput) GetScope() []string {
 // GetScopeOk returns a tuple with the Scope field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *SignzyIndiaAadhaarFetchProviderOutput) GetScopeOk() ([]string, bool) {
+func (o *IndiaDigilockerAadhaarFetchProviderOutput) GetScopeOk() ([]string, bool) {
 	if o == nil || IsNil(o.Scope) {
 		return nil, false
 	}
@@ -541,7 +629,7 @@ func (o *SignzyIndiaAadhaarFetchProviderOutput) GetScopeOk() ([]string, bool) {
 }
 
 // HasScope returns a boolean if a field has been set.
-func (o *SignzyIndiaAadhaarFetchProviderOutput) HasScope() bool {
+func (o *IndiaDigilockerAadhaarFetchProviderOutput) HasScope() bool {
 	if o != nil && !IsNil(o.Scope) {
 		return true
 	}
@@ -550,11 +638,11 @@ func (o *SignzyIndiaAadhaarFetchProviderOutput) HasScope() bool {
 }
 
 // SetScope gets a reference to the given []string and assigns it to the Scope field.
-func (o *SignzyIndiaAadhaarFetchProviderOutput) SetScope(v []string) {
+func (o *IndiaDigilockerAadhaarFetchProviderOutput) SetScope(v []string) {
 	o.Scope = v
 }
 
-func (o SignzyIndiaAadhaarFetchProviderOutput) MarshalJSON() ([]byte, error) {
+func (o IndiaDigilockerAadhaarFetchProviderOutput) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
@@ -562,8 +650,11 @@ func (o SignzyIndiaAadhaarFetchProviderOutput) MarshalJSON() ([]byte, error) {
 	return json.Marshal(toSerialize)
 }
 
-func (o SignzyIndiaAadhaarFetchProviderOutput) ToMap() (map[string]interface{}, error) {
+func (o IndiaDigilockerAadhaarFetchProviderOutput) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if o.Document.IsSet() {
+		toSerialize["document"] = o.Document.Get()
+	}
 	if o.DocumentType.IsSet() {
 		toSerialize["documentType"] = o.DocumentType.Get()
 	}
@@ -584,6 +675,9 @@ func (o SignzyIndiaAadhaarFetchProviderOutput) ToMap() (map[string]interface{}, 
 	}
 	if o.DocumentSignatureValidated.IsSet() {
 		toSerialize["documentSignatureValidated"] = o.DocumentSignatureValidated.Get()
+	}
+	if o.Details.IsSet() {
+		toSerialize["details"] = o.Details.Get()
 	}
 	if o.DigilockerId.IsSet() {
 		toSerialize["digilockerId"] = o.DigilockerId.Get()
@@ -608,20 +702,21 @@ func (o SignzyIndiaAadhaarFetchProviderOutput) ToMap() (map[string]interface{}, 
 	return toSerialize, nil
 }
 
-func (o *SignzyIndiaAadhaarFetchProviderOutput) UnmarshalJSON(data []byte) (err error) {
-	varSignzyIndiaAadhaarFetchProviderOutput := _SignzyIndiaAadhaarFetchProviderOutput{}
+func (o *IndiaDigilockerAadhaarFetchProviderOutput) UnmarshalJSON(data []byte) (err error) {
+	varIndiaDigilockerAadhaarFetchProviderOutput := _IndiaDigilockerAadhaarFetchProviderOutput{}
 
-	err = json.Unmarshal(data, &varSignzyIndiaAadhaarFetchProviderOutput)
+	err = json.Unmarshal(data, &varIndiaDigilockerAadhaarFetchProviderOutput)
 
 	if err != nil {
 		return err
 	}
 
-	*o = SignzyIndiaAadhaarFetchProviderOutput(varSignzyIndiaAadhaarFetchProviderOutput)
+	*o = IndiaDigilockerAadhaarFetchProviderOutput(varIndiaDigilockerAadhaarFetchProviderOutput)
 
 	additionalProperties := make(map[string]interface{})
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "document")
 		delete(additionalProperties, "documentType")
 		delete(additionalProperties, "timestamp")
 		delete(additionalProperties, "timeToLive")
@@ -629,6 +724,7 @@ func (o *SignzyIndiaAadhaarFetchProviderOutput) UnmarshalJSON(data []byte) (err 
 		delete(additionalProperties, "claims")
 		delete(additionalProperties, "localizedClaims")
 		delete(additionalProperties, "documentSignatureValidated")
+		delete(additionalProperties, "details")
 		delete(additionalProperties, "digilockerId")
 		delete(additionalProperties, "issuerId")
 		delete(additionalProperties, "issuer")
@@ -640,38 +736,38 @@ func (o *SignzyIndiaAadhaarFetchProviderOutput) UnmarshalJSON(data []byte) (err 
 	return err
 }
 
-type NullableSignzyIndiaAadhaarFetchProviderOutput struct {
-	value *SignzyIndiaAadhaarFetchProviderOutput
+type NullableIndiaDigilockerAadhaarFetchProviderOutput struct {
+	value *IndiaDigilockerAadhaarFetchProviderOutput
 	isSet bool
 }
 
-func (v NullableSignzyIndiaAadhaarFetchProviderOutput) Get() *SignzyIndiaAadhaarFetchProviderOutput {
+func (v NullableIndiaDigilockerAadhaarFetchProviderOutput) Get() *IndiaDigilockerAadhaarFetchProviderOutput {
 	return v.value
 }
 
-func (v *NullableSignzyIndiaAadhaarFetchProviderOutput) Set(val *SignzyIndiaAadhaarFetchProviderOutput) {
+func (v *NullableIndiaDigilockerAadhaarFetchProviderOutput) Set(val *IndiaDigilockerAadhaarFetchProviderOutput) {
 	v.value = val
 	v.isSet = true
 }
 
-func (v NullableSignzyIndiaAadhaarFetchProviderOutput) IsSet() bool {
+func (v NullableIndiaDigilockerAadhaarFetchProviderOutput) IsSet() bool {
 	return v.isSet
 }
 
-func (v *NullableSignzyIndiaAadhaarFetchProviderOutput) Unset() {
+func (v *NullableIndiaDigilockerAadhaarFetchProviderOutput) Unset() {
 	v.value = nil
 	v.isSet = false
 }
 
-func NewNullableSignzyIndiaAadhaarFetchProviderOutput(val *SignzyIndiaAadhaarFetchProviderOutput) *NullableSignzyIndiaAadhaarFetchProviderOutput {
-	return &NullableSignzyIndiaAadhaarFetchProviderOutput{value: val, isSet: true}
+func NewNullableIndiaDigilockerAadhaarFetchProviderOutput(val *IndiaDigilockerAadhaarFetchProviderOutput) *NullableIndiaDigilockerAadhaarFetchProviderOutput {
+	return &NullableIndiaDigilockerAadhaarFetchProviderOutput{value: val, isSet: true}
 }
 
-func (v NullableSignzyIndiaAadhaarFetchProviderOutput) MarshalJSON() ([]byte, error) {
+func (v NullableIndiaDigilockerAadhaarFetchProviderOutput) MarshalJSON() ([]byte, error) {
 	return json.Marshal(v.value)
 }
 
-func (v *NullableSignzyIndiaAadhaarFetchProviderOutput) UnmarshalJSON(src []byte) error {
+func (v *NullableIndiaDigilockerAadhaarFetchProviderOutput) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }

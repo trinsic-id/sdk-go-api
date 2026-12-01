@@ -4,6 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**MailingAddress** | Pointer to [**NullableCzechMojeIdAddressOutput**](CzechMojeIdAddressOutput.md) | The mailing address returned in the address claim. | [optional] 
 **SubjectIdentifier** | Pointer to **NullableString** | The subject identifier (sub) of the verified individual&#39;s MojeID account.              This is a unique identifier that represents the individual within the MojeID system. | [optional] 
 **Name** | Pointer to **NullableString** | The individual&#39;s full name. | [optional] 
 **GivenName** | Pointer to **NullableString** | The individual&#39;s given (first) name. | [optional] 
@@ -46,6 +47,41 @@ NewCzechMojeIdProviderOutputWithDefaults instantiates a new CzechMojeIdProviderO
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
 
+### GetMailingAddress
+
+`func (o *CzechMojeIdProviderOutput) GetMailingAddress() CzechMojeIdAddressOutput`
+
+GetMailingAddress returns the MailingAddress field if non-nil, zero value otherwise.
+
+### GetMailingAddressOk
+
+`func (o *CzechMojeIdProviderOutput) GetMailingAddressOk() (*CzechMojeIdAddressOutput, bool)`
+
+GetMailingAddressOk returns a tuple with the MailingAddress field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetMailingAddress
+
+`func (o *CzechMojeIdProviderOutput) SetMailingAddress(v CzechMojeIdAddressOutput)`
+
+SetMailingAddress sets MailingAddress field to given value.
+
+### HasMailingAddress
+
+`func (o *CzechMojeIdProviderOutput) HasMailingAddress() bool`
+
+HasMailingAddress returns a boolean if a field has been set.
+
+### SetMailingAddressNil
+
+`func (o *CzechMojeIdProviderOutput) SetMailingAddressNil(b bool)`
+
+ SetMailingAddressNil sets the value for MailingAddress to be an explicit nil
+
+### UnsetMailingAddress
+`func (o *CzechMojeIdProviderOutput) UnsetMailingAddress()`
+
+UnsetMailingAddress ensures that no value is present for MailingAddress, not even an explicit nil
 ### GetSubjectIdentifier
 
 `func (o *CzechMojeIdProviderOutput) GetSubjectIdentifier() string`

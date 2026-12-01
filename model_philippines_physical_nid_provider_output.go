@@ -39,6 +39,10 @@ type PhilippinesPhysicalNidProviderOutput struct {
 	PlaceOfBirth NullableString `json:"placeOfBirth,omitempty"`
 	// The date the document was issued.
 	DocumentIssueDate NullableString `json:"documentIssueDate,omitempty"`
+	// The document number of the digital National ID.
+	DocumentNumber NullableString `json:"documentNumber,omitempty"`
+	// The issuing authority of the document.
+	IssuingAuthority NullableString `json:"issuingAuthority,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -430,6 +434,90 @@ func (o *PhilippinesPhysicalNidProviderOutput) UnsetDocumentIssueDate() {
 	o.DocumentIssueDate.Unset()
 }
 
+// GetDocumentNumber returns the DocumentNumber field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *PhilippinesPhysicalNidProviderOutput) GetDocumentNumber() string {
+	if o == nil || IsNil(o.DocumentNumber.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.DocumentNumber.Get()
+}
+
+// GetDocumentNumberOk returns a tuple with the DocumentNumber field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *PhilippinesPhysicalNidProviderOutput) GetDocumentNumberOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.DocumentNumber.Get(), o.DocumentNumber.IsSet()
+}
+
+// HasDocumentNumber returns a boolean if a field has been set.
+func (o *PhilippinesPhysicalNidProviderOutput) HasDocumentNumber() bool {
+	if o != nil && o.DocumentNumber.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetDocumentNumber gets a reference to the given NullableString and assigns it to the DocumentNumber field.
+func (o *PhilippinesPhysicalNidProviderOutput) SetDocumentNumber(v string) {
+	o.DocumentNumber.Set(&v)
+}
+// SetDocumentNumberNil sets the value for DocumentNumber to be an explicit nil
+func (o *PhilippinesPhysicalNidProviderOutput) SetDocumentNumberNil() {
+	o.DocumentNumber.Set(nil)
+}
+
+// UnsetDocumentNumber ensures that no value is present for DocumentNumber, not even an explicit nil
+func (o *PhilippinesPhysicalNidProviderOutput) UnsetDocumentNumber() {
+	o.DocumentNumber.Unset()
+}
+
+// GetIssuingAuthority returns the IssuingAuthority field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *PhilippinesPhysicalNidProviderOutput) GetIssuingAuthority() string {
+	if o == nil || IsNil(o.IssuingAuthority.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.IssuingAuthority.Get()
+}
+
+// GetIssuingAuthorityOk returns a tuple with the IssuingAuthority field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *PhilippinesPhysicalNidProviderOutput) GetIssuingAuthorityOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.IssuingAuthority.Get(), o.IssuingAuthority.IsSet()
+}
+
+// HasIssuingAuthority returns a boolean if a field has been set.
+func (o *PhilippinesPhysicalNidProviderOutput) HasIssuingAuthority() bool {
+	if o != nil && o.IssuingAuthority.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetIssuingAuthority gets a reference to the given NullableString and assigns it to the IssuingAuthority field.
+func (o *PhilippinesPhysicalNidProviderOutput) SetIssuingAuthority(v string) {
+	o.IssuingAuthority.Set(&v)
+}
+// SetIssuingAuthorityNil sets the value for IssuingAuthority to be an explicit nil
+func (o *PhilippinesPhysicalNidProviderOutput) SetIssuingAuthorityNil() {
+	o.IssuingAuthority.Set(nil)
+}
+
+// UnsetIssuingAuthority ensures that no value is present for IssuingAuthority, not even an explicit nil
+func (o *PhilippinesPhysicalNidProviderOutput) UnsetIssuingAuthority() {
+	o.IssuingAuthority.Unset()
+}
+
 func (o PhilippinesPhysicalNidProviderOutput) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -467,6 +555,12 @@ func (o PhilippinesPhysicalNidProviderOutput) ToMap() (map[string]interface{}, e
 	if o.DocumentIssueDate.IsSet() {
 		toSerialize["documentIssueDate"] = o.DocumentIssueDate.Get()
 	}
+	if o.DocumentNumber.IsSet() {
+		toSerialize["documentNumber"] = o.DocumentNumber.Get()
+	}
+	if o.IssuingAuthority.IsSet() {
+		toSerialize["issuingAuthority"] = o.IssuingAuthority.Get()
+	}
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -498,6 +592,8 @@ func (o *PhilippinesPhysicalNidProviderOutput) UnmarshalJSON(data []byte) (err e
 		delete(additionalProperties, "sex")
 		delete(additionalProperties, "placeOfBirth")
 		delete(additionalProperties, "documentIssueDate")
+		delete(additionalProperties, "documentNumber")
+		delete(additionalProperties, "issuingAuthority")
 		o.AdditionalProperties = additionalProperties
 	}
 

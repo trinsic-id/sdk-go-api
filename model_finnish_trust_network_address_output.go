@@ -27,6 +27,8 @@ type FinnishTrustNetworkAddressOutput struct {
 	PostalCode NullableString `json:"postalCode,omitempty"`
 	// The street address of the individual.
 	StreetAddress NullableString `json:"streetAddress,omitempty"`
+	// The ISO 3166-1 alpha-2 country code of the verified individual's address.
+	Country NullableString `json:"country,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -166,6 +168,48 @@ func (o *FinnishTrustNetworkAddressOutput) UnsetStreetAddress() {
 	o.StreetAddress.Unset()
 }
 
+// GetCountry returns the Country field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *FinnishTrustNetworkAddressOutput) GetCountry() string {
+	if o == nil || IsNil(o.Country.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.Country.Get()
+}
+
+// GetCountryOk returns a tuple with the Country field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *FinnishTrustNetworkAddressOutput) GetCountryOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Country.Get(), o.Country.IsSet()
+}
+
+// HasCountry returns a boolean if a field has been set.
+func (o *FinnishTrustNetworkAddressOutput) HasCountry() bool {
+	if o != nil && o.Country.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetCountry gets a reference to the given NullableString and assigns it to the Country field.
+func (o *FinnishTrustNetworkAddressOutput) SetCountry(v string) {
+	o.Country.Set(&v)
+}
+// SetCountryNil sets the value for Country to be an explicit nil
+func (o *FinnishTrustNetworkAddressOutput) SetCountryNil() {
+	o.Country.Set(nil)
+}
+
+// UnsetCountry ensures that no value is present for Country, not even an explicit nil
+func (o *FinnishTrustNetworkAddressOutput) UnsetCountry() {
+	o.Country.Unset()
+}
+
 func (o FinnishTrustNetworkAddressOutput) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -184,6 +228,9 @@ func (o FinnishTrustNetworkAddressOutput) ToMap() (map[string]interface{}, error
 	}
 	if o.StreetAddress.IsSet() {
 		toSerialize["streetAddress"] = o.StreetAddress.Get()
+	}
+	if o.Country.IsSet() {
+		toSerialize["country"] = o.Country.Get()
 	}
 
 	for key, value := range o.AdditionalProperties {
@@ -210,6 +257,7 @@ func (o *FinnishTrustNetworkAddressOutput) UnmarshalJSON(data []byte) (err error
 		delete(additionalProperties, "locality")
 		delete(additionalProperties, "postalCode")
 		delete(additionalProperties, "streetAddress")
+		delete(additionalProperties, "country")
 		o.AdditionalProperties = additionalProperties
 	}
 

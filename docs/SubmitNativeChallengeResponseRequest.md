@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **ResultsAccessKey** | **string** | The Results Access Key for the Session in question | 
-**ResponseToken** | **string** | The response token retrieved from a Trinsic UI SDK&#39;s performMdlExchange() call. | 
+**ResponseToken** | **string** | The response token retrieved from a Trinsic UI SDK&#39;s performNativeChallenge() call. | 
 
 ## Methods
 

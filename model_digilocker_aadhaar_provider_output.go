@@ -22,6 +22,8 @@ var _ MappedNullable = &DigilockerAadhaarProviderOutput{}
 type DigilockerAadhaarProviderOutput struct {
 	// Require field names in literals created outside this package.
 	_ struct{}
+	// The identity details extracted from the Aadhaar document.
+	Document NullableAadhaarDocumentOutput `json:"document,omitempty"`
 	// The document type from which the identity data was retrieved.
 	DocumentType NullableString `json:"documentType,omitempty"`
 	// The timestamp when the signed document was generated and verified.
@@ -36,6 +38,8 @@ type DigilockerAadhaarProviderOutput struct {
 	LocalizedClaims NullableAadhaarLocalizedClaims `json:"localizedClaims,omitempty"`
 	// Whether our own validation of the Aadhaar document signature and certificate chain succeeded.              When the signed document (e.g. Digilocker XML) is available, we validate it using the standard CCA/SafeScrypt chain. When the document is not returned, the signature cannot be validated and this is false. Some providers also supply a separate DSC validation indicator in the webhook payload; that is independent of this flag, which reflects only our validation.
 	DocumentSignatureValidated NullableBool `json:"documentSignatureValidated,omitempty"`
+	// The gender value returned by IDfy.
+	Gender NullableString `json:"gender,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -47,6 +51,48 @@ type _DigilockerAadhaarProviderOutput DigilockerAadhaarProviderOutput
 func NewDigilockerAadhaarProviderOutputWithDefaults() *DigilockerAadhaarProviderOutput {
 	this := DigilockerAadhaarProviderOutput{}
 	return &this
+}
+
+// GetDocument returns the Document field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *DigilockerAadhaarProviderOutput) GetDocument() AadhaarDocumentOutput {
+	if o == nil || IsNil(o.Document.Get()) {
+		var ret AadhaarDocumentOutput
+		return ret
+	}
+	return *o.Document.Get()
+}
+
+// GetDocumentOk returns a tuple with the Document field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *DigilockerAadhaarProviderOutput) GetDocumentOk() (*AadhaarDocumentOutput, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Document.Get(), o.Document.IsSet()
+}
+
+// HasDocument returns a boolean if a field has been set.
+func (o *DigilockerAadhaarProviderOutput) HasDocument() bool {
+	if o != nil && o.Document.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetDocument gets a reference to the given NullableAadhaarDocumentOutput and assigns it to the Document field.
+func (o *DigilockerAadhaarProviderOutput) SetDocument(v AadhaarDocumentOutput) {
+	o.Document.Set(&v)
+}
+// SetDocumentNil sets the value for Document to be an explicit nil
+func (o *DigilockerAadhaarProviderOutput) SetDocumentNil() {
+	o.Document.Set(nil)
+}
+
+// UnsetDocument ensures that no value is present for Document, not even an explicit nil
+func (o *DigilockerAadhaarProviderOutput) UnsetDocument() {
+	o.Document.Unset()
 }
 
 // GetDocumentType returns the DocumentType field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -343,6 +389,48 @@ func (o *DigilockerAadhaarProviderOutput) UnsetDocumentSignatureValidated() {
 	o.DocumentSignatureValidated.Unset()
 }
 
+// GetGender returns the Gender field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *DigilockerAadhaarProviderOutput) GetGender() string {
+	if o == nil || IsNil(o.Gender.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.Gender.Get()
+}
+
+// GetGenderOk returns a tuple with the Gender field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *DigilockerAadhaarProviderOutput) GetGenderOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Gender.Get(), o.Gender.IsSet()
+}
+
+// HasGender returns a boolean if a field has been set.
+func (o *DigilockerAadhaarProviderOutput) HasGender() bool {
+	if o != nil && o.Gender.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetGender gets a reference to the given NullableString and assigns it to the Gender field.
+func (o *DigilockerAadhaarProviderOutput) SetGender(v string) {
+	o.Gender.Set(&v)
+}
+// SetGenderNil sets the value for Gender to be an explicit nil
+func (o *DigilockerAadhaarProviderOutput) SetGenderNil() {
+	o.Gender.Set(nil)
+}
+
+// UnsetGender ensures that no value is present for Gender, not even an explicit nil
+func (o *DigilockerAadhaarProviderOutput) UnsetGender() {
+	o.Gender.Unset()
+}
+
 func (o DigilockerAadhaarProviderOutput) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -353,6 +441,9 @@ func (o DigilockerAadhaarProviderOutput) MarshalJSON() ([]byte, error) {
 
 func (o DigilockerAadhaarProviderOutput) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if o.Document.IsSet() {
+		toSerialize["document"] = o.Document.Get()
+	}
 	if o.DocumentType.IsSet() {
 		toSerialize["documentType"] = o.DocumentType.Get()
 	}
@@ -373,6 +464,9 @@ func (o DigilockerAadhaarProviderOutput) ToMap() (map[string]interface{}, error)
 	}
 	if o.DocumentSignatureValidated.IsSet() {
 		toSerialize["documentSignatureValidated"] = o.DocumentSignatureValidated.Get()
+	}
+	if o.Gender.IsSet() {
+		toSerialize["gender"] = o.Gender.Get()
 	}
 
 	for key, value := range o.AdditionalProperties {
@@ -396,6 +490,7 @@ func (o *DigilockerAadhaarProviderOutput) UnmarshalJSON(data []byte) (err error)
 	additionalProperties := make(map[string]interface{})
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "document")
 		delete(additionalProperties, "documentType")
 		delete(additionalProperties, "timestamp")
 		delete(additionalProperties, "timeToLive")
@@ -403,6 +498,7 @@ func (o *DigilockerAadhaarProviderOutput) UnmarshalJSON(data []byte) (err error)
 		delete(additionalProperties, "claims")
 		delete(additionalProperties, "localizedClaims")
 		delete(additionalProperties, "documentSignatureValidated")
+		delete(additionalProperties, "gender")
 		o.AdditionalProperties = additionalProperties
 	}
 
